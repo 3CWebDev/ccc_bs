@@ -1,6 +1,22 @@
 <?php
 
+/**
+ * Whether to use the refreshed design: on for everyone, or just this preview.
+ */
+function _ccc_bs_refresh() {
+  return theme_get_setting('refresh') || _ccc_bs_refresh_preview();
+}
+
+/**
+ * Whether this request is a design preview (?theme_preview=1).
+ */
+function _ccc_bs_refresh_preview() {
+  return !theme_get_setting('refresh') && \Drupal::request()->query->get('theme_preview') === '1';
+}
+
 function ccc_bs_preprocess_page(&$variables) {
+  $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  $variables['refresh'] = _ccc_bs_refresh();
   $variables['facebook'] = theme_get_setting('facebook');
   $variables['twitter'] = theme_get_setting('twitter');
   $variables['youtube'] = theme_get_setting('youtube');
@@ -39,6 +55,15 @@ function ccc_bs_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_st
  * Implements hook_page_attachments_alter().
  */
 function ccc_bs_page_attachments_alter(array &$attachments) {
+  $attachments['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  if (_ccc_bs_refresh()) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh';
+  }
+  if (_ccc_bs_refresh_preview()) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
+    $attachments['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
+  }
+
   $route = \Drupal::routeMatch();
   $webform = $route->getRawParameter('webform');
   if ($webform !== 'contact' || empty($attachments['#attached']['html_head'])) {

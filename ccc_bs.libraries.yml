@@ -19,3 +19,12 @@ global-styling:
   version: 1.x
   js:
     js/scripts.js: {}
+refresh:
+  version: 1.0
+  css:
+    theme:
+      css/refresh.css: { weight: 100 }
+refresh-preview:
+  version: 1.0
+  js:
+    js/preview.js: { preprocess: false }

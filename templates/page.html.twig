@@ -60,6 +60,9 @@
       <div class="col-sm-12" role="heading">
           <div class="{{ container }}">
               <div id="social">
+                {% if refresh %}
+                  {% include '@ccc_bs/social-links.html.twig' with {links: {facebook: facebook, twitter: twitter, youtube: youtube, linkedin: linkedin, instagram: instagram}} only %}
+                {% else %}
                   {%  if facebook %}<a href="{{ facebook }}" target="_blank"><i class="social social-facebook"></i></a>{% endif %}
                   {%  if twitter %}<a href="{{ twitter }}" target="_blank"><i class="social social-twitter"></i></a>{% endif %}
                   {%  if youtube %}<a href="{{ youtube }}" target="_blank"><i class="social social-youtube"></i></a>{% endif %}
@@ -68,6 +71,7 @@
                   {%  if linkedin %}<a href="{{ linkedin }}" target="_blank"><i class="social social-linkedin"></i></a>{% endif %}
                   {%  if pinterest %}<a href="{{ pinterest }}" target="_blank"><i class="social social-pinterest"></i></a>{% endif %}
                   {%  if instagram %}<a href="{{ instagram }}" target="_blank"><i class="social social-instagram"></i></a>{% endif %}
+                {% endif %}
               </div>
             {{ page.header }}
           </div>
@@ -229,6 +233,9 @@
     <footer class="footer" role="contentinfo">
         <div id="footer-wrapper" class="{{ container }}">
           {{ page.footer }}
+          {% if refresh %}
+            {% include '@ccc_bs/social-links.html.twig' with {links: {facebook: facebook, twitter: twitter, youtube: youtube, linkedin: linkedin, instagram: instagram}} only %}
+          {% endif %}
             {% set currentYear = "now"|date("Y") %}
             <br /><p class="copyright">&copy; Copyright {{ currentYear }} | All Rights Reserved 3C Web Services Inc.</a></span></p>
         </div>

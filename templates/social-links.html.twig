@@ -1,0 +1,15 @@
+{# Accessible social links for the refreshed design. #}
+{% set icons = {
+  facebook: ['Facebook', '0 0 320 512', 'M279 288l14-93h-89v-60c0-25 12-50 52-50h41V7s-37-7-72-7c-73 0-121 45-121 125v70H23v93h81v224h100V288z'],
+  twitter: ['X', '0 0 24 24', 'M18.24 2.25h3.31l-7.23 8.26L22.83 21.75h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23zm-1.16 17.52h1.83L7.08 4.13H5.12z'],
+  youtube: ['YouTube', '0 0 576 512', 'M550 124c-6-24-25-42-48-49-43-11-214-11-214-11S117 64 74 75c-23 7-42 25-48 49-12 43-12 132-12 132s0 90 12 133c6 23 25 41 48 48 43 11 214 11 214 11s171 0 214-11c23-7 42-25 48-48 12-43 12-133 12-133s0-89-12-132zM232 338V175l143 81z'],
+  linkedin: ['LinkedIn', '0 0 448 512', 'M100 448H7V149h93zM54 108a54 54 0 1 1 0-108 54 54 0 0 1 0 108zm394 340h-93V302c0-34-1-79-48-79-49 0-56 38-56 77v148h-93V149h89v41h1c13-24 43-48 88-48 94 0 112 62 112 142z'],
+  instagram: ['Instagram', '0 0 24 24', 'M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.500a1.200 1.200 0 1 1 0 2.400 1.200 1.200 0 0 1 0-2.400z'],
+} %}
+<ul class="social-links">
+  {% for key, url in links %}
+    {% if url and icons[key] is defined %}
+      <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="3C Web Services on {{ icons[key][0] }} (opens in a new tab)"><svg viewBox="{{ icons[key][1] }}" aria-hidden="true" focusable="false"><path d="{{ icons[key][2] }}"/></svg></a></li>
+    {% endif %}
+  {% endfor %}
+</ul>

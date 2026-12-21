@@ -1,0 +1,63 @@
+/* Design refresh. Loaded only when the "refresh" theme setting is on, or with ?theme_preview=1. */
+
+/* Social links */
+.social-links { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.social-links li { margin: 0; font-size: 18px; }
+.social-links a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border: 1px solid #b9d2e4; border-radius: 50%; background: #fff; color: #0059a0; transition: background-color .15s, color .15s, border-color .15s; }
+.social-links svg { width: 17px; height: 17px; fill: currentColor; }
+.social-links a:hover,
+.social-links a:focus { border-color: #0059a0; background: #0059a0; color: #fff; }
+.social-links a:focus { outline: 3px solid #57cced; outline-offset: 2px; }
+#social a:hover { top: 0; }
+#social { top: 5.2em; }
+.footer .social-links { margin: 1.5em 0 .5em; }
+.footer .social-links a { width: 44px; height: 44px; border-color: #777; background: transparent; color: #fff; }
+.footer .social-links a:hover,
+.footer .social-links a:focus { border-color: #fff; background: #fff; color: #004a85; }
+
+/* Front page: show the main heading and use crisp icons */
+.path-frontpage .page-header { display: block; margin-top: 10px; border-bottom: 0; font-size: 34px; }
+.path-frontpage .breadcrumb { display: none; }
+.icon-list ul.icons { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 12px; margin: 1.25em 0 2em; padding: 0; columns: auto; -webkit-columns: auto; -moz-columns: auto; }
+.icon-list .icons li { display: flex; align-items: center; margin: 0; padding: 12px; border: 1px solid #d5e3ee; border-radius: 6px; background: #fff; color: #333; font-size: 15px; line-height: 1.35; }
+.path-frontpage .icon-list .icons li span { display: flex; flex: 0 0 42px; align-items: center; justify-content: center; width: 42px; height: 42px; margin-right: 12px; border-radius: 50%; background: #e6f1f9; color: #0059a0; }
+.icon-list .icons li span::before { font-family: 'Font Awesome 5 Free'; font-size: 18px; font-weight: 900; line-height: 1; }
+#icon1 span::before { content: "\f0c0"; }
+#icon2 span::before { content: "\f023"; }
+#icon3 span::before { content: "\f073"; }
+#icon4 span::before { content: "\f0e0"; }
+#icon5 span::before { content: "\f044"; }
+#icon6 span::before { content: "\f03e"; }
+#icon7 span::before { content: "\f086"; }
+#icon8 span::before { content: "\f1b3"; }
+#icon9 span::before { content: "\f07a"; }
+#icon10 span::before { content: "\f002"; }
+#icon11 span::before { content: "\f1c0"; }
+#icon12 span::before { content: "\f005"; }
+#icon13 span::before { content: "\f0f3"; }
+#icon14 span::before { content: "\f031"; }
+#icon15 span::before { content: "\f080"; }
+#icon16 span::before { content: "\f0ad"; }
+
+/* Navigation: stays in view on desktop and marks the current section */
+.navbar-header .horizontal-menu > li > a:hover,
+.navbar-header .horizontal-menu > li > a:focus { background-color: #003f73; color: #fff; }
+.navbar-header .horizontal-menu > li.menu-item--active-trail > a { box-shadow: inset 0 -4px 0 #57cced; }
+@media screen and (min-width: 992px) {
+  .icon-list ul.icons { grid-template-columns: repeat(4, 1fr); }
+  #header-wrapper { position: -webkit-sticky; position: sticky; top: var(--drupal-displace-offset-top, 0); z-index: 100; box-shadow: 0 2px 8px rgba(0, 40, 75, .25); }
+  .footer .social-links { display: none; }
+}
+@media screen and (max-width: 480px) {
+  .icon-list ul.icons { grid-gap: 8px; }
+  .icon-list .icons li { flex-direction: column; padding: 14px 8px; text-align: center; }
+  .path-frontpage .icon-list .icons li span { margin: 0 0 8px; }
+  .path-frontpage .page-header { font-size: 28px; }
+}
+
+/* Breadcrumb: quieter */
+.breadcrumb { margin-bottom: 0; padding: 6px 0; background: transparent; font-size: 15px; }
+
+/* Preview notice */
+.theme-preview-bar { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 1000; max-width: 430px; padding: 10px 16px; border-radius: 6px; background: #222; color: #fff; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
+.theme-preview-bar a { color: #7fd8f2; text-decoration: underline; }

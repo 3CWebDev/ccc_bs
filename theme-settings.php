@@ -18,6 +18,13 @@ use Drupal\Core\Form\FormStateInterface;
 function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterface $form_state) {
 
 
+  $form['refresh'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the refreshed design'),
+      '#description' => t('Turn off to return to the previous design. Preview it with ?theme_preview=1 on any page.'),
+      '#default_value' => theme_get_setting('refresh'),
+      '#weight' => -100,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',
