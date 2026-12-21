@@ -1,20 +1,21 @@
-// Report a sent contact form to Google Analytics as a lead, once, when the confirmation page appears.
+// Report a sent contact form or upgrade check to Google Analytics as a lead, once, when the confirmation page appears.
 // Only the topic and the page are reported, never what the visitor typed.
 (function () {
   var key = 'cccLead';
   document.addEventListener('submit', function (e) {
     var form = e.target;
-    if (e.defaultPrevented || !form.classList || !form.classList.contains('webform-submission-contact-form')) {
+    var upgrade = form.classList && form.classList.contains('webform-submission-upgrade-check-form');
+    if (e.defaultPrevented || !form.classList || !(upgrade || form.classList.contains('webform-submission-contact-form'))) {
       return;
     }
     var topic = form.querySelector('[name="topic"]');
     try {
-      sessionStorage.setItem(key, JSON.stringify({ topic: (topic && topic.value) || 'Not chosen', page: location.pathname, time: Date.now() }));
+      sessionStorage.setItem(key, JSON.stringify({ topic: upgrade ? 'Free upgrade check' : (topic && topic.value) || 'Not chosen', page: location.pathname, time: Date.now() }));
     }
     catch (err) {}
   });
 
-  if (location.pathname !== '/contact/confirmation') {
+  if (['/contact/confirmation', '/drupal-upgrade-check/confirmation'].indexOf(location.pathname) === -1) {
     return;
   }
   var lead;

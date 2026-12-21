@@ -67,6 +67,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_leads'),
       '#weight' => -94,
   ];
+  $form['refresh_upgrade'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Promote the free Drupal upgrade check'),
+      '#description' => t('Links to /drupal-upgrade-check from older articles and the migration page. Needs the refreshed design. Preview it with ?theme_preview=1 on any page.'),
+      '#default_value' => theme_get_setting('refresh_upgrade'),
+      '#weight' => -93,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

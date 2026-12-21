@@ -16,8 +16,8 @@
   <div class="thanks-sent">
     <svg class="thanks-check" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#2e7d32"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div>
-      <p class="thanks-lead"><strong>Your message has been sent.</strong></p>
-      <p>We usually reply in less than 24 hours.</p>
+      <p class="thanks-lead"><strong>{{ thanks_upgrade ? 'We\'ve received your request.' : 'Your message has been sent.' }}</strong></p>
+      <p>{{ thanks_upgrade ? 'We usually reply within 2 business days.' : 'We usually reply in less than 24 hours.' }}</p>
     </div>
   </div>
 
@@ -25,9 +25,15 @@
     <div>
       <h2>What happens next</h2>
       <ol class="thanks-steps">
+        {% if thanks_upgrade %}
+        <li><strong>We look at your website.</strong> We only look at what any visitor can see.</li>
+        <li><strong>We email you the results.</strong> You get your Drupal version, the main risks and a rough idea of the size of an upgrade.</li>
+        <li><strong>You decide what's next.</strong> There's no obligation. If you'd like a fixed estimate, just reply to the email.</li>
+        {% else %}
         <li><strong>We review your message.</strong> If you gave us a website address, we take a look at the site too.</li>
         <li><strong>We get in touch.</strong> We may have a few questions about what you need and when you need it.</li>
         <li><strong>We suggest a way forward.</strong> You get honest advice, even if the answer is that you don't need us.</li>
+        {% endif %}
       </ol>
     </div>
     <aside class="thanks-call" aria-label="Call us">

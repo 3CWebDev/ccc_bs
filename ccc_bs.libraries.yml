@@ -58,3 +58,8 @@ refresh-leads:
     js/leads.js: { preprocess: false }
   dependencies:
     - core/jquery
+refresh-upgrade:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-upgrade.css: { weight: 160 }

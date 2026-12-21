@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -104,6 +104,21 @@ function ccc_bs_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_st
 }
 
 /**
+ * Implements hook_form_FORM_ID_alter() for the free upgrade check.
+ */
+function ccc_bs_form_webform_submission_upgrade_check_add_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  $form['#attached']['library'][] = 'ccc_bs/refresh-upgrade';
+  $form['#prefix'] = '<div class="upgrade-check"><div class="uc-info">'
+    . '<p class="lead">Drupal 7 and Drupal 10 no longer get security updates. Send us your website address, and we\'ll tell you where you stand. It\'s free, and there\'s no obligation.</p>'
+    . '<h2>What you\'ll get</h2><p>A short email, written by a Drupal developer, with:</p>'
+    . '<ul class="uc-list"><li><strong>Your Drupal version,</strong> and whether it still gets security updates.</li><li><strong>The main risks</strong> we can see for your site.</li><li><strong>A rough idea of the size</strong> of an upgrade to Drupal 11.</li></ul>'
+    . '<h2>How it works</h2><ul class="uc-list"><li>We only look at what any visitor can see. We don\'t need a password.</li><li>We usually reply within 2 business days.</li><li>We\'re based in Largo, Florida, and we do upgrades for organizations anywhere.</li></ul>'
+    . '<p>Would you rather talk? Call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a>, or read <a href="/drupal-6-7-8-upgrade-migration-services">how our upgrades work</a>.</p>'
+    . '</div><div class="uc-form"><h2>Get your free check</h2>';
+  $form['#suffix'] = '<p class="uc-small">We only use your details to reply to you about your website.</p></div></div>';
+}
+
+/**
  * Form #after_build: let js/speed.js load reCAPTCHA once the form is in use.
  */
 function _ccc_bs_defer_recaptcha(array $element) {
@@ -149,10 +164,17 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
 
   $route = \Drupal::routeMatch();
   $webform = $route->getRawParameter('webform');
-  if ($webform !== 'contact' || empty($attachments['#attached']['html_head'])) {
+  if ($webform === 'upgrade_check' && !theme_get_setting('refresh_upgrade')) {
+    // Not announced yet: keep it out of search results.
+    $attachments['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
+  }
+  if (!in_array($webform, ['contact', 'upgrade_check']) || empty($attachments['#attached']['html_head'])) {
     return;
   }
   $description = 'Contact 3C Web Services in Largo, FL about a new website, Drupal upgrade, support or AI integration. Call (727) 386-6424 or send us a message.';
+  if ($webform === 'upgrade_check') {
+    $description = 'Is your website on Drupal 7 or 10? Send us the address and get a free email with your version, the main risks and a rough upgrade size.';
+  }
   foreach ($attachments['#attached']['html_head'] as &$item) {
     if ($route->getRouteName() === 'entity.webform.canonical' && in_array($item[1], ['description', 'og_description', 'twitter_cards_description'], TRUE)) {
       $item[0]['#attributes']['content'] = $description;
@@ -209,6 +231,22 @@ function ccc_bs_preprocess_field(&$variables) {
     return;
   }
   $entity = $variables['element']['#object'];
+  // Upgrade and migration page: lead to the free upgrade check.
+  if ($entity->getEntityTypeId() === 'node' && $entity->id() == 171) {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (_ccc_bs_feature('upgrade') && isset($variables['items'][0]['content']['#text'])) {
+      $variables['items'][0]['content']['#text'] = str_replace([
+        '<a class="btn btn-primary btn-lg" href="/contact">Get a migration estimate</a>',
+        '<a href="/contact">Ask us</a>. We\'ll check for free.',
+        '<a class="btn btn-primary btn-lg" href="/contact">Get a free migration assessment</a>',
+      ], [
+        '<a class="btn btn-primary btn-lg" href="/drupal-upgrade-check">Get a free upgrade check</a>',
+        '<a href="/drupal-upgrade-check">Get a free upgrade check</a>.',
+        '<a class="btn btn-primary btn-lg" href="/drupal-upgrade-check">Get a free upgrade check</a>',
+      ], $variables['items'][0]['content']['#text']);
+    }
+    return;
+  }
   if (in_array($entity->bundle(), ['article', 'article_section'])) {
     $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
     if (_ccc_bs_feature('article') && isset($variables['items'][0]['content']['#text'])) {
@@ -296,6 +334,8 @@ function ccc_bs_preprocess_node(&$variables) {
     $variables['old_versions'] = implode(' and ', $versions);
     $variables['old_versions_many'] = count($versions) > 1;
   }
+  // Offer the free upgrade check there, and on the Drupal 10 end of life article.
+  $variables['upgrade_check'] = (!empty($variables['old_versions']) || $node->id() == 205) && _ccc_bs_feature('upgrade');
 }
 
 /**
@@ -303,7 +343,8 @@ function ccc_bs_preprocess_node(&$variables) {
  */
 function ccc_bs_preprocess_webform_confirmation(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
-  $variables['thanks_layout'] = $variables['webform']->id() === 'contact' && _ccc_bs_feature('thanks');
+  $variables['thanks_upgrade'] = $variables['webform']->id() === 'upgrade_check';
+  $variables['thanks_layout'] = in_array($variables['webform']->id(), ['contact', 'upgrade_check']) && _ccc_bs_feature('thanks');
   if (!$variables['thanks_layout']) {
     return;
   }

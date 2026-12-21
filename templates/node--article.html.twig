@@ -137,9 +137,15 @@
     {% if article_layout %}
     </div>
     <aside class="article-help" aria-label="Get help">
+        {% if upgrade_check %}
+        <h2>Is your site on Drupal 7 or 10?</h2>
+        <p>Neither gets security updates anymore. Send us your website address, and we'll email you your version, the main risks and a rough upgrade size.</p>
+        <p><a class="btn btn-primary" href="/drupal-upgrade-check">Get a free upgrade check</a></p>
+        {% else %}
         <h2>Need help with this?</h2>
         <p>We're Drupal specialists in Tampa Bay. We can fix a problem, build what you need or upgrade your site.</p>
         <p><a class="btn btn-primary" href="/contact">Ask a question</a></p>
+        {% endif %}
         <p>or call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a></p>
     </aside>
     </div>
