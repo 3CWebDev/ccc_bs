@@ -95,11 +95,30 @@
         </footer>
     {% endif %}
 
-    <div{{ content_attributes.addClass('content') }}>
+    {% set full = view_mode == 'full' %}
+    <div{{ content_attributes.addClass('content', full ? 'pf-project', full and not node.field_screenshot.entity ? 'pf-project--noshot') }}>
 
-        {{ content|without('field_url') }}
+        <div class="pf-details">
+            {% if full and node.body.summary %}
+                <p class="lead">{{ node.body.summary }}</p>
+            {% endif %}
+            {% if full and '<h2' not in node.body.value %}
+                <h2>About the client</h2>
+            {% endif %}
+            {{ content|without('field_url', 'field_screenshot') }}
+            <p class="pf-actions">
+                {% if node.field_url.0.url %}
+                    <a class="btn btn-primary" target="_blank" rel="noopener" href="{{ node.field_url.0.url }}"><i class="fas fa-external-link-alt" aria-hidden="true"></i> Visit {{ label }}</a>
+                {% endif %}
+                <a class="btn btn-default" href="/web-design/tampa-bay/drupal-website-portfolio">See all projects</a>
+            </p>
+        </div>
 
-        <p class="web-link"><a target="_blank" href="{{ node.field_url.0.url }}"><i class="fas fa-external-link-alt"></i> Visit Website</a></p>
+        {% if node.field_screenshot.entity %}
+            <div class="pf-screenshot">
+                {{ content.field_screenshot }}
+            </div>
+        {% endif %}
     </div>
 
 </article>

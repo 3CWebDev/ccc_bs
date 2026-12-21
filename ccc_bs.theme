@@ -54,3 +54,17 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
     }
   }
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for breadcrumb.html.twig.
+ */
+function ccc_bs_preprocess_breadcrumb(&$variables) {
+  $variables['#cache']['contexts'][] = 'route';
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'website' && !empty($variables['breadcrumb'])) {
+    $variables['breadcrumb'][] = [
+      'text' => t('Portfolio'),
+      'url' => '/web-design/tampa-bay/drupal-website-portfolio',
+    ];
+  }
+}

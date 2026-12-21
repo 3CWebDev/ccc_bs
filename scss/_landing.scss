@@ -1,0 +1,74 @@
+/* Readability across content pages. */
+.main-container { color: #444; }
+.main-container h1,
+.main-container h2 { color: #004a85; }
+.main-container h3 { color: #333; }
+.main-container .btn-primary { background-color: #0059a0; border-color: #0059a0; }
+.main-container .btn-primary:hover,
+.main-container .btn-primary:focus { background-color: #003f73; border-color: #003f73; }
+.main-container a:focus,
+.main-container summary:focus { outline: 3px solid #57cced; outline-offset: 2px; }
+
+/* Skyline banner: fill the area and keep the text readable. */
+#cta-two { background-position: center; background-repeat: no-repeat; background-size: cover; }
+#block-ccc-bs-ccc-block-1 { padding: 1em 1.5em; border-radius: 6px; background: rgba(0, 25, 45, .65); }
+
+/* Landing page hero. */
+.lp-hero { margin: 0 0 2.5em; padding: 2em; border-left: 5px solid #0059a0; border-radius: 6px; background: #eef6fb; }
+.lp-hero .lead { margin-bottom: 1.25em; color: #333; font-size: 20px; line-height: 1.6; }
+.lp-hero-text > p:last-child { margin-bottom: 0; }
+.lp-hero-img { margin-top: 1.5em; text-align: center; }
+.lp-hero-img img { max-width: 100%; height: auto; margin: 0 auto; border-radius: 6px; mix-blend-mode: multiply; }
+.lp-hero-img p { margin: 0; }
+.lp-hero .btn { margin-bottom: 8px; white-space: normal; }
+
+/* Card grids. */
+.lp-cards { display: grid; grid-template-columns: 1fr; grid-gap: 20px; margin: 1.5em 0 2.5em; }
+.lp-card { padding: 1.5em; border: 1px solid #d5e3ee; border-top: 4px solid #0059a0; border-radius: 6px; background: #fff; }
+.lp-card h2,
+.lp-card h3 { margin-top: 0; font-size: 22px; }
+.lp-card p { font-size: 16px; line-height: 1.6; }
+.lp-card p:last-child { margin-bottom: 0; }
+
+/* Benefit lists and numbered steps. */
+.main-container ul.lp-checks,
+.main-container ol.lp-steps { padding-left: 0; list-style: none; }
+.lp-checks > li { position: relative; margin-bottom: .75em; padding-left: 1.9em; }
+.lp-checks > li::before { position: absolute; left: 0; color: #0059a0; font-weight: 700; content: "\2713"; }
+.lp-steps { counter-reset: step; }
+.lp-steps > li { position: relative; min-height: 38px; margin-bottom: 1em; padding: 4px 0 0 54px; counter-increment: step; }
+.lp-steps > li::before { position: absolute; top: 0; left: 0; width: 38px; height: 38px; border-radius: 50%; background: #0059a0; color: #fff; font-weight: 700; line-height: 38px; text-align: center; content: counter(step); }
+
+/* FAQ. */
+.lp-faq { margin-bottom: 10px; border: 1px solid #d5e3ee; border-radius: 6px; background: #fff; }
+.lp-faq summary { display: list-item; padding: 14px 18px; color: #0059a0; cursor: pointer; }
+.lp-faq summary h3 { display: inline; margin: 0; color: #0059a0; font-size: 19px; }
+.lp-faq[open] summary { border-bottom: 1px solid #d5e3ee; background: #eef6fb; }
+.lp-faq > p { margin: 0; padding: 14px 18px; font-size: 17px; }
+
+.page-node-type-page .main-container blockquote { border-left-color: #57cced; background: #f7fafc; }
+.lp-cta { margin-top: 2.5em; padding: 1.75em 2em; border-radius: 6px; background: #eef6fb; }
+.lp-cta h2 { margin-top: 0; }
+.lp-cta p:last-child { margin-bottom: 0; }
+
+@media screen and (min-width: 768px) {
+  .lp-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media screen and (min-width: 992px) {
+  .lp-hero-split { display: flex; align-items: center; }
+  .lp-hero-split .lp-hero-text { flex: 1 1 58%; padding-right: 2em; }
+  .lp-hero-split .lp-hero-img { flex: 1 1 42%; margin-top: 0; }
+  .lp-cards-3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Layout refinements. */
+.main-container .btn { max-width: 100%; white-space: normal; }
+.pf-project.pf-project--noshot { display: block; max-width: 800px; }
+@media screen and (min-width: 1200px) {
+  .region-cta-two { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 40px; align-items: start; }
+  #block-ccc-bs-ccc-block-1 { float: none; margin-top: 2em; }
+  #block-webform .webform-submission-form { float: none; width: 100%; }
+}
+@media screen and (max-width: 1199px) {
+  #block-ccc-bs-ccc-block-1 { margin-top: 1.5em; margin-bottom: 1.5em; }
+}
