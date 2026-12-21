@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -53,6 +53,9 @@ function ccc_bs_preprocess_page(&$variables) {
         '/contact' => t('Contact Us'),
       ],
     ];
+    if (_ccc_bs_feature('about')) {
+      $variables['footer_links']['company'] = ['/about' => t('About Us')] + $variables['footer_links']['company'];
+    }
   }
   $variables['facebook'] = theme_get_setting('facebook');
   $variables['twitter'] = theme_get_setting('twitter');
@@ -157,6 +160,9 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   if (_ccc_bs_feature('leads')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-leads';
   }
+  if (_ccc_bs_feature('about')) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-about';
+  }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
     $attachments['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
@@ -231,6 +237,17 @@ function ccc_bs_preprocess_field(&$variables) {
     return;
   }
   $entity = $variables['element']['#object'];
+  if ($entity->getEntityTypeId() === 'node' && ($quote = _ccc_bs_service_quote($entity->id()))) {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (_ccc_bs_feature('about') && isset($variables['items'][0]['content']['#text'])) {
+      $body = &$variables['items'][0]['content']['#text'];
+      $figure = '<figure class="home-quote"><blockquote><p>' . $quote[0] . '</p></blockquote><figcaption>' . $quote[1] . '</figcaption></figure>';
+      // Just above the closing call to action, or at the end without one.
+      $cta = strrpos($body, '<div class="lp-cta">');
+      $body = $cta === FALSE ? $body . $figure : substr($body, 0, $cta) . $figure . substr($body, $cta);
+      unset($body);
+    }
+  }
   // Upgrade and migration page: lead to the free upgrade check.
   if ($entity->getEntityTypeId() === 'node' && $entity->id() == 171) {
     $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
@@ -293,6 +310,27 @@ function ccc_bs_preprocess_field(&$variables) {
   if (_ccc_bs_feature('leads')) {
     $text = _ccc_bs_home_leads($text);
   }
+}
+
+/**
+ * A client's words for a service page, taken from the published testimonials.
+ */
+function _ccc_bs_service_quote($nid) {
+  $quotes = [
+    // Web services overview (testimonial 37).
+    5 => ["Since working with you, we get so many compliments about our web site – like how easy, enjoyable, and complete the site is.", 'L. Blanco'],
+    // Website hosting (testimonial 29).
+    47 => ["No matter how busy you are, you always seem to make time for me and you're never unpleasant.", 'K. Fishback'],
+    // Ecommerce (testimonial 30).
+    89 => ['The website is the jewel of my business – it does so much good for so little effort. It is the envy of the industry.', 'R. Orr, I Love Turf'],
+    // Custom modules (testimonial 35).
+    90 => ['Shawn never ceases to amaze me with his ability to deliver.', 'J. McCrossan'],
+    // SEO (testimonial 46).
+    95 => ['You even went beyond your responsibilities by coming up with creative marketing ideas that I did not think of.', 'K. Hessler, Largo Fitness'],
+    // Upgrades and migration (testimonial 38).
+    171 => ['The new websites are terrific and you have been extremely helpful and easy to work with.', 'T. Adams'],
+  ];
+  return $quotes[$nid] ?? NULL;
 }
 
 /**

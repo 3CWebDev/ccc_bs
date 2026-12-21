@@ -74,6 +74,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_upgrade'),
       '#weight' => -93,
   ];
+  $form['refresh_about'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show testimonials on service pages and link to the About page'),
+      '#description' => t('Needs the refreshed design, and /about to be published. Preview it with ?theme_preview=1 on any page.'),
+      '#default_value' => theme_get_setting('refresh_about'),
+      '#weight' => -92,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

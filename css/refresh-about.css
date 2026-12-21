@@ -1,0 +1,14 @@
+/* About page. Loaded when the "refresh_about" theme setting is on, or with ?theme_preview=1. */
+.about-intro { display: grid; grid-template-columns: 1fr; grid-gap: 24px; margin: 0 0 2.5em; padding: 2em; border-left: 5px solid #0059a0; border-radius: 6px; background: #eef6fb; }
+.about-intro img { display: block; width: 200px; height: 200px; margin: 0; border-radius: 50%; object-fit: cover; }
+.about-intro p:last-child { margin-bottom: 0; }
+.about-facts { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 16px; margin: 0 0 2.5em; padding: 0; list-style: none; }
+.main-container .about-facts li { margin: 0; padding: 1.1em; border: 1px solid #d5e3ee; border-radius: 6px; font-size: 16px; line-height: 1.45; text-align: center; }
+.about-facts strong { display: block; color: #0059a0; font-size: 32px; line-height: 1.2; }
+@media screen and (min-width: 768px) {
+  .about-intro { grid-template-columns: 200px minmax(0, 1fr); grid-gap: 36px; align-items: center; }
+  .about-facts { grid-template-columns: repeat(4, 1fr); }
+}
+@media screen and (max-width: 767px) {
+  .about-intro { padding: 1.3em; }
+}

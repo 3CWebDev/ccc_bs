@@ -63,3 +63,8 @@ refresh-upgrade:
   css:
     theme:
       css/refresh-upgrade.css: { weight: 160 }
+refresh-about:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-about.css: { weight: 170 }
