@@ -15,10 +15,6 @@ framework:
     bootstrap/assets/javascripts/bootstrap/scrollspy.js: {}
     bootstrap/assets/javascripts/bootstrap/tab.js: {}
     bootstrap/assets/javascripts/bootstrap/transition.js: {}
-global-styling:
-  version: 1.x
-  js:
-    js/scripts.js: {}
 refresh:
   version: 1.0
   css:
@@ -52,3 +48,13 @@ refresh-thanks:
   css:
     theme:
       css/refresh-thanks.css: { weight: 140 }
+refresh-leads:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-leads.css: { weight: 150 }
+  js:
+    js/jquery-compat.js: { preprocess: false }
+    js/leads.js: { preprocess: false }
+  dependencies:
+    - core/jquery

@@ -235,6 +235,18 @@
   {% block footer %}
     <footer class="footer" role="contentinfo">
         <div id="footer-wrapper" class="{{ container }}">
+          {% if footer_links %}
+            <nav class="footer-links" aria-label="{{ 'Footer'|t }}">
+              <div class="footer-services">
+                <h2>{{ 'Services'|t }}</h2>
+                <ul>{% for url, text in footer_links.services %}<li><a href="{{ url }}">{{ text }}</a></li>{% endfor %}</ul>
+              </div>
+              <div>
+                <h2>{{ '3C Web Services'|t }}</h2>
+                <ul>{% for url, text in footer_links.company %}<li><a href="{{ url }}">{{ text }}</a></li>{% endfor %}</ul>
+              </div>
+            </nav>
+          {% endif %}
           {{ page.footer }}
           {% if refresh %}
             {% include '@ccc_bs/social-links.html.twig' with {links: {facebook: facebook, twitter: twitter, youtube: youtube, linkedin: linkedin, instagram: instagram}} only %}

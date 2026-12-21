@@ -1,0 +1,45 @@
+/* Third set of refinements: testimonial near the top, fewer feature tiles, footer links, readable contact form.
+   Loaded only when the "refresh_leads" theme setting is on, or with ?theme_preview=1. */
+
+/* Front page testimonial */
+.home-quote { margin: 1.5em 0 2em; padding: 1.3em 1.6em; border-left: 5px solid #57cced; border-radius: 0 6px 6px 0; background: #f3f8fc; }
+.home-quote blockquote,
+.page-node-type-page .main-container .home-quote blockquote { margin: 0; padding: 0; border: 0; background: none; color: #333; font-size: 20px; line-height: 1.55; }
+.home-quote blockquote p { margin: 0; padding: 0; background: none; font-size: 20px; line-height: 1.55; }
+.home-quote figcaption { margin-top: .7em; color: #555; font-size: 15px; }
+
+/* Contact form in the skyline banner: same dark panel as the text beside it */
+#cta-two #block-webform { box-sizing: border-box; margin: 2em 0; padding: 20px; border-radius: 6px; background: rgba(0, 25, 45, .85); }
+#cta-two #block-webform .webform-submission-form { margin: 0; padding: 0; }
+#cta-two .g-recaptcha:empty::before { color: #fff; }
+#cta-two #block-webform .form-actions { margin-bottom: 0; }
+
+/* Footer links */
+.footer-links { display: grid; grid-template-columns: 3fr 2fr; grid-gap: 20px; margin: 0 0 1.8em; padding: 0 0 1.8em; border-bottom: 1px solid #555; }
+.footer-links h2 { margin: 0 0 .6em; color: #fff; font-size: 20px; }
+.footer-links ul { margin: 0; padding: 0; list-style: none; }
+.footer-links li { margin: 0; }
+.footer-links a { display: inline-block; padding: 6px 0; color: #dbe9f4; font-size: 16px; }
+.footer-links a:hover,
+.footer-links a:focus { color: #fff; text-decoration: underline; }
+@media screen and (max-width: 767px) {
+  .home-quote { padding: 1em 1.1em; }
+  .home-quote blockquote p { font-size: 18px; }
+  .footer-links a { font-size: 15px; line-height: 1.35; }
+  #cta-two #block-webform { margin-top: 0; }
+}
+@media screen and (min-width: 768px) {
+  .path-frontpage .icon-list ul.icons { grid-template-columns: repeat(3, 1fr); }
+  .footer-links { grid-template-columns: 2fr 1fr; }
+  .footer-links .footer-services ul { columns: 2; column-gap: 30px; }
+}
+/* The phone number no longer sits in the top corner, where the links are now. */
+#footer-wrapper #block-headercontactinfo-2 { position: static; float: none; width: auto; margin: .6em 0 0; text-align: left; }
+#footer-wrapper #block-headercontactinfo-2 p { margin: 0; text-align: left; }
+/* Some pages show the form's labels: keep them readable on the dark panel. */
+#cta-two #block-webform label,
+#cta-two #block-webform .control-label { color: #fff; }
+#cta-two #block-webform .form-required::after { color: #ffb3b3; }
+#cta-two #block-webform .form-control,
+#cta-two #block-webform .select-wrapper,
+#cta-two #block-webform .form-textarea-wrapper { width: 100%; max-width: none; }

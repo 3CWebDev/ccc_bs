@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -33,6 +33,27 @@ function ccc_bs_preprocess_page(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['refresh'] = _ccc_bs_refresh();
   $variables['refresh_home'] = _ccc_bs_feature('home');
+  if (_ccc_bs_feature('leads')) {
+    $variables['footer_links'] = [
+      'services' => [
+        '/drupal-website-specialist' => t('Drupal Development'),
+        '/drupal-6-7-8-upgrade-migration-services' => t('Drupal Upgrades & Migration'),
+        '/drupal-support-maintenance' => t('Drupal Support & Maintenance'),
+        '/custom-website-coding' => t('Custom Modules & Integrations'),
+        '/website-design-development-services' => t('Website Design & Development'),
+        '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
+        '/ai-integration-services' => t('AI Integration'),
+        '/seo-search-engine-optimization' => t('SEO Services'),
+        '/website-hosting' => t('Website Hosting'),
+      ],
+      'company' => [
+        '/web-design/tampa-bay/drupal-website-portfolio' => t('Portfolio'),
+        '/articles' => t('Drupal Articles'),
+        '/why-use-drupal' => t('Why Use Drupal?'),
+        '/contact' => t('Contact Us'),
+      ],
+    ];
+  }
   $variables['facebook'] = theme_get_setting('facebook');
   $variables['twitter'] = theme_get_setting('twitter');
   $variables['youtube'] = theme_get_setting('youtube');
@@ -117,6 +138,9 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   }
   if (_ccc_bs_feature('home')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-home';
+  }
+  if (_ccc_bs_feature('leads')) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-leads';
   }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
@@ -228,6 +252,27 @@ function ccc_bs_preprocess_field(&$variables) {
   if ($cta !== FALSE) {
     $text = substr($text, 0, $cta);
   }
+  if (_ccc_bs_feature('leads')) {
+    $text = _ccc_bs_home_leads($text);
+  }
+}
+
+/**
+ * Front page: best testimonial near the top, and only the main feature tiles.
+ */
+function _ccc_bs_home_leads($text) {
+  $services = strpos($text, '<h2>What we do</h2>');
+  $pattern = '#<blockquote>\s*<p>(Business is booming\..*?)</p>\s*<footer>(.*?)</footer>\s*</blockquote>#s';
+  if ($services !== FALSE && preg_match($pattern, $text, $match)) {
+    // Another published testimonial (node 60) takes its place in the carousel.
+    $text = str_replace($match[0], '<blockquote><p>We are quite impressed by quality of your work and the rapidity with which you completed the project. We would definitely like to engage your services again.</p><footer>Colin W.</footer></blockquote>', $text);
+    // Near the top, the first three sentences are enough.
+    $short = preg_replace('#(ILOVETURF\.COM\.).*#s', '$1', $match[1]);
+    $quote = '<figure class="home-quote"><blockquote><p>' . $short . '</p></blockquote><figcaption>' . $match[2] . '</figcaption></figure>';
+    $text = substr($text, 0, $services) . $quote . substr($text, $services);
+  }
+  // Keep accounts, access, events, store, search and reporting.
+  return preg_replace('#<li id="icon(?!(?:1|2|3|9|10|15)")\d+">.*?</li>\s*#s', '', $text);
 }
 
 /**

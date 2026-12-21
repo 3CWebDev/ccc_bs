@@ -25,9 +25,6 @@ regions:
   page_top: 'Page top'
   page_bottom: 'Page bottom'
 
-libraries:
-  - 'ccc_bs/global-styling'
-
 libraries-extend:
   bootstrap/framework:
     - ccc_bs/framework
