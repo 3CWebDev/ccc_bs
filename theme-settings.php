@@ -46,6 +46,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_article'),
       '#weight' => -97,
   ];
+  $form['refresh_mockup'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the 2026 client websites image on the front page'),
+      '#description' => t('Needs the refreshed design and front page. Preview it with ?theme_preview=1 on the front page.'),
+      '#default_value' => theme_get_setting('refresh_mockup'),
+      '#weight' => -96,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

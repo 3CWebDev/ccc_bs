@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -211,6 +211,9 @@ function ccc_bs_preprocess_field(&$variables) {
   if ($is_banner) {
     $text = '<p>Tell us what you\'re trying to accomplish, whether that\'s a new site, a Drupal upgrade, a fix for something that\'s broken, or an AI feature you\'ve been wondering about.</p><p>We\'ll get back to you promptly with honest advice, even if the answer is that you don\'t need us.</p><p>Send a message here or call <a href="tel:+1-727-386-6424">(727) 386-6424</a>.</p>';
     return;
+  }
+  if (_ccc_bs_feature('mockup')) {
+    $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026.webp" width="1200" height="350"', $text);
   }
   $start = strpos($text, '<h2>What we do</h2>');
   $end = strpos($text, '<h2>Features we build');
