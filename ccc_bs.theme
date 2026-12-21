@@ -109,7 +109,7 @@ function ccc_bs_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_st
 function ccc_bs_form_webform_submission_upgrade_check_add_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
   $form['#attached']['library'][] = 'ccc_bs/refresh-upgrade';
   $form['#prefix'] = '<div class="upgrade-check"><div class="uc-info">'
-    . '<p class="lead">Drupal 7 and Drupal 10 no longer get security updates. Send us your website address, and we\'ll tell you where you stand. It\'s free, and there\'s no obligation.</p>'
+    . '<p class="lead">Drupal 7 through 10 no longer get security updates. Send us your website address, and we\'ll tell you where you stand. It\'s free, and there\'s no obligation.</p>'
     . '<h2>What you\'ll get</h2><p>A short email, written by a Drupal developer, with:</p>'
     . '<ul class="uc-list"><li><strong>Your Drupal version,</strong> and whether it still gets security updates.</li><li><strong>The main risks</strong> we can see for your site.</li><li><strong>A rough idea of the size</strong> of an upgrade to Drupal 11.</li></ul>'
     . '<h2>How it works</h2><ul class="uc-list"><li>We only look at what any visitor can see. We don\'t need a password.</li><li>We usually reply within 2 business days.</li><li>We\'re based in Largo, Florida, and we do upgrades for organizations anywhere.</li></ul>'
@@ -173,7 +173,7 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   }
   $description = 'Contact 3C Web Services in Largo, FL about a new website, Drupal upgrade, support or AI integration. Call (727) 386-6424 or send us a message.';
   if ($webform === 'upgrade_check') {
-    $description = 'Is your website on Drupal 7 or 10? Send us the address and get a free email with your version, the main risks and a rough upgrade size.';
+    $description = 'Is your website on Drupal 7, 8, 9 or 10? Send us the address and get a free email with your version, the main risks and a rough upgrade size.';
   }
   foreach ($attachments['#attached']['html_head'] as &$item) {
     if ($route->getRouteName() === 'entity.webform.canonical' && in_array($item[1], ['description', 'og_description', 'twitter_cards_description'], TRUE)) {
