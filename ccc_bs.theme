@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -47,6 +47,9 @@ function ccc_bs_preprocess_html(&$variables) {
   if (_ccc_bs_feature('speed')) {
     // Holds back the skyline photo until js/speed.js sees it is needed.
     $variables['attributes']['class'][] = 'lazy-bg';
+  }
+  if (\Drupal::routeMatch()->getRouteName() === 'entity.webform.confirmation' && _ccc_bs_feature('thanks')) {
+    $variables['head_title']['title'] = t('Message Sent | 3C Web Services of Tampa Bay');
   }
   // Add node id to the body class.
   $node = \Drupal::routeMatch()->getParameter('node');
@@ -247,5 +250,38 @@ function ccc_bs_preprocess_node(&$variables) {
   if ($versions && max($versions) <= 10) {
     $variables['old_versions'] = implode(' and ', $versions);
     $variables['old_versions_many'] = count($versions) > 1;
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for webform-confirmation.html.twig.
+ */
+function ccc_bs_preprocess_webform_confirmation(&$variables) {
+  $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  $variables['thanks_layout'] = $variables['webform']->id() === 'contact' && _ccc_bs_feature('thanks');
+  if (!$variables['thanks_layout']) {
+    return;
+  }
+  $variables['#attached']['library'][] = 'ccc_bs/refresh-thanks';
+  $variables['projects'] = [];
+  // Bay and Beach Club, Pyramid Automotive and Koin King.
+  foreach (\Drupal\node\Entity\Node::loadMultiple([14, 191, 49]) as $node) {
+    $variables['#cache']['tags'][] = 'node:' . $node->id();
+    $file = $node->get('field_screenshot')->entity;
+    if (!$node->isPublished() || !$file) {
+      continue;
+    }
+    $variables['projects'][] = [
+      'title' => $node->label(),
+      'url' => $node->toUrl()->toString(),
+      'text' => $node->get('body')->summary,
+      'image' => [
+        '#theme' => 'image_style',
+        '#style_name' => 'portfolio_card',
+        '#uri' => $file->getFileUri(),
+        '#alt' => '',
+        '#attributes' => ['loading' => 'lazy', 'class' => ['img-responsive']],
+      ],
+    ];
   }
 }

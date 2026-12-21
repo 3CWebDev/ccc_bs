@@ -53,6 +53,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_mockup'),
       '#weight' => -96,
   ];
+  $form['refresh_thanks'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new contact confirmation page'),
+      '#description' => t('Needs the refreshed design. Preview it with /contact/confirmation?theme_preview=1. When off, the message in the webform settings is shown.'),
+      '#default_value' => theme_get_setting('refresh_thanks'),
+      '#weight' => -95,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

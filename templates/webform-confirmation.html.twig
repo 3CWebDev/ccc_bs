@@ -1,0 +1,70 @@
+{#
+/**
+ * @file
+ * Webform confirmation. The contact form gets a fuller page when the
+ * "refresh_thanks" theme setting is on; otherwise this is the module's markup.
+ */
+#}
+{{ attach_library('webform/webform.confirmation') }}
+
+{% if progress %}
+  {{ progress }}
+{% endif %}
+
+{% if thanks_layout %}
+<div{{ attributes.addClass('webform-confirmation', 'thanks') }}>
+  <div class="thanks-sent">
+    <svg class="thanks-check" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="24" fill="#2e7d32"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <p class="thanks-lead"><strong>Your message has been sent.</strong></p>
+      <p>We usually reply in less than 24 hours.</p>
+    </div>
+  </div>
+
+  <div class="thanks-columns">
+    <div>
+      <h2>What happens next</h2>
+      <ol class="thanks-steps">
+        <li><strong>We review your message.</strong> If you gave us a website address, we take a look at the site too.</li>
+        <li><strong>We get in touch.</strong> We may have a few questions about what you need and when you need it.</li>
+        <li><strong>We suggest a way forward.</strong> You get honest advice, even if the answer is that you don't need us.</li>
+      </ol>
+    </div>
+    <aside class="thanks-call" aria-label="Call us">
+      <h2>Need us sooner?</h2>
+      <p>Call and talk it through with us.</p>
+      <p><a class="btn btn-primary btn-lg" href="tel:+1-727-386-6424">Call (727) 386-6424</a></p>
+    </aside>
+  </div>
+
+  {% if projects %}
+  <h2>While you wait, see some of our work</h2>
+  <div class="thanks-projects">
+    {% for project in projects %}
+    <div class="pf-card">
+      <a class="pf-shot" href="{{ project.url }}" tabindex="-1" aria-hidden="true">{{ project.image }}</a>
+      <div class="pf-body">
+        <h3><a href="{{ project.url }}">{{ project.title }}</a></h3>
+        <p>{{ project.text }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p class="thanks-more"><a href="/web-design/tampa-bay/drupal-website-portfolio">See our full portfolio</a> or <a href="/">return to the homepage</a>.</p>
+</div>
+{% else %}
+<div{{ attributes.addClass('webform-confirmation') }}>
+
+  {% if message %}
+    <div class="webform-confirmation__message">{{ message }}</div>
+  {% endif %}
+
+  {% if back %}
+  <div class="webform-confirmation__back">
+    <a href="{{ back_url }}" rel="prev"{{ back_attributes }}>{{ back_label }}</a>
+  </div>
+  {% endif %}
+
+</div>
+{% endif %}

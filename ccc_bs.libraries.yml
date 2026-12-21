@@ -47,3 +47,8 @@ refresh-article:
   css:
     theme:
       css/refresh-article.css: { weight: 130 }
+refresh-thanks:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-thanks.css: { weight: 140 }

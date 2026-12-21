@@ -1,0 +1,22 @@
+/* Contact confirmation page. Loaded only when the "refresh_thanks" theme setting is on, or with ?theme_preview=1. */
+.thanks { margin-bottom: 3em; }
+.thanks h2 { margin: 0 0 .7em; color: #004a85; font-size: 26px; line-height: 1.3; }
+.thanks-sent { display: flex; align-items: center; margin: 1.5em 0 2.5em; padding: 20px 24px; border-left: 4px solid #2e7d32; border-radius: 6px; background: #eef7ef; }
+.thanks-sent p { margin: 0; }
+.thanks-sent .thanks-lead { font-size: 22px; line-height: 1.4; }
+.thanks-check { flex: none; margin-right: 20px; }
+.thanks-columns { display: grid; grid-template-columns: 1fr; grid-gap: 30px; margin-bottom: 3em; }
+.thanks-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.thanks-steps li { position: relative; margin: 0 0 1.1em; padding-left: 52px; min-height: 36px; line-height: 1.6; counter-increment: step; }
+.thanks-steps li::before { position: absolute; top: 0; left: 0; width: 34px; height: 34px; border-radius: 50%; background: #0059a0; color: #fff; font-weight: 700; line-height: 34px; text-align: center; content: counter(step); }
+.thanks-call { align-self: start; padding: 1.5em; border-top: 4px solid #0059a0; border-radius: 6px; background: #eef6fb; }
+.thanks-call p:last-child { margin-bottom: 0; }
+.thanks-projects { display: grid; grid-template-columns: 1fr; grid-gap: 28px; margin-bottom: 2em; }
+.thanks .pf-body h3 { margin: 0 0 .5em; font-size: 22px; }
+.thanks .pf-body p { margin-bottom: 0; }
+@media screen and (min-width: 768px) {
+  .thanks-projects { grid-template-columns: repeat(3, 1fr); }
+}
+@media screen and (min-width: 992px) {
+  .thanks-columns { grid-template-columns: minmax(0, 1fr) 340px; grid-gap: 60px; }
+}
