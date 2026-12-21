@@ -28,3 +28,9 @@ refresh-preview:
   version: 1.0
   js:
     js/preview.js: { preprocess: false }
+
+refresh-home:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-home.css: { weight: 110 }

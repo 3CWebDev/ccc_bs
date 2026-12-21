@@ -25,6 +25,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh'),
       '#weight' => -100,
   ];
+  $form['refresh_home'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the front page cards, compact phone header and single call to action'),
+      '#description' => t('Needs the refreshed design. Turn off to return to the previous layout. Preview it with ?theme_preview=1 on any page.'),
+      '#default_value' => theme_get_setting('refresh_home'),
+      '#weight' => -99,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

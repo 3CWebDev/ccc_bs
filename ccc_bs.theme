@@ -11,12 +11,20 @@ function _ccc_bs_refresh() {
  * Whether this request is a design preview (?theme_preview=1).
  */
 function _ccc_bs_refresh_preview() {
-  return !theme_get_setting('refresh') && \Drupal::request()->query->get('theme_preview') === '1';
+  return !(theme_get_setting('refresh') && theme_get_setting('refresh_home')) && \Drupal::request()->query->get('theme_preview') === '1';
+}
+
+/**
+ * Whether to use the second set of refinements, which builds on the first.
+ */
+function _ccc_bs_refresh_home() {
+  return (theme_get_setting('refresh') && theme_get_setting('refresh_home')) || _ccc_bs_refresh_preview();
 }
 
 function ccc_bs_preprocess_page(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['refresh'] = _ccc_bs_refresh();
+  $variables['refresh_home'] = _ccc_bs_refresh_home();
   $variables['facebook'] = theme_get_setting('facebook');
   $variables['twitter'] = theme_get_setting('twitter');
   $variables['youtube'] = theme_get_setting('youtube');
@@ -59,6 +67,9 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   if (_ccc_bs_refresh()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh';
   }
+  if (_ccc_bs_refresh_home()) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-home';
+  }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
     $attachments['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
@@ -91,5 +102,57 @@ function ccc_bs_preprocess_breadcrumb(&$variables) {
       'text' => t('Portfolio'),
       'url' => '/web-design/tampa-bay/drupal-website-portfolio',
     ];
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block.html.twig.
+ */
+function ccc_bs_preprocess_block(&$variables) {
+  if (($variables['elements']['#id'] ?? '') !== 'ccc_bs_ccc_block_1') {
+    return;
+  }
+  $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  $variables['#cache']['contexts'][] = 'url.path.is_front';
+  if (_ccc_bs_refresh_home() && \Drupal::service('path.matcher')->isFrontPage()) {
+    $variables['label'] = t('Ready to talk about your website?');
+  }
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for field.html.twig.
+ *
+ * Front page: mark the service rows as cards, and move the closing call to
+ * action into the skyline banner so there is only one.
+ */
+function ccc_bs_preprocess_field(&$variables) {
+  if ($variables['field_name'] !== 'body') {
+    return;
+  }
+  $entity = $variables['element']['#object'];
+  $is_home = $entity->getEntityTypeId() === 'node' && $entity->id() == 1;
+  $is_banner = $entity->getEntityTypeId() === 'block_content' && $entity->uuid() === '8a56f5db-da1d-4bf6-8c1a-300a4d5770b6';
+  if (!$is_home && !$is_banner) {
+    return;
+  }
+  $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  $variables['#cache']['contexts'][] = 'url.path.is_front';
+  if (!_ccc_bs_refresh_home() || !\Drupal::service('path.matcher')->isFrontPage() || !isset($variables['items'][0]['content']['#text'])) {
+    return;
+  }
+  $text = &$variables['items'][0]['content']['#text'];
+  if ($is_banner) {
+    $text = '<p>Tell us what you\'re trying to accomplish, whether that\'s a new site, a Drupal upgrade, a fix for something that\'s broken, or an AI feature you\'ve been wondering about.</p><p>We\'ll get back to you promptly with honest advice, even if the answer is that you don\'t need us.</p><p>Send a message here or call <a href="tel:+1-727-386-6424">(727) 386-6424</a>.</p>';
+    return;
+  }
+  $start = strpos($text, '<h2>What we do</h2>');
+  $end = strpos($text, '<h2>Features we build');
+  if ($start !== FALSE && $end > $start) {
+    $cards = str_replace('<div class="row">', '<div class="home-cards">', substr($text, $start, $end - $start));
+    $text = substr($text, 0, $start) . $cards . substr($text, $end);
+  }
+  $cta = strpos($text, '<h2>Ready to talk about your website?</h2>');
+  if ($cta !== FALSE) {
+    $text = substr($text, 0, $cta);
   }
 }
