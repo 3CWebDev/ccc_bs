@@ -32,6 +32,20 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_home'),
       '#weight' => -99,
   ];
+  $form['refresh_speed'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Load reCAPTCHA and the skyline photo only when needed'),
+      '#description' => t('Needs the refreshed design. Preview it with ?theme_preview=1 on any page.'),
+      '#default_value' => theme_get_setting('refresh_speed'),
+      '#weight' => -98,
+  ];
+  $form['refresh_article'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new article layout'),
+      '#description' => t('Needs the refreshed design. Preview it with ?theme_preview=1 on any article.'),
+      '#default_value' => theme_get_setting('refresh_article'),
+      '#weight' => -97,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

@@ -1,0 +1,9 @@
+/* Faster loading: skyline photo waits until it is near the screen, and phones get a smaller file. */
+#cta-two { background-color: #12304d; background-position: center; background-repeat: no-repeat; background-size: cover; }
+.lazy-bg #cta-two:not(.is-near) { background-image: none; }
+@media screen and (max-width: 767px) {
+  #cta-two { background-image: url(images/tampa-skyline-small.jpg); }
+}
+/* Keep the space for the security check so the form doesn't jump when it loads. */
+.g-recaptcha { min-height: 78px; }
+.g-recaptcha:empty::before { display: block; padding-top: 1em; font-size: 14px; content: "A quick security check appears here when you start the form."; }

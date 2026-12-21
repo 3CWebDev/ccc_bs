@@ -34,3 +34,16 @@ refresh-home:
   css:
     theme:
       css/refresh-home.css: { weight: 110 }
+
+refresh-speed:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-speed.css: { weight: 120 }
+  js:
+    js/speed.js: { preprocess: false }
+refresh-article:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-article.css: { weight: 130 }

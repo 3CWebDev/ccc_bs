@@ -95,8 +95,20 @@
     {{ title_suffix }}
 
 
+    {% if article_layout %}
+    <div class="article-layout">
+    <div class="article-main">
+        {% if old_versions %}
+            <div class="article-note"><p><strong>Written for Drupal {{ old_versions }}.</strong> {{ old_versions_many ? 'Those versions no longer get' : 'That version no longer gets' }} security updates. <a href="/drupal-6-7-8-upgrade-migration-services">See how we upgrade older Drupal sites</a>.</p></div>
+        {% endif %}
+    {% endif %}
+
     <div{{ content_attributes.addClass('content') }}>
-        {{ content|without('field_comments', 'field_youtube_video_id') }}
+        {% if old_versions %}
+            {{ content|without('field_comments', 'field_youtube_video_id', 'field_drupal_version') }}
+        {% else %}
+            {{ content|without('field_comments', 'field_youtube_video_id') }}
+        {% endif %}
     </div>
 
     {% if teaser == false %}
@@ -104,7 +116,7 @@
             <br />
             <h2><i class="fab fa-youtube"></i> Video Tutorial of this Article</h2>
             <div class="video-wrapper">
-                <iframe width="1280" height="720" src="https://www.youtube.com/embed/{{ content.field_youtube_video_id.0 }}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <iframe{% if article_layout %} loading="lazy" title="Video: {{ node.label }}"{% endif %} width="1280" height="720" src="https://www.youtube.com/embed/{{ content.field_youtube_video_id.0 }}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
         {% endif %}
     {% endif %}
@@ -122,7 +134,18 @@
         </div>
     </footer>
     {% endif %}
+    {% if article_layout %}
+    </div>
+    <aside class="article-help" aria-label="Get help">
+        <h2>Need help with this?</h2>
+        <p>We're Drupal specialists in Tampa Bay. We can fix a problem, build what you need or upgrade your site.</p>
+        <p><a class="btn btn-primary" href="/contact">Ask a question</a></p>
+        <p>or call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a></p>
+    </aside>
+    </div>
+    {% else %}
     <hr />
+    {% endif %}
 
     {{ content.field_comments }}
 
