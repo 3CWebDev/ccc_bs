@@ -102,6 +102,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_menu'),
       '#weight' => -89,
   ];
+  $form['refresh_lightbox'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Open article images larger when clicked'),
+      '#description' => t('Needs the refreshed design and the new article layout. Preview it with ?theme_preview=1 on any article.'),
+      '#default_value' => theme_get_setting('refresh_lightbox'),
+      '#weight' => -88,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

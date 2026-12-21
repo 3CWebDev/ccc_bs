@@ -39,7 +39,7 @@ refresh-speed:
   js:
     js/speed.js: { preprocess: false }
 refresh-article:
-  version: 1.0
+  version: 1.1
   css:
     theme:
       css/refresh-article.css: { weight: 130 }
@@ -82,3 +82,13 @@ refresh-menu:
       css/refresh-menu.css: { weight: 190 }
   js:
     js/menu.js: { preprocess: false }
+
+refresh-lightbox:
+  version: 1.1
+  css:
+    theme:
+      css/refresh-lightbox.css: { weight: 200 }
+  js:
+    js/lightbox.js: { preprocess: false }
+  dependencies:
+    - core/drupalSettings

@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -492,6 +492,9 @@ function ccc_bs_preprocess_node(&$variables) {
     return;
   }
   $variables['#attached']['library'][] = 'ccc_bs/refresh-article';
+  if (_ccc_bs_feature('lightbox')) {
+    $variables['#attached']['library'][] = 'ccc_bs/refresh-lightbox';
+  }
   // Drupal 10 and older no longer get security updates.
   $versions = array_map('intval', array_column($node->get('field_drupal_version')->getValue(), 'value'));
   sort($versions);
