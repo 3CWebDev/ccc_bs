@@ -95,6 +95,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_related'),
       '#weight' => -90,
   ];
+  $form['refresh_menu'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Open phone submenus with a tap anywhere on the menu item'),
+      '#description' => t('Needs the refreshed design. Preview it on a phone with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_menu'),
+      '#weight' => -89,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

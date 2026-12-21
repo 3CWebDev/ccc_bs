@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -165,6 +165,15 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   }
   if (_ccc_bs_feature('modules')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-modules';
+  }
+  if (_ccc_bs_feature('menu')) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-menu';
+    // Phone menu: open submenus in place, and show a close button.
+    $attachments['#attached']['drupalSettings']['responsive_menu']['custom']['options'] = [
+      'slidingSubmenus' => FALSE,
+      'navbar' => ['add' => FALSE],
+      'navbars' => [['position' => 'top', 'content' => ['<span class="menu-heading">Menu</span>', 'close']]],
+    ];
   }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';

@@ -74,3 +74,11 @@ refresh-modules:
   css:
     theme:
       css/refresh-modules.css: { weight: 180 }
+
+refresh-menu:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-menu.css: { weight: 190 }
+  js:
+    js/menu.js: { preprocess: false }

@@ -1,0 +1,11 @@
+/* Phone menu: roomier rows, a clear open state and an indented submenu */
+#off-canvas .mm-listitem__text { padding-top: 14px; padding-bottom: 14px; font-size: 15px; line-height: 20px; white-space: normal; }
+#off-canvas .mm-listitem_selected > .mm-listitem__text { box-shadow: inset 4px 0 0 #5bc0eb; font-weight: 700; }
+#off-canvas .mm-listitem_vertical > .mm-listitem__btn { height: 48px; pointer-events: none; }
+#off-canvas .mm-listitem_vertical > .mm-listitem__btn::after { transition: transform .2s; }
+#off-canvas .mm-listitem_opened > .mm-listitem__text { font-weight: 700; }
+#off-canvas .mm-listitem_vertical .mm-panel .mm-listitem__text { padding-left: 34px; font-size: 14px; }
+#off-canvas a:focus-visible { outline: 2px solid #5bc0eb; outline-offset: -2px; }
+#off-canvas .mm-navbar .mm-btn_close { width: 52px; }
+@media (prefers-reduced-motion: reduce) { #off-canvas .mm-listitem_vertical > .mm-listitem__btn::after { transition: none; } }
+#off-canvas .menu-heading { flex: 1; padding: 0 20px; text-align: left; font-weight: 700; }
