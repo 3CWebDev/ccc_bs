@@ -135,6 +135,17 @@
     </footer>
     {% endif %}
     {% if article_layout %}
+    {% if related %}
+        <section class="article-related" aria-labelledby="related-heading">
+            <h2 id="related-heading">Keep reading</h2>
+            <ul>
+            {% for item in related %}
+                <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.version %} <span>Drupal {{ item.version }}</span>{% endif %}</li>
+            {% endfor %}
+            </ul>
+            <p class="article-service"><strong><a href="{{ related_service.url }}">{{ related_service.title }}</a></strong> {{ related_service.text }}</p>
+        </section>
+    {% endif %}
     </div>
     <aside class="article-help" aria-label="Get help">
         {% if upgrade_check %}

@@ -68,3 +68,9 @@ refresh-about:
   css:
     theme:
       css/refresh-about.css: { weight: 170 }
+
+refresh-modules:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-modules.css: { weight: 180 }

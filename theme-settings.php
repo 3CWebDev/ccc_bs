@@ -81,6 +81,20 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_about'),
       '#weight' => -92,
   ];
+  $form['refresh_modules'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show the Drupal modules we created'),
+      '#description' => t('On the front page, Drupal development page and About page. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_modules'),
+      '#weight' => -91,
+  ];
+  $form['refresh_related'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show related articles and a matching service after each article'),
+      '#description' => t('Needs the refreshed design and the new article layout. Preview it with ?theme_preview=1 on any article.'),
+      '#default_value' => theme_get_setting('refresh_related'),
+      '#weight' => -90,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

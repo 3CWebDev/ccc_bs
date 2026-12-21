@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -163,12 +163,19 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   if (_ccc_bs_feature('about')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-about';
   }
+  if (_ccc_bs_feature('modules')) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-modules';
+  }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
     $attachments['#attached']['http_header'][] = ['X-Robots-Tag', 'noindex'];
   }
 
   $route = \Drupal::routeMatch();
+  $node = $route->getParameter('node');
+  if ($route->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface) {
+    _ccc_bs_node_head($attachments, $node);
+  }
   $webform = $route->getRawParameter('webform');
   if ($webform === 'upgrade_check' && !theme_get_setting('refresh_upgrade')) {
     // Not announced yet: keep it out of search results.
@@ -189,6 +196,101 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
       $item[0]['#attributes']['content'] = 'noindex, follow';
     }
   }
+}
+
+/**
+ * Adds breadcrumb and service schema, and gives articles their own share image.
+ */
+function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node) {
+  $base = 'https://3cwebservices.com';
+  $url = $base . $node->toUrl()->toString();
+  $services = [
+    3 => 'Website design and development',
+    47 => 'Website hosting',
+    65 => 'Drupal development',
+    89 => 'Ecommerce website development',
+    90 => 'Drupal module development',
+    95 => 'Search engine optimization',
+    171 => 'Drupal upgrades and migration',
+    200 => 'Drupal support and maintenance',
+    201 => 'AI integration',
+  ];
+  $parents = [
+    'article' => ['Drupal Articles', '/articles'],
+    'website' => ['Portfolio', '/web-design/tampa-bay/drupal-website-portfolio'],
+  ];
+  $parent = $parents[$node->bundle()] ?? NULL;
+  if (isset($services[$node->id()])) {
+    $parent = ['Web Services', '/web-services'];
+  }
+
+  // Share images are made by hand; articles without one keep the default.
+  $image = NULL;
+  $uri = 'public://images/share/article-' . $node->id() . '.png';
+  if ($node->bundle() === 'article' && file_exists($uri)) {
+    $image = $base . '/sites/default/files/images/share/article-' . $node->id() . '.png?v=' . filemtime($uri);
+  }
+  $description = '';
+  foreach ($attachments['#attached']['html_head'] ?? [] as $key => $item) {
+    $tag = &$attachments['#attached']['html_head'][$key][0];
+    if ($item[1] === 'description') {
+      $description = $item[0]['#attributes']['content'] ?? '';
+    }
+    if ($image && in_array($item[1], ['og_image', 'og_image_secure_url', 'twitter_cards_image', 'og_image_0', 'og_image_secure_url_0'], TRUE)) {
+      $tag['#attributes']['content'] = $image;
+    }
+    if ($image && in_array($item[1], ['og_image_alt', 'twitter_cards_image_alt', 'og_image_alt_0'], TRUE)) {
+      $tag['#attributes']['content'] = $node->label();
+    }
+    if ($image && $item[1] === 'schema_metatag' && ($data = json_decode((string) ($item[0]['#value'] ?? ''), TRUE)) && isset($data['@graph'])) {
+      foreach ($data['@graph'] as &$thing) {
+        if (($thing['@type'] ?? '') === 'TechArticle') {
+          $thing['image'] = ['@type' => 'ImageObject', 'url' => $image, 'width' => 1200, 'height' => 630];
+          $thing['mainEntityOfPage'] = $url;
+        }
+      }
+      unset($thing);
+      $tag['#value'] = \Drupal\Core\Render\Markup::create(json_encode($data, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+    }
+    unset($tag);
+  }
+  if (!$parent) {
+    return;
+  }
+
+  $graph = [];
+  $trail = [['Home', '/'], $parent, [$node->label(), NULL]];
+  $items = [];
+  foreach ($trail as $position => [$name, $path]) {
+    $items[] = [
+      '@type' => 'ListItem',
+      'position' => $position + 1,
+      'name' => $name,
+      'item' => $path === NULL ? $url : $base . $path,
+    ];
+  }
+  $graph[] = ['@type' => 'BreadcrumbList', '@id' => $url . '#breadcrumb', 'itemListElement' => $items];
+  if (isset($services[$node->id()])) {
+    $graph[] = [
+      '@type' => 'Service',
+      '@id' => $url . '#service',
+      'name' => $node->label(),
+      'serviceType' => $services[$node->id()],
+      'description' => $description,
+      'url' => $url,
+      'provider' => ['@id' => $base . '/#business'],
+      'areaServed' => [
+        ['@type' => 'Place', 'name' => 'Tampa Bay, Florida'],
+        ['@type' => 'Country', 'name' => 'United States'],
+      ],
+    ];
+  }
+  $attachments['#attached']['html_head'][] = [[
+    '#type' => 'html_tag',
+    '#tag' => 'script',
+    '#attributes' => ['type' => 'application/ld+json'],
+    '#value' => \Drupal\Core\Render\Markup::create(json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)),
+  ], 'ccc_bs_schema'];
 }
 
 /**
@@ -245,6 +347,22 @@ function ccc_bs_preprocess_field(&$variables) {
       // Just above the closing call to action, or at the end without one.
       $cta = strrpos($body, '<div class="lp-cta">');
       $body = $cta === FALSE ? $body . $figure : substr($body, 0, $cta) . $figure . substr($body, $cta);
+      unset($body);
+    }
+  }
+  // The modules we created, on the front page, Drupal page and About page.
+  if ($entity->getEntityTypeId() === 'node' && in_array($entity->id(), [1, 65, 234])) {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (_ccc_bs_feature('modules') && isset($variables['items'][0]['content']['#text'])) {
+      $body = &$variables['items'][0]['content']['#text'];
+      $intro = 'We create free modules and share them with everyone who uses Drupal. These numbers come from Drupal.org.';
+      if ($entity->id() == 234) {
+        $body = preg_replace('#<h2>Giving back to Drupal</h2>\s*<p>.*?</p>#s', _ccc_bs_module_credentials('Giving back to Drupal', 'Drupal is free because people share their work, and we do our part. We created these modules, and we write <a href="/articles">Drupal articles</a> to help other site owners and developers. You can see more on <a href="https://www.drupal.org/u/3cwebdev">our Drupal.org profile</a>.'), $body, 1) ?? $body;
+      }
+      else {
+        $before = $entity->id() == 1 ? '<h2>Features we build' : '<h2>Why work with a Drupal specialist?</h2>';
+        $body = str_replace($before, _ccc_bs_module_credentials('Thousands of Drupal sites use our modules', $intro) . $before, $body);
+      }
       unset($body);
     }
   }
@@ -374,6 +492,95 @@ function ccc_bs_preprocess_node(&$variables) {
   }
   // Offer the free upgrade check there, and on the Drupal 10 end of life article.
   $variables['upgrade_check'] = (!empty($variables['old_versions']) || $node->id() == 205) && _ccc_bs_feature('upgrade');
+  if (_ccc_bs_feature('related')) {
+    $variables['#cache']['tags'][] = 'node_list:article';
+    [$variables['related'], $variables['related_service']] = _ccc_bs_related_articles($node);
+  }
+}
+
+/**
+ * Finds up to three published articles on the same topic, and a service page.
+ *
+ * New articles that are not listed here get the latest articles.
+ */
+function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
+  $topics = [
+    'upgrades' => [
+      [205, 213, 214, 221, 225, 227, 230],
+      ['/drupal-6-7-8-upgrade-migration-services', t('Drupal upgrades and migration'), t('We move older Drupal sites to Drupal 11 and keep your content, URLs and search rankings.')],
+    ],
+    'code' => [
+      [88, 91, 96, 98, 100, 104, 106, 107, 167, 214, 226],
+      ['/custom-website-coding', t('Custom modules and integrations'), t('When no module does what you need, we write it.')],
+    ],
+    'commerce' => [
+      [129, 140],
+      ['/custom-ecommerce-solutions', t('Ecommerce websites'), t('We build and fix Drupal Commerce stores, from checkout to shipping and reports.')],
+    ],
+    'modules' => [
+      [92, 108, 128, 136, 140, 170, 235, 227],
+      ['/drupal-website-specialist', t('Drupal development'), t('New Drupal sites, custom modules, and help with sites other developers built.')],
+    ],
+    'theming' => [
+      [109, 130, 212, 219, 222, 223, 224, 123],
+      ['/website-design-development-services', t('Website design and development'), t('Custom websites that are fast and easy for your team to manage.')],
+    ],
+    'search' => [
+      [220, 228, 232, 233, 221],
+      ['/seo-search-engine-optimization', t('SEO services'), t('On-site SEO from developers: page titles, structured data, redirects and speed.')],
+    ],
+    'views' => [
+      [105, 125, 231, 104, 220],
+      ['/drupal-website-specialist', t('Drupal development'), t('New Drupal sites, custom modules, and help with sites other developers built.')],
+    ],
+    'care' => [
+      [87, 94, 121, 133, 211, 217, 218, 225, 229, 230, 231, 232],
+      ['/drupal-support-maintenance', t('Drupal support and maintenance'), t('Security updates, backups, monitoring and a developer on call.')],
+    ],
+  ];
+  $same = [];
+  $service = $topics['modules'][1];
+  $found = FALSE;
+  foreach ($topics as [$nids, $page]) {
+    if (in_array((int) $node->id(), $nids, TRUE)) {
+      // The first topic an article is listed under decides the service page.
+      $service = $found ? $service : $page;
+      $found = TRUE;
+      $same = array_merge($same, $nids);
+    }
+  }
+  $query = fn() => \Drupal::entityQuery('node')->accessCheck(TRUE)
+    ->condition('type', 'article')->condition('status', 1)
+    ->condition('nid', $node->id(), '<>')->sort('created', 'DESC');
+  $ids = $same ? array_values($query()->condition('nid', $same, 'IN')->range(0, 3)->execute()) : [];
+  if (count($ids) < 3) {
+    $ids = array_slice(array_values(array_unique(array_merge($ids, array_values($query()->range(0, 6)->execute())))), 0, 3);
+  }
+  $related = [];
+  foreach (\Drupal\node\Entity\Node::loadMultiple($ids) as $article) {
+    $versions = array_column($article->get('field_drupal_version')->getValue(), 'value');
+    sort($versions);
+    $related[] = [
+      'title' => trim($article->label()),
+      'url' => $article->toUrl()->toString(),
+      'version' => implode(', ', $versions),
+    ];
+  }
+  return [$related, ['url' => $service[0], 'title' => $service[1], 'text' => $service[2]]];
+}
+
+/**
+ * The Drupal modules we created, for the home, About and Drupal pages.
+ *
+ * Usage numbers are from Drupal.org, December 2026.
+ */
+function _ccc_bs_module_credentials($heading, $intro) {
+  return '<section class="module-credits"><h2>' . $heading . '</h2><p>' . $intro . '</p><div class="module-cards">'
+    . '<div class="module-card"><p class="module-count"><strong>2,000+</strong> sites</p><h3>Super Login</h3><p>A better login, password reset and registration page. Now ready for Drupal 12.</p>'
+    . '<p class="module-links"><a href="/drupal/super-login-2-2-0">What\'s new in 2.2.0</a> <a href="https://www.drupal.org/project/super_login">Super Login on Drupal.org</a></p></div>'
+    . '<div class="module-card"><p class="module-count"><strong>1,800+</strong> sites</p><h3>Commerce Abandoned Carts</h3><p>Emails shoppers who leave a Drupal Commerce store before they finish checking out.</p>'
+    . '<p class="module-links"><a href="https://www.drupal.org/project/commerce_abandoned_carts">Commerce Abandoned Carts on Drupal.org</a></p></div>'
+    . '</div></section>';
 }
 
 /**
