@@ -1,0 +1,31 @@
+.webform-submission-form{
+  @media #{$tablet} {
+
+  }
+  @media #{$normal} {
+    width:40%;
+    float:left;
+  }
+  @media #{$wide} {
+
+  }
+
+
+}
+#block-contactinfo{
+  @media #{$normal} {
+    width:60%;
+    float:right;
+    margin-top:2em;
+    padding-left:1em;
+  }
+}
+
+#block-webform input,
+#block-webform textarea{
+  background:#fff;
+}
+
+.captcha{
+  clear:both;
+}

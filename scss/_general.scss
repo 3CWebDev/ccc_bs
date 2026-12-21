@@ -1,5 +1,19 @@
-html, p, h1, h2, h3, h4, address, li{
+html {
+  font-size: 62.5%;
+}
+body {
   font-family:$sans_serif_font_family;
+  font-weight: 400;
+  /*font-size: 16px;*/
+  line-height: 1.7;
+  color: #777;
+  margin-top:0 !important;
+  font-display: swap;
+}
+
+h1,h2,h3,h4,h5{
+  font-family:$serif_font_family;
+  font-display: swap;
 }
 
 @media #{$normal} {
@@ -7,4 +21,210 @@ html, p, h1, h2, h3, h4, address, li{
     float: right;
   }
 }
+a{
+  &:hover{
+    text-decoration: none;
+  }
+}
 
+#block-ccc-bs-ccc-block-5{
+  clear:both;
+}
+
+.page-node-type-article article img{
+  width: 100%;
+  height: auto;
+}
+.page-node-type-article article .author img{
+  width:auto;
+}
+
+.video-wrapper{
+  overflow:hidden;
+  padding-bottom:56.25%;
+  position:relative;
+  height:0;
+}
+.video-wrapper iframe{
+  left:0;
+  top:0;
+  height:100%;
+  width:100%;
+  position:absolute;
+}
+
+p{
+  font-size: 1.25em;
+  margin: 0 0 1.5em 0;
+  line-height: 1.75;
+  &.heading{
+    font-size:1.5em;
+    color:$primary_color;
+    border-bottom:1px solid $secondary_color;
+    padding:2em 0 1em 0;
+    margin-bottom:1em;
+  }
+}
+.main-container{
+  li{
+    font-size: 1.125em;
+  }
+}
+
+.main-container{
+  margin-top:1.5em;
+  margin-bottom:3em;
+}
+.page-node-type-article{
+  .main-container{
+    ul,ol{
+      margin:1em auto;
+    }
+    img{
+      margin:auto;
+      text-align: center;
+    }
+  }
+}
+
+.portfolio{
+  p{
+    font-size:1.25em;
+    text-align: center;
+  }
+}
+
+
+.path-frontpage{
+  .page-header{
+    display:none;
+  }
+}
+
+.container{
+  position: relative;
+}
+
+.cols{
+
+  @media #{$normal} {
+    -webkit-columns: 3em 2; /* Chrome, Safari, Opera */
+    -moz-columns: 3em 2; /* Firefox */
+    columns: 3em 2;
+  }
+  @media #{$wide} {
+    -webkit-columns: 3em 3; /* Chrome, Safari, Opera */
+    -moz-columns: 3em 3; /* Firefox */
+    columns: 3em 3;
+  }
+
+}
+.region-header{
+  min-height:125px;
+  margin-top:1.5em;
+  @media #{$normal} {
+    margin-top:0;
+  }
+  text-align: center;
+  @media #{$normal} {
+    text-align: left;
+  }
+}
+
+.logo{
+
+  float:none !important;
+  position: relative;
+  top:20px;
+
+  @media #{$normal} {
+    float:left;
+  }
+}
+
+.img-right{
+  text-align: center;
+  @media #{$normal} {
+    float:right;
+    margin:0 0 1em 1em;
+  }
+}
+
+.grad-bar{
+  height:3px;
+  width:100%;
+  background-image: linear-gradient(to right, #57cced, #3894d3, #00589f);
+}
+
+.author-info{
+  padding:.5em;
+  margin:.5em;
+  border:1px solid #ccc;
+  font-size:.85em;
+  background:#eee;
+  p.author{
+    font-size:1em;
+    margin:0;
+    line-height:1;
+    border-bottom:1px solid #ddd;
+    margin-bottom:.5em;
+    padding-bottom:.5em;
+  }
+  .author{
+    img{
+      float:right;
+      margin: 0 0 1em 1em;
+    }
+  }
+}
+
+.field--name-field-sections{
+  .field--items > .field--item:not(:last-of-type){
+    border-bottom:1px solid #ccc;
+    margin-bottom:2em;
+    padding-bottom:2em;
+  }
+}
+.field--name-field-drupal-version{
+  .field--items{
+    .field--item{
+      display: inline-block;
+    }
+  }
+
+}
+
+.page-node-type-article article .field--name-body{
+  margin-top:2.5em;
+  clear:both;
+}
+.field--item .paragraph{
+
+  .field--name-field-link{
+    font-size:1em;
+    margin:2em 0 1em 0;
+    text-align:center;
+    :before{
+      font-family: 'Font Awesome 5 Free';
+      content: "\f0c1";
+      font-weight: 900;
+      margin-right:1em;
+    }
+  }
+  .field--name-field-section-img{
+    margin:1em 0;
+    img{
+      width: 100%;
+      max-width: 480px;
+    }
+  }
+}
+/* Testimonial carousel */
+.testimonial-carousel { padding: 0 60px 30px; }
+.testimonial-carousel blockquote { border-left: 5px solid #0059a0; margin: 0; min-height: 150px; }
+.testimonial-carousel .carousel-control { background-image: none; width: 50px; color: #0059a0; text-shadow: none; }
+.testimonial-carousel .carousel-control:hover, .testimonial-carousel .carousel-control:focus { color: #3ba6dd; }
+.testimonial-carousel .carousel-indicators { bottom: 0; margin-bottom: 0; }
+.testimonial-carousel .carousel-indicators li { border-color: #0059a0; }
+.testimonial-carousel .carousel-indicators .active { background-color: #0059a0; }
+@media (max-width: 767px) { .testimonial-carousel { padding: 0 35px 30px; } .testimonial-carousel .carousel-control { width: 30px; } }

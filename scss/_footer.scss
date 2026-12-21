@@ -4,4 +4,28 @@
   a{
     color:#fff;
   }
+  #block-headercontactinfo-2{
+
+    @media #{$tablet} {
+      position: absolute;
+      top:-1em;
+      right:1em;
+    }
+  }
+  #footer-wrapper{
+    background: url(images/logo-footer.png) center bottom no-repeat;
+    padding-bottom:100px;
+    @media #{$tablet} {
+      padding-bottom:20px;
+      background-position: right bottom;
+    }
+    @media #{$normal} {
+
+    }
+    @media #{$wide} {
+
+    }
+
+  }
+
 }

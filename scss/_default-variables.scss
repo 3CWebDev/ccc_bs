@@ -10,13 +10,27 @@
  * ./THEMENAME/bootstrap/assets/stylesheets/bootstrap/_variables.scss
  */
 
-@import url('https://fonts.googleapis.com/css?family=Roboto:400,400i,700');
+@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700|Lato:400,700');
 
 // Set the proper directory for the Bootstrap Glyphicon font.
 $icon-font-path: '../bootstrap/assets/fonts/bootstrap/';
 
-$sans_serif_font_family: 'Roboto', sans-serif;
-$primary_color: #199b43;
-$secondary_color: #199b43;
-$header_wrapper_color: #00aeee;
+$sans_serif_font_family: 'Open Sans', sans-serif;
+$serif_font_family: 'Lato', serif;
+
+$primary_color: #00589f;
+$secondary_color: #57cdeb;
+$third_color: #59cceb;
+$header_wrapper_color: #3894d3;
 $footer_background_color: #333;
+
+$color-primary-light: #81e1b0;
+$color-primary-dark: #345b48;
+$color-secondary-light: #96ed2f;
+$color-secondary-dark: #54841c;
+$color-tertiary-light: #95d2ec;
+$color-tertiary-dark:  #204b5d;
+
+$color-white: #fff;
+$color-grey-light-2: #777;
+$color-black: #000;

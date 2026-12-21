@@ -32,10 +32,8 @@ ol, ul {
 
 // Footer.
 .footer {
-  margin-top: 45px;
   padding-top: 35px;
   padding-bottom: 36px;
-  border-top: 1px solid #E5E5E5;
 }
 
 // Paragraphs.
@@ -66,4 +64,19 @@ p:last-child,
   &:first-child {
     margin-top: 0;
   }
+}
+
+@media (min-width: 768px){
+  .navbar-text {
+    float: none;
+    margin-left: 0;
+    position: relative;
+    top:10px;
+    text-align: center;
+  }
+}
+
+code {
+  padding: initial;
+  font-size: 1em;
 }

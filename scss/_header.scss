@@ -1,0 +1,40 @@
+.navbar-brand{
+  display:none;
+}
+
+
+#block-headercontactinfo{
+  .field--name-body{
+    span{
+      display:block;
+      @media #{$tablet} {
+        display:inline;
+      }
+
+    }
+  }
+  clear:both;
+  text-align: center;
+  font-size:1.25em;
+  margin-left:.5em;
+  @media #{$normal} {
+    position: absolute;
+    top: 1em;
+    right: 1em;
+    margin-bottom:0;
+    margin-left:0;
+  }
+
+  a{
+    color:#333;
+  }
+}
+
+
+
+.logo img{
+  max-width: 100%;
+  height: auto;
+}
+
+

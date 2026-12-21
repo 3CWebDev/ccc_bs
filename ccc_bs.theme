@@ -17,3 +17,40 @@ function ccc_bs_preprocess_html(&$variables) {
     $variables['attributes']['class'][] = 'node-' . $node->id();
   }
 }
+
+/**
+ * Implements hook_form_alter().
+ */
+function ccc_bs_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {
+  // The contact page shows real labels, so it doesn't need placeholders too.
+  // The compact copy of this form in the skyline banner keeps them.
+  if ($form_id === 'webform_submission_contact_add_form' && \Drupal::routeMatch()->getRouteName() === 'entity.webform.canonical') {
+    foreach (['name', 'email', 'your_phone_number', 'message'] as $key) {
+      unset($form['elements'][$key]['#placeholder']);
+    }
+    $form['elements']['topic']['#empty_option'] = t('- Select -');
+    // Show the hint as text; the base theme turns short ones into tooltips.
+    $form['elements']['message']['#smart_description'] = FALSE;
+    $form['elements']['message']['#description'] = t('If you already have a website, please include its address.');
+  }
+}
+
+/**
+ * Implements hook_page_attachments_alter().
+ */
+function ccc_bs_page_attachments_alter(array &$attachments) {
+  $route = \Drupal::routeMatch();
+  $webform = $route->getRawParameter('webform');
+  if ($webform !== 'contact' || empty($attachments['#attached']['html_head'])) {
+    return;
+  }
+  $description = 'Contact 3C Web Services in Largo, FL about a new website, Drupal upgrade, support or AI integration. Call (727) 386-6424 or send us a message.';
+  foreach ($attachments['#attached']['html_head'] as &$item) {
+    if ($route->getRouteName() === 'entity.webform.canonical' && in_array($item[1], ['description', 'og_description', 'twitter_cards_description'], TRUE)) {
+      $item[0]['#attributes']['content'] = $description;
+    }
+    if ($route->getRouteName() === 'entity.webform.confirmation' && $item[1] === 'robots') {
+      $item[0]['#attributes']['content'] = 'noindex, follow';
+    }
+  }
+}

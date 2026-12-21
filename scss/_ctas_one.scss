@@ -1,0 +1,38 @@
+#cta-two{
+  border-top:1px solid $primary_color;
+  border-bottom:1px solid $primary_color;
+  background:url(images/tampa-skyline.jpg);
+  background-size: cover;
+  @media #{$normal} {
+    background:url(images/tampa-skyline-wide.jpg);
+
+  }
+  @media #{$wide} {
+
+  }
+
+
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+}
+
+#block-ccc-bs-ccc-block-1{
+  color:#fff;
+}
+
+@media #{$tablet} {
+
+}
+@media #{$normal} {
+
+}
+@media #{$wide} {
+  #block-ccc-bs-ccc-block-1{
+    float:left;
+    padding:1em 2em;
+
+  }
+
+}

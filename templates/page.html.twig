@@ -52,12 +52,23 @@
  */
 #}
 {% set container = theme.settings.fluid_container ? 'container-fluid' : 'container' %}
-
+<div class="grad-bar"></div>
 {# Header #}
 {% if page.header %}
   {% block header %}
+
       <div class="col-sm-12" role="heading">
           <div class="{{ container }}">
+              <div id="social">
+                  {%  if facebook %}<a href="{{ facebook }}" target="_blank"><i class="social social-facebook"></i></a>{% endif %}
+                  {%  if twitter %}<a href="{{ twitter }}" target="_blank"><i class="social social-twitter"></i></a>{% endif %}
+                  {%  if youtube %}<a href="{{ youtube }}" target="_blank"><i class="social social-youtube"></i></a>{% endif %}
+                  {%  if vimeo %}<a href="{{ vimeo }}" target="_blank"><i class="social social-vimeo"></i></a>{% endif %}
+                  {%  if googleplus %}<a href="{{ googleplus }}" target="_blank"><i class="social social-googleplus"></i></a>{% endif %}
+                  {%  if linkedin %}<a href="{{ linkedin }}" target="_blank"><i class="social social-linkedin"></i></a>{% endif %}
+                  {%  if pinterest %}<a href="{{ pinterest }}" target="_blank"><i class="social social-pinterest"></i></a>{% endif %}
+                  {%  if instagram %}<a href="{{ instagram }}" target="_blank"><i class="social social-instagram"></i></a>{% endif %}
+              </div>
             {{ page.header }}
           </div>
       </div>
@@ -79,6 +90,7 @@
           {% if not navbar_attributes.hasClass(container) %}
             <div class="{{ container }}">
           {% endif %}
+
           <div class="navbar-header">
             {{ page.navigation }}
             {# .btn-navbar is used as the toggle for collapsed navbar content #}
@@ -106,7 +118,7 @@
   {% endblock %}
 {% endif %}
 
-{# Help #}
+
 {% if page.slider %}
     {% block slider %}
         {{ page.slider }}
@@ -154,12 +166,22 @@
           {% endblock %}
         {% endif %}
 
+          {% if page.cta_one %}
+              {% block cta_one %}
+                  <div id="cta-one">
+                    {{ page.cta_one }}
+                  </div>
+              {% endblock %}
+          {% endif %}
+
         {# Content #}
         {% block content %}
           <a id="main-content"></a>
           {{ page.content }}
         {% endblock %}
       </section>
+
+
 
       {# Sidebar Second #}
       {% if page.sidebar_second %}
@@ -173,14 +195,44 @@
   </div>
 {% endblock %}
 
+
+{% if page.content_full_width %}
+    {% block content_full_width %}
+        <div id="content-full-width">
+            {{ page.content_full_width }}
+        </div>
+    {% endblock %}
+{% endif %}
+
+{% if page.cta_two %}
+ {% block cta_two %}
+     <div id="cta-two">
+         <div class="{{ container }}">
+            {{ page.cta_two }}
+         </div>
+     </div>
+ {% endblock %}
+{% endif %}
+
+{% if page.cta_three %}
+  {% block cta_three %}
+      <div id="cta-three">
+          <div class="{{ container }}">
+            {{ page.cta_three }}
+          </div>
+      </div>
+  {% endblock %}
+{% endif %}
+
 {% if page.footer %}
   {% block footer %}
     <footer class="footer" role="contentinfo">
         <div id="footer-wrapper" class="{{ container }}">
           {{ page.footer }}
             {% set currentYear = "now"|date("Y") %}
-            <br /><p class="copyright">&copy; Copyright {{ currentYear }} <span>| Site by <a target="_blank" href="https://3cwebservices.com/">3C Web Services</a></span></p>
+            <br /><p class="copyright">&copy; Copyright {{ currentYear }} | All Rights Reserved 3C Web Services Inc.</a></span></p>
         </div>
     </footer>
   {% endblock %}
 {% endif %}
+<div class="grad-bar"></div>

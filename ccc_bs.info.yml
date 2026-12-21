@@ -1,4 +1,4 @@
-core: 8.x
+core_version_requirement: ^9 || ^10 || ^11
 type: theme
 base theme: bootstrap
 
@@ -15,6 +15,10 @@ regions:
   title: 'Page Title'
   slider: 'Slider'
   content: 'Content'
+  content_full_width: 'Content Full Width'
+  cta_one: 'First Call To Action'
+  cta_two: 'Second Call To Action'
+  cta_three: 'Third Call To Action'
   sidebar_first: 'Primary'
   sidebar_second: 'Secondary'
   footer: 'Footer'
