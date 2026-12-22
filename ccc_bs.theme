@@ -347,6 +347,13 @@ function ccc_bs_preprocess_field(&$variables) {
   if (!in_array($variables['field_name'], ['body', 'field_body'])) {
     return;
   }
+  // Keep "or call (727) 386-6424" beside a button on one line, so a narrow
+  // screen moves the whole phrase down instead of splitting the number.
+  if (isset($variables['items'][0]['content']['#text'])) {
+    $text = (string) $variables['items'][0]['content']['#text'];
+    $variables['items'][0]['content']['#text'] = preg_replace('#</a>(?:\s|&nbsp;|\xC2\xA0)*(or call <a href="tel:[^>]*>.*?</a>)#s', '</a>&nbsp; <span class="cta-phone">$1</span>', $text) ?? $text;
+    unset($text);
+  }
   $entity = $variables['element']['#object'];
   if ($entity->getEntityTypeId() === 'node' && ($quote = _ccc_bs_service_quote($entity->id()))) {
     $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';

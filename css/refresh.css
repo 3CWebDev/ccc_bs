@@ -58,6 +58,10 @@
 /* Breadcrumb: quieter */
 .breadcrumb { margin-bottom: 0; padding: 6px 0; background: transparent; font-size: 15px; }
 
+/* Phone numbers never break across lines */
+a[href^="tel:"] { white-space: nowrap; }
+.cta-phone { display: inline-block; margin: 8px 0; white-space: nowrap; }
+
 /* Preview notice */
 .theme-preview-bar { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 1000; max-width: 430px; padding: 10px 16px; border-radius: 6px; background: #222; color: #fff; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
 .theme-preview-bar a { color: #7fd8f2; text-decoration: underline; }
