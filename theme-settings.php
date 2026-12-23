@@ -109,6 +109,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_lightbox'),
       '#weight' => -88,
   ];
+  $form['refresh_toc'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show an "On this page" box beside long articles'),
+      '#description' => t('For articles whose section headings have ids. Needs the refreshed design and the new article layout. Preview it with ?theme_preview=1 on the article.'),
+      '#default_value' => theme_get_setting('refresh_toc'),
+      '#weight' => -87,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

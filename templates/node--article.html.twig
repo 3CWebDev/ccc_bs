@@ -147,6 +147,17 @@
         </section>
     {% endif %}
     </div>
+    {% if toc %}
+    <div class="article-side">
+        <nav class="article-toc" aria-labelledby="toc-heading">
+            <h2 id="toc-heading">On this page</h2>
+            <ul>
+            {% for item in toc %}
+                <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
+            {% endfor %}
+            </ul>
+        </nav>
+    {% endif %}
     <aside class="article-help" aria-label="Get help">
         {% if upgrade_check %}
         <h2>Is your site on Drupal 7, 8, 9 or 10?</h2>
@@ -159,6 +170,9 @@
         {% endif %}
         <p>or call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a></p>
     </aside>
+    {% if toc %}
+    </div>
+    {% endif %}
     </div>
     {% else %}
     <hr />

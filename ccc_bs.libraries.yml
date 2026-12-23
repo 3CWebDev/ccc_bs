@@ -92,3 +92,11 @@ refresh-lightbox:
     js/lightbox.js: { preprocess: false }
   dependencies:
     - core/drupalSettings
+
+refresh-toc:
+  version: 1.1
+  css:
+    theme:
+      css/refresh-toc.css: { weight: 210 }
+  js:
+    js/toc.js: { preprocess: false }

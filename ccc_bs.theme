@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -515,6 +515,31 @@ function ccc_bs_preprocess_node(&$variables) {
     $variables['#cache']['tags'][] = 'node_list:article';
     [$variables['related'], $variables['related_service']] = _ccc_bs_related_articles($node);
   }
+  if (_ccc_bs_feature('toc') && ($toc = _ccc_bs_article_toc($node))) {
+    $variables['toc'] = $toc;
+    $variables['#attached']['library'][] = 'ccc_bs/refresh-toc';
+  }
+}
+
+/**
+ * Lists an article's sections for the "On this page" box.
+ *
+ * Only headings with an id can be linked, so an article gets the box when the
+ * h2 headings in its Sections field have ids, such as <h2 id="webform">.
+ */
+function _ccc_bs_article_toc(\Drupal\node\NodeInterface $node) {
+  $find = function ($html) {
+    preg_match_all('#<h2\b[^>]*\bid="([^"]+)"[^>]*>(.*?)</h2>#is', (string) $html, $matches, PREG_SET_ORDER);
+    return array_map(fn($match) => [
+      'id' => $match[1],
+      'title' => trim(html_entity_decode(strip_tags($match[2]), ENT_QUOTES)),
+    ], $matches);
+  };
+  $sections = [];
+  foreach ($node->get('field_sections')->referencedEntities() as $section) {
+    $sections = array_merge($sections, $find($section->get('field_body')->value));
+  }
+  return count($sections) < 4 ? [] : array_merge($find($node->get('body')->value), $sections);
 }
 
 /**
