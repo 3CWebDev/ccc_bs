@@ -148,7 +148,7 @@
     {% endif %}
     </div>
     {% if toc %}
-    <div class="article-side">
+    <div class="article-side{{ who_uses ? ' has-list' }}">
         <nav class="article-toc" aria-labelledby="toc-heading">
             <h2 id="toc-heading">On this page</h2>
             <ul>
@@ -170,6 +170,12 @@
         {% endif %}
         <p>or call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a></p>
     </aside>
+    {% if who_uses %}
+    <section class="article-who" aria-labelledby="who-heading">
+        <h2 id="who-heading">Who Uses Drupal</h2>
+        {{ who_uses }}
+    </section>
+    {% endif %}
     {% if toc %}
     </div>
     {% endif %}

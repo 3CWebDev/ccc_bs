@@ -49,7 +49,7 @@ function ccc_bs_preprocess_page(&$variables) {
       'company' => [
         '/web-design/tampa-bay/drupal-website-portfolio' => t('Portfolio'),
         '/articles' => t('Drupal Articles'),
-        '/why-use-drupal' => t('Why Use Drupal?'),
+        '/drupal/why-choose-drupal' => t('Why Choose Drupal?'),
         '/contact' => t('Contact Us'),
       ],
     ];
@@ -518,6 +518,10 @@ function ccc_bs_preprocess_node(&$variables) {
   if (_ccc_bs_feature('toc') && ($toc = _ccc_bs_article_toc($node))) {
     $variables['toc'] = $toc;
     $variables['#attached']['library'][] = 'ccc_bs/refresh-toc';
+    // The "Why Choose Drupal?" article also lists websites that use Drupal.
+    if ($node->id() == 241) {
+      $variables['who_uses'] = views_embed_view('who_uses_drupal_', 'block_1');
+    }
   }
 }
 
