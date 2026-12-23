@@ -1,0 +1,37 @@
+/* Fonts and icons, served from this site so pages don't wait for other websites.
+   Sources and licenses: fonts/README.md. When a file changes, give it a new
+   number: browsers keep fonts for a year. */
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-symbols-1.woff2") format("woff2"); unicode-range: U+2190, U+2192, U+2194, U+21D2, U+2605-2606, U+2713-2716; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-ext-1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/open-sans-latin-1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/open-sans-symbols-1.woff2") format("woff2"); unicode-range: U+2190, U+2192, U+2194, U+21D2, U+2605-2606, U+2713-2716; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/open-sans-latin-ext-1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/open-sans-latin-1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/lato-400-latin-ext-1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/lato-400-latin-1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/lato-700-latin-ext-1.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/lato-700-latin-1.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* Phone and computer fonts sized to match, so text doesn't move when the real font arrives. */
+@font-face { font-family: "Open Sans Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 103.65%; ascent-override: 103.14%; descent-override: 28.27%; line-gap-override: 0%; }
+@font-face { font-family: "Open Sans Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 105.04%; ascent-override: 101.77%; descent-override: 27.89%; line-gap-override: 0%; }
+@font-face { font-family: "Open Sans Arial"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 103.29%; ascent-override: 103.50%; descent-override: 28.37%; line-gap-override: 0%; }
+@font-face { font-family: "Open Sans Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 110.36%; ascent-override: 96.86%; descent-override: 26.55%; line-gap-override: 0%; }
+@font-face { font-family: "Lato Arial"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Liberation Sans"); size-adjust: 95.62%; ascent-override: 103.22%; descent-override: 22.28%; line-gap-override: 0%; }
+@font-face { font-family: "Lato Roboto"; font-weight: 400; src: local("Roboto"), local("Roboto-Regular"); size-adjust: 96.9%; ascent-override: 101.86%; descent-override: 21.98%; line-gap-override: 0%; }
+@font-face { font-family: "Lato Arial"; font-weight: 700; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"); size-adjust: 91.35%; ascent-override: 108.05%; descent-override: 23.32%; line-gap-override: 0%; }
+@font-face { font-family: "Lato Roboto"; font-weight: 700; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 97.6%; ascent-override: 101.13%; descent-override: 21.82%; line-gap-override: 0%; }
+
+/* Icons: only the ones this site uses. For any other icon, js/speed.js loads the full set. */
+@font-face { font-family: "Font Awesome 5 Free"; font-style: normal; font-weight: 900; font-display: block; src: url("../fonts/icons-solid-1.woff2") format("woff2"); }
+@font-face { font-family: "Font Awesome 5 Brands"; font-style: normal; font-weight: 400; font-display: block; src: url("../fonts/icons-brands-1.woff2") format("woff2"); }
+.fa, .fas, .far, .fab { display: inline-block; font-style: normal; font-variant: normal; line-height: 1; text-rendering: auto; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.fa, .fas { font-family: "Font Awesome 5 Free"; font-weight: 900; }
+.fab { font-family: "Font Awesome 5 Brands"; }
+.fa-binoculars:before { content: "\f1e5"; }
+.fa-cart-plus:before { content: "\f217"; }
+.fa-columns:before { content: "\f0db"; }
+.fa-external-link-alt:before { content: "\f35d"; }
+.fa-phone-volume:before { content: "\f2a0"; }
+.fa-universal-access:before { content: "\f29a"; }
+.fa-youtube:before { content: "\f167"; }

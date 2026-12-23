@@ -10,13 +10,13 @@
  * ./THEMENAME/bootstrap/assets/stylesheets/bootstrap/_variables.scss
  */
 
-@import url('https://fonts.googleapis.com/css?family=Open+Sans:400,700|Lato:400,700');
+// Open Sans and Lato are in css/fonts.css.
 
 // Set the proper directory for the Bootstrap Glyphicon font.
 $icon-font-path: '../bootstrap/assets/fonts/bootstrap/';
 
-$sans_serif_font_family: 'Open Sans', sans-serif;
-$serif_font_family: 'Lato', serif;
+$sans_serif_font_family: 'Open Sans', 'Open Sans Arial', 'Open Sans Roboto', sans-serif;
+$serif_font_family: 'Lato', 'Lato Arial', 'Lato Roboto', sans-serif;
 
 $primary_color: #00589f;
 $secondary_color: #57cdeb;

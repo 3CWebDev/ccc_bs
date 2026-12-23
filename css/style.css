@@ -10,7 +10,6 @@
  * You can copy existing variables directly from the following file:
  * ./THEMENAME/bootstrap/assets/stylesheets/bootstrap/_variables.scss
  */
-@import url("https://fonts.googleapis.com/css?family=Open+Sans:400,700|Lato:400,700");
 /*!
  * Bootstrap v3.3.7 (http://getbootstrap.com)
  * Copyright 2011-2016 Twitter, Inc.
@@ -8031,7 +8030,7 @@ html {
 }
 
 body {
-  font-family: "Open Sans", sans-serif;
+  font-family: "Open Sans", "Open Sans Arial", "Open Sans Roboto", sans-serif;
   font-weight: 400;
   /*font-size: 16px;*/
   line-height: 1.7;
@@ -8041,7 +8040,7 @@ body {
 }
 
 h1, h2, h3, h4, h5 {
-  font-family: "Lato", serif;
+  font-family: "Lato", "Lato Arial", "Lato Roboto", sans-serif;
   font-display: swap;
 }
 

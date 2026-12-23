@@ -10,7 +10,7 @@
   if (!images.length || !window.HTMLDialogElement) {
     return;
   }
-  var dialog, stage, large;
+  var dialog, stage, large, size;
 
   // An image that links somewhere useful keeps its link. Some old articles
   // link an image to the article itself, or to the image file.
@@ -48,37 +48,52 @@
     document.body.appendChild(dialog);
   }
 
+  // The full size of a picture. One with srcset may show a smaller copy.
+  function full(img, side) {
+    var natural = side === 'width' ? img.naturalWidth : img.naturalHeight;
+    return img.srcset && Number(img.getAttribute(side)) || natural;
+  }
+
   // Zoom in on the spot that was clicked.
-  function zoom(full, event) {
+  function zoom(close, event) {
     var box = large.getBoundingClientRect();
     var x = event ? (event.clientX - box.left) / box.width : 0;
     var y = event ? (event.clientY - box.top) / box.height : 0;
-    dialog.classList.toggle('is-full', full);
-    dialog.classList.toggle('can-zoom', !full && large.clientWidth < large.naturalWidth - 1);
-    stage.scrollLeft = full ? large.offsetWidth * x - stage.clientWidth / 2 : 0;
-    stage.scrollTop = full ? large.offsetHeight * y - stage.clientHeight / 2 : 0;
+    dialog.classList.toggle('is-full', close);
+    dialog.classList.toggle('can-zoom', !close && large.clientWidth < size - 1);
+    stage.scrollLeft = close ? large.offsetWidth * x - stage.clientWidth / 2 : 0;
+    stage.scrollTop = close ? large.offsetHeight * y - stage.clientHeight / 2 : 0;
   }
 
   function open(img) {
     if (!dialog) {
       build();
     }
-    large.src = img.currentSrc || img.src;
+    large.src = img.src;
     large.alt = img.alt;
-    // Known sizes avoid a jump, since the image is already loaded.
-    large.width = img.naturalWidth;
-    large.height = img.naturalHeight;
+    // Known sizes avoid a jump while the image loads.
+    size = full(img, 'width');
+    large.width = size;
+    large.height = full(img, 'height');
     dialog.setAttribute('aria-label', img.alt || 'Larger image');
     dialog.classList.remove('is-full');
     document.documentElement.classList.add('has-lightbox');
     dialog.showModal();
-    zoom(large.clientWidth < img.clientWidth * 1.2);
+    // The original may still be loading, and has no size on the screen until then.
+    function fit() {
+      zoom(large.clientWidth < img.clientWidth * 1.2);
+    }
+    large.onload = fit;
+    if (large.complete) {
+      fit();
+    }
   }
 
   // Say so once, under the first image that opens.
   var hinted = false;
   function hint(img) {
-    if (hinted) {
+    // Not under the banner at the top, where it would push the text down.
+    if (hinted || img.closest('.field--name-field-image')) {
       return;
     }
     hinted = true;
@@ -93,7 +108,7 @@
       return;
     }
     function check() {
-      var bigger = img.naturalWidth > img.clientWidth * 1.1 && img.clientWidth > 0;
+      var bigger = full(img, 'width') > img.clientWidth * 1.1 && img.clientWidth > 0;
       img.classList.toggle('is-zoomable', bigger);
       if (bigger) {
         img.setAttribute('role', 'button');

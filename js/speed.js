@@ -14,6 +14,20 @@
     banner.classList.add('is-near');
   }
 
+  // The site's own icon file only has the icons in use (css/fonts.css). If a
+  // page has any other Font Awesome icon, load the full set.
+  var other = [].some.call(document.querySelectorAll('.fa, .fas, .far, .fab'), function (icon) {
+    return /^(none|normal)$/.test(getComputedStyle(icon, '::before').content);
+  });
+  if (other) {
+    var icons = document.createElement('link');
+    icons.rel = 'stylesheet';
+    icons.href = 'https://use.fontawesome.com/releases/v5.0.12/css/all.css';
+    icons.integrity = 'sha384-G0fIWCsCzJIMAVNQPfjH08cyYaUtMwjJwqiRKxxE/rx96Uroj1BtIQ6MLJuheaO9';
+    icons.crossOrigin = 'anonymous';
+    document.head.appendChild(icons);
+  }
+
   var json = document.querySelector('script[data-drupal-selector="drupal-settings-json"]');
   var src = json && JSON.parse(json.textContent).cccBsRecaptcha;
   if (!src) {

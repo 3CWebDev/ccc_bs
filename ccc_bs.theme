@@ -169,7 +169,10 @@ function ccc_bs_preprocess_html(&$variables) {
   if (_ccc_bs_feature('nav') && isset($variables['page_bottom']['page_bottom']['off_canvas'])) {
     // Leave out its #cache: with the same cache keys, this empty version would
     // be stored in place of the real side menu.
-    $variables['page_bottom']['page_bottom']['off_canvas'] = ['#attached' => $variables['page_bottom']['page_bottom']['off_canvas']['#attached'] ?? []];
+    $attached = $variables['page_bottom']['page_bottom']['off_canvas']['#attached'] ?? [];
+    // The side menu's own script isn't needed either.
+    $attached['library'] = array_diff($attached['library'] ?? [], ['responsive_menu/responsive_menu.mmenu', 'responsive_menu/responsive_menu.config']);
+    $variables['page_bottom']['page_bottom']['off_canvas'] = ['#attached' => $attached];
   }
   if (_ccc_bs_feature('speed')) {
     // Holds back the skyline photo until js/speed.js sees it is needed.
@@ -183,6 +186,82 @@ function ccc_bs_preprocess_html(&$variables) {
   if($node) {
     $variables['attributes']['class'][] = 'node-' . $node->id();
   }
+}
+
+/**
+ * Implements hook_library_info_alter().
+ *
+ * The desktop menu's drop-downs ask for the old side menu's script, which the
+ * new phone menu doesn't use. Clear caches after changing "refresh_nav".
+ */
+function ccc_bs_library_info_alter(&$libraries, $extension) {
+  if ($extension === 'responsive_menu' && isset($libraries['responsive_menu.superfish']['dependencies']) && theme_get_setting('refresh', 'ccc_bs') && theme_get_setting('refresh_nav', 'ccc_bs')) {
+    $keep = array_diff($libraries['responsive_menu.superfish']['dependencies'], ['responsive_menu/responsive_menu.config']);
+    $libraries['responsive_menu.superfish']['dependencies'] = array_merge(array_values($keep), ['core/drupal', 'core/drupalSettings']);
+  }
+}
+
+/**
+ * Smaller WebP copies of a large uploaded picture, for its srcset and sizes.
+ *
+ * With these, a phone doesn't download the full-size file. The original stays
+ * in src for the photo viewer. Uses the image styles web_800 and web_1600.
+ */
+function _ccc_bs_smaller_copies($uri, $width, $lazy) {
+  if ($width < 700 || !_ccc_bs_feature('speed') || !preg_match('#^public://(?!styles/).+\.(png|jpe?g)$#i', $uri)) {
+    return [];
+  }
+  $srcset = [];
+  foreach (\Drupal\image\Entity\ImageStyle::loadMultiple(['web_800', 'web_1600']) as $style) {
+    $size = min($width, (int) substr($style->id(), 4));
+    $url = \Drupal::service('file_url_generator')->transformRelative($style->buildUrl($uri));
+    $srcset[$size] = $url . ' ' . $size . 'w';
+  }
+  ksort($srcset);
+  // "auto" uses the real width on the page, in browsers that know it.
+  return $srcset ? [
+    'srcset' => implode(', ', $srcset),
+    'sizes' => ($lazy ? 'auto, ' : '') . '(max-width: 991px) 100vw, 850px',
+  ] : [];
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for images.
+ */
+function ccc_bs_preprocess_image(&$variables) {
+  $attributes = &$variables['attributes'];
+  if (empty($attributes['srcset'])) {
+    $width = (int) ($attributes['width'] ?? $variables['width'] ?? 0);
+    $lazy = (string) ($attributes['loading'] ?? '') === 'lazy';
+    foreach (_ccc_bs_smaller_copies((string) ($variables['uri'] ?? ''), $width, $lazy) as $name => $value) {
+      $attributes[$name] = $value;
+    }
+  }
+}
+
+/**
+ * Adds smaller copies to the pictures placed in a text.
+ *
+ * Only for a picture with its real width in the tag: without one, a srcset
+ * would change the size it is shown at.
+ */
+function _ccc_bs_text_pictures($text) {
+  return preg_replace_callback('#<img\b[^>]*>#i', function ($match) {
+    $tag = $match[0];
+    if (stripos($tag, 'srcset=') !== FALSE || !preg_match('#\ssrc="/sites/default/files/([^"?]+)"#i', $tag, $src) || !preg_match('#\swidth="(\d+)"#i', $tag, $width)) {
+      return $tag;
+    }
+    $uri = 'public://' . rawurldecode($src[1]);
+    $size = is_file($uri) ? @getimagesize($uri) : FALSE;
+    if (!$size || $size[0] !== (int) $width[1]) {
+      return $tag;
+    }
+    $extra = '';
+    foreach (_ccc_bs_smaller_copies($uri, $size[0], stripos($tag, 'loading="lazy"') !== FALSE) as $name => $value) {
+      $extra .= ' ' . $name . '="' . \Drupal\Component\Utility\Html::escape($value) . '"';
+    }
+    return '<img' . $extra . substr($tag, 4);
+  }, $text) ?? $text;
 }
 
 /**
@@ -458,6 +537,11 @@ function ccc_bs_preprocess_field(&$variables) {
   if (!in_array($variables['field_name'], ['body', 'field_body'])) {
     return;
   }
+  foreach ($variables['items'] as $delta => $item) {
+    if (isset($item['content']['#text']) && stripos((string) $item['content']['#text'], '<img') !== FALSE) {
+      $variables['items'][$delta]['content']['#text'] = _ccc_bs_text_pictures((string) $item['content']['#text']);
+    }
+  }
   // Keep "or call (727) 386-6424" beside a button on one line, so a narrow
   // screen moves the whole phrase down instead of splitting the number.
   if (isset($variables['items'][0]['content']['#text'])) {
@@ -548,7 +632,8 @@ function ccc_bs_preprocess_field(&$variables) {
     return;
   }
   if (_ccc_bs_feature('mockup')) {
-    $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026.webp" width="1200" height="350"', $text);
+    $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026';
+    $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="' . $picture . '.webp" srcset="' . $picture . '-800.webp 800w, ' . $picture . '-1200.webp 1200w, ' . $picture . '.webp 2400w" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1199px) 940px, 1140px" width="1200" height="350"', $text);
   }
   $start = strpos($text, '<h2>What we do</h2>');
   $end = strpos($text, '<h2>Features we build');
@@ -618,6 +703,11 @@ function ccc_bs_preprocess_node(&$variables) {
     return;
   }
   $variables['#attached']['library'][] = 'ccc_bs/refresh-article';
+  // The picture at the top is in view right away, so don't hold it back.
+  if (isset($variables['content']['field_image'][0]) && _ccc_bs_feature('speed')) {
+    $variables['content']['field_image'][0]['#attributes']['loading'] = 'eager';
+    $variables['content']['field_image'][0]['#attributes']['fetchpriority'] = 'high';
+  }
   if (_ccc_bs_feature('lightbox')) {
     $variables['#attached']['library'][] = 'ccc_bs/refresh-lightbox';
   }

@@ -7,3 +7,5 @@
 /* Keep the space for the security check so the form doesn't jump when it loads. */
 .g-recaptcha { min-height: 78px; }
 .g-recaptcha:empty::before { display: block; padding-top: 1em; font-size: 14px; content: "A quick security check appears here when you start the form."; }
+/* Bootstrap icons: a tiny file for the three in use. The full file only loads for other icons. */
+@font-face { font-family: "Glyphicons Halflings"; font-display: block; src: url("../fonts/glyphicons-1.woff2") format("woff2"); unicode-range: U+E079-E080, U+E114; }
