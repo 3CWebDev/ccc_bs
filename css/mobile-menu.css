@@ -1,0 +1,160 @@
+/* Phone and tablet header with a full-screen menu. Loaded when the "refresh_nav" theme setting is on, or in a preview. */
+.mnav-bar,
+.mnav { --blue: #0059a0; --navy: #003f73; --ink: #22313f; --line: #d5e3ee; --tint: #eef6fb; }
+.mnav-bar { display: none; }
+.mnav-icon { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+@media screen and (max-width: 850px) {
+  /* One slim bar takes the place of the logo row and the blue menu row */
+  #header-wrapper,
+  .mnav-replaces { display: none; }
+  .mnav-bar { position: -webkit-sticky; position: sticky; top: var(--drupal-displace-offset-top, 0); z-index: 100; display: flex; align-items: center; gap: 8px; box-sizing: border-box; height: 64px; padding: 0 12px 0 15px; background: #fff; box-shadow: 0 1px 10px rgba(0, 40, 75, .16); }
+}
+
+/* Bar */
+.mnav-logo { flex: 0 1 180px; margin-right: auto; line-height: 0; }
+.mnav-logo img { display: block; width: 100%; height: auto; }
+.mnav-call,
+.mnav-toggle { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; height: 44px; border-radius: 22px; font-size: 15px; font-weight: 700; line-height: 1; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mnav-call { padding: 0 14px 0 11px; border: 1px solid #b7cfe2; color: var(--blue); }
+.mnav-call .mnav-icon { width: 20px; height: 20px; }
+.mnav-toggle { width: 98px; padding: 0; border: 0; background: var(--blue); color: #fff; }
+.mnav-call:hover,
+.mnav-call:focus { background: var(--tint); color: var(--navy); text-decoration: none; }
+.mnav-toggle:hover { background: var(--navy); }
+
+/* Three lines that become an X */
+.mnav-lines { position: relative; width: 18px; height: 14px; }
+.mnav-lines,
+.mnav-lines::before,
+.mnav-lines::after { display: block; }
+.mnav-lines::before,
+.mnav-lines::after { position: absolute; left: 0; width: 18px; height: 2px; border-radius: 2px; background: currentColor; content: ""; }
+.mnav-lines::before { top: 0; box-shadow: 0 6px 0 currentColor; }
+.mnav-lines::after { bottom: 0; }
+.is-open .mnav-lines::before { top: 6px; box-shadow: none; transform: rotate(45deg); }
+.is-open .mnav-lines::after { bottom: 6px; transform: rotate(-45deg); }
+
+/* Screen */
+.mnav { box-sizing: border-box; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #fff; color: var(--ink); }
+.mnav[open] { display: flex; flex-direction: column; }
+.mnav::backdrop { background: #fff; }
+.mnav .mnav-bar { position: relative; flex: none; display: flex; top: 0; }
+/* The call button is at the bottom while the menu is open; keep its space so nothing shifts */
+.mnav .mnav-call { visibility: hidden; }
+.mnav-scroll { flex: 1 1 auto; min-height: 0; padding: 0 0 14px; overflow-y: auto; scroll-padding: 68px 0 40px; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+.mnav ul { margin: 0; padding: 0; list-style: none; }
+.mnav li { margin: 0; padding: 0; }
+.mnav a,
+.mnav button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+html.mnav-open,
+html.mnav-open body { overflow: hidden; }
+
+/* Focus and current page */
+.mnav-bar a:focus-visible,
+.mnav-bar button:focus-visible,
+.mnav a:focus-visible,
+.mnav button:focus-visible { outline: 3px solid #57cced; outline-offset: 2px; }
+.mnav button:focus:not(:focus-visible),
+.mnav a:focus:not(:focus-visible) { outline: none; }
+
+/* Rows */
+.mnav-label { flex: 1 1 auto; min-width: 0; }
+.mnav-label small { display: block; color: #55646f; font-size: 14px; font-weight: 400; line-height: 1.4; }
+.mnav-list > li + li { border-top: 1px solid #e5eef5; }
+.mnav-row { display: flex; align-items: center; gap: 15px; box-sizing: border-box; width: 100%; min-height: 60px; padding: 9px 20px; border: 0; background: #fff; color: var(--ink); font-size: 19px; font-weight: 600; line-height: 1.3; text-align: left; text-decoration: none; transition: background-color .15s; }
+.mnav-row > .mnav-icon { color: var(--blue); }
+.mnav-row > .mnav-icon--chevron { transition: transform .22s; }
+.mnav-row:hover,
+.mnav-row:focus { color: var(--navy); text-decoration: none; }
+.mnav-row:active { background: var(--tint); }
+.mnav-row[aria-current] { box-shadow: inset 4px 0 0 var(--blue); background: var(--tint); color: var(--navy); }
+.mnav-scroll .mnav-row:focus-visible,
+.mnav-scroll .mnav-sub:focus-visible { outline-offset: -3px; }
+
+/* Services: the row stays at the top while its list scrolls, so it's always easy to close */
+.mnav-row[aria-expanded="true"] { position: -webkit-sticky; position: sticky; top: 0; z-index: 1; color: var(--blue); box-shadow: 0 1px 0 var(--line); }
+.mnav-row[aria-expanded="true"] small { display: none; }
+.mnav-row[aria-expanded="true"] > .mnav-icon--chevron { transform: rotate(180deg); }
+.mnav-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; background: #f6fafd; transition: grid-template-rows .24s ease, visibility .24s; }
+.mnav-panel { min-height: 0; overflow: hidden; }
+[aria-expanded="true"] + .mnav-fold { grid-template-rows: 1fr; visibility: visible; }
+.mnav-heading { margin: 0; padding: 14px 20px 4px; border: 0; color: #4b5d6c; font-family: inherit; font-size: 14px; font-weight: 700; line-height: 1.3; }
+.mnav-sub { display: flex; align-items: center; gap: 12px; min-height: 52px; margin: 0 10px; padding: 7px 10px; border-radius: 12px; color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.35; text-decoration: none; transition: background-color .15s; }
+.mnav-sub .mnav-icon { box-sizing: border-box; width: 38px; height: 38px; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--blue); }
+.mnav-sub:hover,
+.mnav-sub:focus { background: #e3f0fa; color: var(--navy); text-decoration: none; }
+.mnav-sub:active { background: #d3e7f5; }
+.mnav-sub[aria-current] { background: var(--blue); color: #fff; }
+.mnav-sub[aria-current] small { color: #e3f0fa; }
+.mnav-all { display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 4px 20px 10px; color: var(--blue); font-size: 16px; font-weight: 700; text-decoration: none; }
+.mnav-all .mnav-icon { width: 20px; height: 20px; }
+.mnav-all:hover,
+.mnav-all:focus,
+.mnav-all[aria-current] { color: var(--navy); text-decoration: underline; }
+
+/* Free upgrade check */
+.mnav-card { display: flex; align-items: center; gap: 13px; margin: 18px 15px 6px; padding: 13px 14px; border: 1px solid #b7d5ea; border-radius: 14px; background: var(--tint); color: var(--navy); font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none; }
+.mnav-card .mnav-icon { color: var(--blue); }
+.mnav-card .mnav-icon--up { width: 30px; height: 30px; }
+.mnav-card .mnav-icon--arrow { width: 20px; height: 20px; }
+.mnav-card small { color: #44535f; }
+.mnav-card:hover,
+.mnav-card:focus { border-color: var(--blue); color: var(--navy); text-decoration: none; }
+.mnav-card:active { background: #d9ebf7; }
+
+/* Call and contact, within reach of a thumb */
+.mnav-foot { position: relative; flex: none; padding: 12px 15px; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: #fff; }
+/* A soft edge while there is more to scroll to */
+.mnav-foot::before { position: absolute; right: 0; bottom: 100%; left: 0; height: 36px; background: linear-gradient(rgba(255, 255, 255, 0), #fff); content: ""; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.has-more .mnav-foot::before { opacity: 1; }
+.mnav-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.mnav-action { display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 52px; padding: 0 8px; border: 2px solid var(--blue); border-radius: 12px; background: #fff; color: var(--blue); font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+.mnav-action .mnav-icon { width: 21px; height: 21px; }
+.mnav-action:hover,
+.mnav-action:focus { background: var(--tint); color: var(--navy); text-decoration: none; }
+.mnav-action--main { background: var(--blue); color: #fff; }
+.mnav-action--main:hover,
+.mnav-action--main:focus { border-color: var(--navy); background: var(--navy); color: #fff; }
+.mnav-reply { margin: 8px 0 0; color: #55646f; font-size: 14px; line-height: 1.3; text-align: center; }
+
+/* Movement */
+@media (prefers-reduced-motion: no-preference) {
+  .mnav[open] .mnav-list > li,
+  .mnav[open] .mnav-card { animation: mnav-in .26s ease-out both; }
+  .mnav[open] .mnav-list > li:nth-child(2) { animation-delay: .025s; }
+  .mnav[open] .mnav-list > li:nth-child(3) { animation-delay: .05s; }
+  .mnav[open] .mnav-list > li:nth-child(4) { animation-delay: .075s; }
+  .mnav[open] .mnav-list > li:nth-child(n+5) { animation-delay: .1s; }
+  .mnav[open] .mnav-card { animation-delay: .13s; }
+  .mnav[open] .mnav-foot { animation: mnav-up .24s ease-out both; }
+  .mnav.is-closing { opacity: 0; transition: opacity .14s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mnav *,
+  .mnav *::before { transition: none !important; }
+}
+@keyframes mnav-in { from { opacity: 0; transform: translateY(-10px); } }
+@keyframes mnav-up { from { opacity: 0; transform: translateY(16px); } }
+
+/* Small phones */
+@media screen and (max-width: 359px) {
+  .mnav-call { width: 44px; padding: 0; }
+  .mnav-call span { display: none; }
+  .mnav-action { gap: 6px; font-size: 14px; }
+}
+/* Large phones on their side, and tablets */
+@media screen and (min-width: 600px) {
+  .mnav-bar { padding: 0 20px; }
+  .mnav-panel ul { display: grid; grid-template-columns: 1fr 1fr; }
+  .mnav-card { margin-right: 20px; margin-left: 20px; }
+  .mnav-foot { padding-right: 20px; padding-left: 20px; }
+}
+/* Phones on their side: leave the height to the list */
+@media screen and (max-height: 480px) {
+  .mnav .mnav-bar { height: 54px; }
+  .mnav-row { min-height: 52px; }
+  .mnav-foot { padding-top: 8px; padding-bottom: 8px; }
+  .mnav-action { min-height: 46px; }
+  .mnav-reply { display: none; }
+}

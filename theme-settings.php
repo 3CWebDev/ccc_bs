@@ -123,6 +123,20 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_list'),
       '#weight' => -86,
   ];
+  $form['refresh_nav'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new full-screen phone menu'),
+      '#description' => t('Needs the refreshed design. Preview it on a phone with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_nav'),
+      '#weight' => -84,
+  ];
+  $form['refresh_drupal'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new layout for the Drupal page'),
+      '#description' => t('Local projects, facts and one closing call to action on /drupal-website-specialist. The page text is made for this layout, so change both together.'),
+      '#default_value' => theme_get_setting('refresh_drupal'),
+      '#weight' => -85,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

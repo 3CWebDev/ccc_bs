@@ -21,7 +21,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -29,10 +29,106 @@ function _ccc_bs_refresh_preview() {
   return FALSE;
 }
 
+/**
+ * Links for the phone menu, from the Main navigation menu.
+ *
+ * Known pages get a shorter name, an icon, a few words about them and, for
+ * services, a section. Any other link added to the menu shows up with its own
+ * title.
+ */
+function _ccc_bs_mobile_menu() {
+  $drupal = 'Drupal';
+  $web = 'Websites and marketing';
+  $known = [
+    '/' => ['Home', 'home', ''],
+    '/web-services' => ['Services', 'grid', 'Drupal, web design, online stores, AI'],
+    '/drupal-website-specialist' => ['Drupal development', 'drop', 'New builds, repairs and custom work', $drupal],
+    '/drupal-6-7-8-upgrade-migration-services' => ['Drupal upgrades', 'up', 'Move an older site to current Drupal', $drupal],
+    '/drupal-support-maintenance' => ['Drupal support', 'shield', 'Updates, backups and help on call', $drupal],
+    '/custom-website-coding' => ['Custom modules', 'code', 'Features and connections made for you', $drupal],
+    '/website-design-development-services' => ['Website design', 'screen', 'Built around your business', $web],
+    '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
+    '/ai-integration-services' => ['AI integration', 'spark', 'AI chat, search and content tools', $web],
+    '/seo-search-engine-optimization' => ['SEO', 'search', 'Help people find you on Google', $web],
+    '/website-hosting' => ['Website hosting', 'server', 'Setup included', $web],
+    '/web-design/tampa-bay/drupal-website-portfolio' => ['Portfolio', 'work', ''],
+    '/articles' => ['Drupal articles', 'page', ''],
+    '/about' => ['About us', 'person', ''],
+    '/contact' => ['Contact us', 'mail', ''],
+  ];
+  $service = \Drupal::menuTree();
+  $parameters = $service->getCurrentRouteMenuTreeParameters('main');
+  $parameters->expandedParents = [];
+  $parameters->setMaxDepth(2)->onlyEnabledLinks();
+  $tree = $service->transform($service->load('main', $parameters), [
+    ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+    ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+  ]);
+  $here = \Drupal::service('path.matcher')->isFrontPage() ? '/' : \Drupal\Core\Url::fromRoute('<current>')->toString();
+  $item = function ($element) use ($known, $here) {
+    if (!$element->access || !$element->access->isAllowed()) {
+      return NULL;
+    }
+    $url = $element->link->getUrlObject()->toString();
+    $title = (string) $element->link->getTitle();
+    // Titles in capitals are for the desktop menu bar.
+    $title = $title === mb_strtoupper($title) ? mb_convert_case($title, MB_CASE_TITLE) : $title;
+    [$title, $icon, $text, $section] = ($known[$url] ?? [$title, 'page', '']) + [3 => ''];
+    return ['title' => $title, 'icon' => $icon, 'text' => $text, 'section' => $section, 'url' => $url, 'current' => $url === $here];
+  };
+  $menu = [
+    'logo' => theme_get_setting('logo.url'),
+    'rows' => [],
+    'contact' => NULL,
+    'upgrade_check' => _ccc_bs_feature('upgrade') && $here !== '/drupal-upgrade-check' ? '/drupal-upgrade-check' : NULL,
+  ];
+  foreach ($tree as $element) {
+    if (!$row = $item($element)) {
+      continue;
+    }
+    if ($children = array_values(array_filter(array_map($item, array_values($element->subtree))))) {
+      // Sections in the order above; links without one go last.
+      $sections = [$drupal => [], $web => [], '' => []];
+      foreach ($children as $child) {
+        $sections[$child['section']][] = $child;
+      }
+      foreach (array_filter($sections) as $title => $items) {
+        $row['sections'][] = ['title' => $title, 'items' => $items];
+      }
+      $row['all'] = t('See all @name', ['@name' => mb_strtolower($row['title'])]);
+      $row['open'] = $row['current'] || in_array(TRUE, array_column($children, 'current'), TRUE);
+    }
+    if ($row['url'] === '/contact') {
+      $menu['contact'] = $row;
+    }
+    else {
+      $menu['rows'][] = $row;
+    }
+  }
+  return $menu;
+}
+
+/**
+ * Whether a node (or the current page) is the Drupal page in its new layout.
+ *
+ * The page is node 65, and the "refresh_drupal" setting turns the layout on.
+ */
+function _ccc_bs_drupal_page($node = NULL) {
+  $node = $node ?? \Drupal::routeMatch()->getParameter('node');
+  return $node instanceof \Drupal\node\NodeInterface && $node->id() == 65 && theme_get_setting('refresh_drupal');
+}
+
 function ccc_bs_preprocess_page(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['refresh'] = _ccc_bs_refresh();
   $variables['refresh_home'] = _ccc_bs_feature('home');
+  if (_ccc_bs_feature('nav')) {
+    $variables['mobile_menu'] = _ccc_bs_mobile_menu();
+    $variables['#cache']['contexts'][] = 'route.menu_active_trails:main';
+    $variables['#cache']['contexts'][] = 'user.permissions';
+    $variables['#cache']['tags'][] = 'config:system.menu.main';
+    $variables['#attached']['library'][] = 'ccc_bs/mobile-menu';
+  }
   if (_ccc_bs_feature('leads')) {
     $variables['footer_links'] = [
       'services' => [
@@ -68,6 +164,13 @@ function ccc_bs_preprocess_page(&$variables) {
 
 function ccc_bs_preprocess_html(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  // The new phone menu takes the place of the side menu. Keep its attached
+  // styles, which also show and hide the desktop menu.
+  if (_ccc_bs_feature('nav') && isset($variables['page_bottom']['page_bottom']['off_canvas'])) {
+    // Leave out its #cache: with the same cache keys, this empty version would
+    // be stored in place of the real side menu.
+    $variables['page_bottom']['page_bottom']['off_canvas'] = ['#attached' => $variables['page_bottom']['page_bottom']['off_canvas']['#attached'] ?? []];
+  }
   if (_ccc_bs_feature('speed')) {
     // Holds back the skyline photo until js/speed.js sees it is needed.
     $variables['attributes']['class'][] = 'lazy-bg';
@@ -166,7 +269,7 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   if (_ccc_bs_feature('modules')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-modules';
   }
-  if (_ccc_bs_feature('menu')) {
+  if (_ccc_bs_feature('menu') && !_ccc_bs_feature('nav')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-menu';
     // Phone menu: open submenus in place, and show a close button.
     $attachments['#attached']['drupalSettings']['responsive_menu']['custom']['options'] = [
@@ -174,6 +277,9 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
       'navbar' => ['add' => FALSE],
       'navbars' => [['position' => 'top', 'content' => ['<span class="menu-heading">Menu</span>', 'close']]],
     ];
+  }
+  if (_ccc_bs_drupal_page()) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-drupal';
   }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
@@ -289,6 +395,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
       'url' => $url,
       'provider' => ['@id' => $base . '/#business'],
       'areaServed' => [
+        ...(_ccc_bs_drupal_page($node) ? [['@type' => 'City', 'name' => 'Tampa, Florida']] : []),
         ['@type' => 'Place', 'name' => 'Tampa Bay, Florida'],
         ['@type' => 'Country', 'name' => 'United States'],
       ],
@@ -334,6 +441,10 @@ function ccc_bs_preprocess_block(&$variables) {
   $variables['#cache']['contexts'][] = 'url.path.is_front';
   if (_ccc_bs_feature('home') && \Drupal::service('path.matcher')->isFrontPage()) {
     $variables['label'] = t('Ready to talk about your website?');
+  }
+  $variables['#cache']['contexts'][] = 'route';
+  if (_ccc_bs_drupal_page()) {
+    $variables['label'] = t('Need a Drupal developer in Tampa?');
   }
 }
 
@@ -420,6 +531,14 @@ function ccc_bs_preprocess_field(&$variables) {
   }
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['#cache']['contexts'][] = 'url.path.is_front';
+  // The Drupal page has one closing call to action, in the banner.
+  if ($is_banner) {
+    $variables['#cache']['contexts'][] = 'route';
+    if (_ccc_bs_drupal_page() && isset($variables['items'][0]['content']['#text'])) {
+      $variables['items'][0]['content']['#text'] = '<p>Tell us about your project or your existing Drupal site. We\'ll give you straightforward advice and a clear estimate.</p><p>We usually reply in less than 24 hours.</p><p>Send a message here or call <a href="tel:+1-727-386-6424">(727) 386-6424</a>.</p>';
+      return;
+    }
+  }
   if (!_ccc_bs_feature('home') || !\Drupal::service('path.matcher')->isFrontPage() || !isset($variables['items'][0]['content']['#text'])) {
     return;
   }
