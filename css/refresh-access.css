@@ -1,0 +1,76 @@
+/* Easier to read, and to use with a keyboard or screen reader.
+   Loaded only when the "refresh_access" theme setting is on, or with ?theme_preview=1. */
+
+/* Header and footer contact lines */
+.region-header .navbar-text,
+#block-headercontactinfo p { color: #555; }
+#block-headercontactinfo a,
+#block-headercontactinfo-2 a[href^="tel:"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+#block-ccc-bs-ccc-block-5 a { display: inline-block; padding: 4px 0; }
+
+/* Links in the page text: dark enough on any light background, and underlined
+   so they don't rely on color alone. ":where" keeps these rules weak, so
+   buttons, cards and menus keep their own styles. */
+:where(.main-container) a { color: #0059a0; }
+:where(.main-container) a:hover { color: #003f73; }
+:where(.field--type-text-with-summary, .field--type-text-long) a:where(:not(.btn, .arrow, .colorbox, h1 *, h2 *, h3 *, h4 *)),
+:where(.article-note, .article-help, .article-service, .article-list aside, .pf-details, .uc-info, #block-contactinfo) :where(p, li, strong, .cta-phone) > a:where(:not(.btn)) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+:where(.field--type-text-with-summary, .field--type-text-long) a:where(:not(.btn, .arrow, .colorbox, h1 *, h2 *, h3 *, h4 *)):hover,
+:where(.article-note, .article-help, .article-service, .article-list aside, .pf-details, .uc-info, #block-contactinfo) :where(p, li, strong, .cta-phone) > a:where(:not(.btn)):hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* Project names that share a heading with other words */
+.lp-cards:not(.dp-services) h3 > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+
+/* Comments in code samples: the highlighter's orange is too pale */
+.codeblock span[style*="FF8000"] { color: #a04f00 !important; }
+
+/* Hints inside form fields */
+.form-control::-webkit-input-placeholder { color: #636c74; opacity: 1; }
+.form-control::-moz-placeholder { color: #636c74; opacity: 1; }
+.form-control::placeholder { color: #636c74; opacity: 1; }
+
+/* Keyboard focus: a blue ring with a white one inside, so it shows on any background */
+.main-container a:focus,
+.main-container summary:focus,
+.article-list a:focus-visible,
+.testimonial-carousel button:focus-visible,
+#backtotop:focus-visible { outline: 3px solid #0059a0; outline-offset: 2px; box-shadow: 0 0 0 2px #fff; }
+#backtotop:focus-visible { border-radius: 50%; outline-offset: -3px; }
+
+/* Client quotes */
+blockquote footer { color: #595959; }
+.testimonial-carousel { padding-bottom: 42px; }
+.testimonial-carousel .carousel-control { padding: 0; border: 0; background: none; opacity: 1; filter: none; }
+.testimonial-carousel .carousel-control:hover,
+.testimonial-carousel .carousel-control:focus { color: #003f73; opacity: 1; }
+/* The text filter adds paragraphs and line breaks around the buttons. */
+.testimonial-carousel > p,
+.quotes-bar > p { margin: 0; }
+.testimonial-carousel > p > br,
+.quotes-bar > br,
+.quotes-bar > p > br { display: none; }
+.quotes-bar { position: absolute; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; min-height: 34px; }
+.quotes-bar .carousel-indicators { position: static; display: flex; width: auto; margin: 0; }
+.quotes-bar .carousel-indicators li,
+.quotes-bar .carousel-indicators .active { width: auto; height: auto; margin: 0; border: 0; background: none; text-indent: 0; }
+.quotes-dot { display: block; width: 28px; height: 28px; padding: 0; border: 0; background: none; }
+.quotes-dot::before { display: block; box-sizing: border-box; width: 12px; height: 12px; margin: 0 auto; border: 1px solid #0059a0; border-radius: 50%; content: ""; }
+.active > .quotes-dot::before { background: #0059a0; }
+.quotes-toggle { display: inline-flex; align-items: center; height: 28px; margin-right: 8px; padding: 0 10px; border: 1px solid #0059a0; border-radius: 14px; background: #fff; color: #0059a0; font-size: 14px; line-height: 1; }
+.quotes-toggle[hidden] { display: none; }
+.quotes-toggle:hover { background: #0059a0; color: #fff; }
+.quotes-toggle::before { box-sizing: border-box; width: 10px; height: 11px; margin-right: 6px; border: solid; border-width: 0 3px; content: ""; }
+.quotes-toggle.is-paused::before { width: 0; border-color: transparent transparent transparent currentColor; border-width: 6px 0 6px 10px; }
+
+@media screen and (min-width: 768px) {
+  /* All quotes take the height of the longest, so the page below stays put. */
+  .testimonial-carousel .carousel-inner { display: grid; }
+  .testimonial-carousel .carousel-inner > .item { position: relative; display: block; grid-area: 1 / 1; visibility: hidden; }
+  .testimonial-carousel .carousel-inner > .active,
+  .testimonial-carousel .carousel-inner > .next,
+  .testimonial-carousel .carousel-inner > .prev { visibility: visible; }
+  .testimonial-carousel .item > blockquote { box-sizing: border-box; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-carousel .carousel-inner > .item { transition: none; }
+}

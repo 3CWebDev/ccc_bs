@@ -137,6 +137,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_drupal'),
       '#weight' => -85,
   ];
+  $form['refresh_access'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the accessibility improvements'),
+      '#description' => t('Clearer text and links, a Pause button and keyboard controls for the front page quotes, and page landmarks for screen readers. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_access'),
+      '#weight' => -83,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

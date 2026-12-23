@@ -60,7 +60,7 @@
 {% if page.header %}
   {% block header %}
 
-      <div class="col-sm-12{{ mobile_menu ? ' mnav-replaces' }}" role="heading">
+      <div class="col-sm-12{{ mobile_menu ? ' mnav-replaces' }}" role="{{ refresh_access ? 'banner' : 'heading' }}">
           <div class="{{ container }}">
               <div id="social">
                 {% if refresh %}
@@ -93,7 +93,7 @@
       ]
     %}
     <div id="header-wrapper">
-        <header{{ navbar_attributes.addClass(navbar_classes) }} id="navbar" role="banner">
+        <header{{ navbar_attributes.addClass(navbar_classes) }} id="navbar" role="{{ refresh_access and page.header ? 'none' : 'banner' }}">
           {% if not navbar_attributes.hasClass(container) %}
             <div class="{{ container }}">
           {% endif %}
@@ -129,6 +129,8 @@
 {% endif %}
 
 
+{# With refresh_access, everything between the menu and the footer is the main part. #}
+{% if refresh_access %}<main>{% endif %}
 {% if page.slider %}
     {% block slider %}
         {{ page.slider }}
@@ -137,7 +139,7 @@
 
 {# Main #}
 {% block main %}
-  <div role="main" class="main-container {{ container }} js-quickedit-main-content">
+  <div{{ refresh_access ? '' : ' role="main"'|raw }} class="main-container {{ container }} js-quickedit-main-content">
     <div class="row">
 
 
@@ -233,6 +235,8 @@
       </div>
   {% endblock %}
 {% endif %}
+
+{% if refresh_access %}</main>{% endif %}
 
 {% if page.footer %}
   {% block footer %}
