@@ -295,11 +295,11 @@ function ccc_bs_form_webform_submission_upgrade_check_add_form_alter(&$form, \Dr
   $form['#attached']['library'][] = 'ccc_bs/refresh-upgrade';
   $form['#prefix'] = '<div class="upgrade-check"><div class="uc-info">'
     . '<p class="lead">Drupal 7 through 10 no longer get security updates. Send us your website address, and we\'ll tell you where you stand. It\'s free, and there\'s no obligation.</p>'
-    . '<h2>What you\'ll get</h2><p>A short email, written by a Drupal developer, with:</p>'
+    . '<h2>What You\'ll Get</h2><p>A short email, written by a Drupal developer, with:</p>'
     . '<ul class="uc-list"><li><strong>Your Drupal version,</strong> and whether it still gets security updates.</li><li><strong>The main risks</strong> we can see for your site.</li><li><strong>A rough idea of the size</strong> of an upgrade to Drupal 11.</li></ul>'
-    . '<h2>How it works</h2><ul class="uc-list"><li>We only look at what any visitor can see. We don\'t need a password.</li><li>We usually reply within 2 business days.</li><li>We\'re based in Largo, Florida, and we do upgrades for organizations anywhere.</li></ul>'
+    . '<h2>How It Works</h2><ul class="uc-list"><li>We only look at what any visitor can see. We don\'t need a password.</li><li>We usually reply within 2 business days.</li><li>We\'re based in Largo, Florida, and we do upgrades for organizations anywhere.</li></ul>'
     . '<p>Would you rather talk? Call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a>, or read <a href="/drupal-6-7-8-upgrade-migration-services">how our upgrades work</a>.</p>'
-    . '</div><div class="uc-form"><h2>Get your free check</h2>';
+    . '</div><div class="uc-form"><h2>Get Your Free Check</h2>';
   $form['#suffix'] = '<p class="uc-small">We only use your details to reply to you about your website.</p></div></div>';
 }
 
@@ -519,11 +519,11 @@ function ccc_bs_preprocess_block(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['#cache']['contexts'][] = 'url.path.is_front';
   if (_ccc_bs_feature('home') && \Drupal::service('path.matcher')->isFrontPage()) {
-    $variables['label'] = t('Ready to talk about your website?');
+    $variables['label'] = t('Ready to Talk About Your Website?');
   }
   $variables['#cache']['contexts'][] = 'route';
   if (_ccc_bs_drupal_page()) {
-    $variables['label'] = t('Need a Drupal developer in Tampa?');
+    $variables['label'] = t('Need a Drupal Developer in Tampa?');
   }
 }
 
@@ -568,11 +568,11 @@ function ccc_bs_preprocess_field(&$variables) {
       $body = &$variables['items'][0]['content']['#text'];
       $intro = 'We create free modules and share them with everyone who uses Drupal. These numbers come from Drupal.org.';
       if ($entity->id() == 234) {
-        $body = preg_replace('#<h2>Giving back to Drupal</h2>\s*<p>.*?</p>#s', _ccc_bs_module_credentials('Giving back to Drupal', 'Drupal is free because people share their work, and we do our part. We created these modules, and we write <a href="/articles">Drupal articles</a> to help other site owners and developers. You can see more on <a href="https://www.drupal.org/u/3cwebdev">our Drupal.org profile</a>.'), $body, 1) ?? $body;
+        $body = preg_replace('#<h2>Giving back to Drupal</h2>\s*<p>.*?</p>#si', _ccc_bs_module_credentials('Giving Back to Drupal', 'Drupal is free because people share their work, and we do our part. We created these modules, and we write <a href="/articles">Drupal articles</a> to help other site owners and developers. You can see more on <a href="https://www.drupal.org/u/3cwebdev">our Drupal.org profile</a>.'), $body, 1) ?? $body;
       }
       else {
-        $before = $entity->id() == 1 ? '<h2>Features we build' : '<h2>Why work with a Drupal specialist?</h2>';
-        $body = str_replace($before, _ccc_bs_module_credentials('Thousands of Drupal sites use our modules', $intro) . $before, $body);
+        $before = $entity->id() == 1 ? '<h2>Features We Build' : '<h2>Why Work With a Drupal Specialist?</h2>';
+        $body = str_ireplace($before, _ccc_bs_module_credentials('Thousands of Drupal Sites Use Our Modules', $intro) . $before, $body);
       }
       unset($body);
     }
@@ -635,13 +635,13 @@ function ccc_bs_preprocess_field(&$variables) {
     $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026';
     $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="' . $picture . '.webp" srcset="' . $picture . '-800.webp 800w, ' . $picture . '-1200.webp 1200w, ' . $picture . '.webp 2400w" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1199px) 940px, 1140px" width="1200" height="350"', $text);
   }
-  $start = strpos($text, '<h2>What we do</h2>');
-  $end = strpos($text, '<h2>Features we build');
+  $start = stripos($text, '<h2>What We Do</h2>');
+  $end = stripos($text, '<h2>Features We Build');
   if ($start !== FALSE && $end > $start) {
     $cards = str_replace('<div class="row">', '<div class="home-cards">', substr($text, $start, $end - $start));
     $text = substr($text, 0, $start) . $cards . substr($text, $end);
   }
-  $cta = strpos($text, '<h2>Ready to talk about your website?</h2>');
+  $cta = stripos($text, '<h2>Ready to Talk About Your Website?</h2>');
   if ($cta !== FALSE) {
     $text = substr($text, 0, $cta);
   }
@@ -675,7 +675,7 @@ function _ccc_bs_service_quote($nid) {
  * Front page: best testimonial near the top, and only the main feature tiles.
  */
 function _ccc_bs_home_leads($text) {
-  $services = strpos($text, '<h2>What we do</h2>');
+  $services = stripos($text, '<h2>What We Do</h2>');
   $pattern = '#<blockquote>\s*<p>(Business is booming\..*?)</p>\s*<footer>(.*?)</footer>\s*</blockquote>#s';
   if ($services !== FALSE && preg_match($pattern, $text, $match)) {
     // Another published testimonial (node 60) takes its place in the carousel.

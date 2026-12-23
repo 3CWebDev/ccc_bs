@@ -31,7 +31,7 @@
   <p class="article-list__intro">{{ 'Tips, module picks and fixes from the Drupal sites we build and look after. Pick your version of Drupal to see only what applies to you.'|t }}</p>
   <div class="article-list__columns">
     <nav class="article-versions" aria-labelledby="article-versions-title">
-      <h2 id="article-versions-title">{{ 'Your Drupal version'|t }}</h2>
+      <h2 id="article-versions-title">{{ 'Your Drupal Version'|t }}</h2>
       <ul>
         {% for item in articles.versions %}
           <li><a href="{{ item.url }}"{% if item.active %} class="is-active" aria-current="true"{% endif %}><span>{% if item.number %}{{ 'Drupal'|t }} {{ item.number }}{% else %}{{ 'All articles'|t }}{% endif %}</span> <small>{{ item.count }}</small></a></li>
@@ -39,7 +39,7 @@
       </ul>
     </nav>
     <div class="article-list__main">
-      {% if articles.version %}<h2 class="article-list__heading">{{ 'Articles for Drupal @version'|t({'@version': articles.version}) }}</h2>{% elseif articles.lead or articles.current %}<h2 class="visually-hidden">{{ 'Newest articles'|t }}</h2>{% endif %}
+      {% if articles.version %}<h2 class="article-list__heading">{{ 'Articles for Drupal @version'|t({'@version': articles.version}) }}</h2>{% elseif articles.lead or articles.current %}<h2 class="visually-hidden">{{ 'Newest Articles'|t }}</h2>{% endif %}
       {% if articles.lead %}{{ list.row(articles.lead, true) }}{% endif %}
       {% for article in articles.current %}{{ list.row(article, false) }}{% endfor %}
       {% if articles.older and not articles.version %}<h2 class="article-list__heading">{{ 'For Drupal 7, 8 and 9'|t }}</h2>{% endif %}
@@ -48,7 +48,7 @@
     </div>
     {% if articles.upgrade_check %}
       <aside class="article-list__help">
-        <h2>{{ 'Is your site on Drupal 7, 8, 9 or 10?'|t }}</h2>
+        <h2>{{ 'Is Your Site on Drupal 7, 8, 9 or 10?'|t }}</h2>
         <p>{{ 'Those versions no longer get security updates. Send us your website address and we’ll email you your version, the main risks and a rough upgrade size.'|t }}</p>
         <a class="btn btn-primary" href="/drupal-upgrade-check">{{ 'Get a free upgrade check'|t }}</a>
       </aside>
