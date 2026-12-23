@@ -1,0 +1,58 @@
+{#
+/**
+ * @file
+ * The /articles page. ccc_bs_preprocess_views_view() prepares "articles".
+ * Without it (the "refresh_list" theme setting is off) this is the plain list.
+ */
+#}
+{% macro row(article, latest) %}
+  <article class="article-row{{ article.older ? ' is-older' }}">
+    <div class="article-row__pic{{ article.image ? '' : ' is-empty' }}" aria-hidden="true">
+      {% if article.image %}<img src="{{ article.image }}" alt=""{% if not latest %} loading="lazy"{% endif %}>{% else %}<span>{{ 'Drupal'|t }}<b>{{ article.versions }}</b></span>{% endif %}
+    </div>
+    <div class="article-row__body">
+      <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>
+      <p class="article-row__text">{{ article.text }}</p>
+      <p class="article-row__meta">
+        {% if latest %}<b class="article-row__new">{{ 'Latest'|t }}</b>{% endif %}
+        {% if article.versions %}<span>{{ 'Drupal'|t }} {{ article.versions }}</span>{% endif %}
+        {% if not article.older %}<span>{{ article.date }}</span>{% endif %}
+        {% if article.video %}<span><i class="fab fa-youtube" aria-hidden="true"></i> {{ 'Video'|t }}</span>{% endif %}
+      </p>
+    </div>
+  </article>
+{% endmacro %}
+{% if articles is not defined %}
+  {% include '@bootstrap/views/views-view.html.twig' %}
+{% else %}
+{% import _self as list %}
+<div{{ attributes.addClass('view', 'view-drupal-articles', 'article-list') }}>
+  {{ title_prefix }}{{ title_suffix }}
+  <p class="article-list__intro">{{ 'Tips, module picks and fixes from the Drupal sites we build and look after. Pick your version of Drupal to see only what applies to you.'|t }}</p>
+  <div class="article-list__columns">
+    <nav class="article-versions" aria-labelledby="article-versions-title">
+      <h2 id="article-versions-title">{{ 'Your Drupal version'|t }}</h2>
+      <ul>
+        {% for item in articles.versions %}
+          <li><a href="{{ item.url }}"{% if item.active %} class="is-active" aria-current="true"{% endif %}><span>{% if item.number %}{{ 'Drupal'|t }} {{ item.number }}{% else %}{{ 'All articles'|t }}{% endif %}</span> <small>{{ item.count }}</small></a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="article-list__main">
+      {% if articles.version %}<h2 class="article-list__heading">{{ 'Articles for Drupal @version'|t({'@version': articles.version}) }}</h2>{% elseif articles.lead or articles.current %}<h2 class="visually-hidden">{{ 'Newest articles'|t }}</h2>{% endif %}
+      {% if articles.lead %}{{ list.row(articles.lead, true) }}{% endif %}
+      {% for article in articles.current %}{{ list.row(article, false) }}{% endfor %}
+      {% if articles.older and not articles.version %}<h2 class="article-list__heading">{{ 'For Drupal 7, 8 and 9'|t }}</h2>{% endif %}
+      {% for article in articles.older %}{{ list.row(article, false) }}{% endfor %}
+      {{ pager }}
+    </div>
+    {% if articles.upgrade_check %}
+      <aside class="article-list__help">
+        <h2>{{ 'Is your site on Drupal 7, 8, 9 or 10?'|t }}</h2>
+        <p>{{ 'Those versions no longer get security updates. Send us your website address and we’ll email you your version, the main risks and a rough upgrade size.'|t }}</p>
+        <a class="btn btn-primary" href="/drupal-upgrade-check">{{ 'Get a free upgrade check'|t }}</a>
+      </aside>
+    {% endif %}
+  </div>
+</div>
+{% endif %}

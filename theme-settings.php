@@ -116,6 +116,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_toc'),
       '#weight' => -87,
   ];
+  $form['refresh_list'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new layout for the articles page'),
+      '#description' => t('Needs the refreshed design. Preview it with /articles?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_list'),
+      '#weight' => -86,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

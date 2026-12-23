@@ -100,3 +100,9 @@ refresh-toc:
       css/refresh-toc.css: { weight: 210 }
   js:
     js/toc.js: { preprocess: false }
+
+refresh-list:
+  version: 2.0
+  css:
+    theme:
+      css/refresh-list.css: { weight: 220 }
