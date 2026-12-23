@@ -452,12 +452,57 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     }
     unset($tag);
   }
-  if (!$parent) {
+  $about = $node->id() == 234;
+  if (!$parent && !$about) {
     return;
   }
 
   $graph = [];
-  $trail = [['Home', '/'], $parent, [$node->label(), NULL]];
+  if ($about) {
+    // The same @id is used for the author of the articles and the founder.
+    $graph[] = [
+      '@type' => 'ProfilePage',
+      '@id' => $url . '#profile',
+      'url' => $url,
+      'name' => $node->label(),
+      'mainEntity' => ['@id' => $base . '/#shawn-ostermann'],
+    ];
+    $graph[] = [
+      '@type' => 'Person',
+      '@id' => $base . '/#shawn-ostermann',
+      'name' => 'Shawn Ostermann',
+      'url' => $url,
+      'image' => $base . '/sites/default/files/pictures/shawn-ostermann-drupal-website-developer.jpg',
+      'jobTitle' => 'Drupal Developer',
+      'description' => 'Drupal developer in the Tampa Bay, Florida, area with more than 25 years of experience building websites.',
+      'worksFor' => ['@id' => $base . '/#organization'],
+      'knowsAbout' => ['Drupal', 'Drupal module development', 'Drupal upgrades and migrations', 'Website development'],
+      'sameAs' => ['https://www.drupal.org/u/3cwebdev'],
+    ];
+  }
+  $videos = [
+    241 => [
+      'id' => '32zAKE74YIQ',
+      'name' => 'Why Choose Drupal for Your Business Website?',
+      'description' => 'What Drupal can do for your business: a website you own, that your team can run and that grows with you. See what you get, and who uses it.',
+      'date' => '2026-12-23',
+      'duration' => 'PT1M39S',
+    ],
+  ];
+  if ($video = $videos[$node->id()] ?? NULL) {
+    $graph[] = [
+      '@type' => 'VideoObject',
+      '@id' => $url . '#video',
+      'name' => $video['name'],
+      'description' => $video['description'],
+      'thumbnailUrl' => 'https://i.ytimg.com/vi/' . $video['id'] . '/maxresdefault.jpg',
+      'uploadDate' => $video['date'],
+      'duration' => $video['duration'],
+      'embedUrl' => 'https://www.youtube.com/embed/' . $video['id'],
+      'publisher' => ['@id' => $base . '/#organization'],
+    ];
+  }
+  $trail = $parent ? [['Home', '/'], $parent, [$node->label(), NULL]] : [['Home', '/'], [$node->label(), NULL]];
   $items = [];
   foreach ($trail as $position => [$name, $path]) {
     $items[] = [
