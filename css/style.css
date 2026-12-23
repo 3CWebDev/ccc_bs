@@ -8238,7 +8238,7 @@ p.heading {
 }
 .field--item .paragraph .field--name-field-section-img img {
   width: 100%;
-  max-width: 480px;
+  max-width: min(480px, 100%);
 }
 
 #header-wrapper {
