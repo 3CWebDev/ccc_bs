@@ -114,7 +114,7 @@
     {% if teaser == false %}
         {% if node.field_youtube_video_id.value %}
             <br />
-            <h2><i class="fab fa-youtube"></i> Video Tutorial of this Article</h2>
+            <h2><i class="fab fa-youtube"></i> Video Tutorial of This Article</h2>
             <div class="video-wrapper">
                 <iframe{% if article_layout %} loading="lazy" title="Video: {{ node.label }}"{% endif %} width="1280" height="720" src="https://www.youtube.com/embed/{{ content.field_youtube_video_id.0 }}" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
             </div>
@@ -137,7 +137,7 @@
     {% if article_layout %}
     {% if related %}
         <section class="article-related" aria-labelledby="related-heading">
-            <h2 id="related-heading">Keep reading</h2>
+            <h2 id="related-heading">Keep Reading</h2>
             <ul>
             {% for item in related %}
                 <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.version %} <span>Drupal {{ item.version }}</span>{% endif %}</li>
@@ -150,7 +150,7 @@
     {% if toc %}
     <div class="article-side{{ who_uses ? ' has-list' }}">
         <nav class="article-toc" aria-labelledby="toc-heading">
-            <h2 id="toc-heading">On this page</h2>
+            <h2 id="toc-heading">On This Page</h2>
             <ul>
             {% for item in toc %}
                 <li><a href="#{{ item.id }}">{{ item.title }}</a></li>
@@ -160,11 +160,11 @@
     {% endif %}
     <aside class="article-help" aria-label="Get help">
         {% if upgrade_check %}
-        <h2>Is your site on Drupal 7, 8, 9 or 10?</h2>
+        <h2>Is Your Site on Drupal 7, 8, 9 or 10?</h2>
         <p>Drupal 7 through 10 no longer get security updates. Send us your website address, and we'll email you your version, the main risks and a rough upgrade size.</p>
         <p><a class="btn btn-primary" href="/drupal-upgrade-check">Get a free upgrade check</a></p>
         {% else %}
-        <h2>Need help with this?</h2>
+        <h2>Need Help With This?</h2>
         <p>We're Drupal specialists in Tampa Bay. We can fix a problem, build what you need or upgrade your site.</p>
         <p><a class="btn btn-primary" href="/contact">Ask a question</a></p>
         {% endif %}
