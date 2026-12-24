@@ -49,6 +49,7 @@ function _ccc_bs_mobile_menu() {
     '/custom-website-coding' => ['Custom modules', 'code', 'Features and connections made for you', $drupal],
     '/website-design-development-services' => ['Website design', 'screen', 'Built around your business', $web],
     '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
+    '/resort-timeshare-website-design' => ['Resort websites', 'sun', 'For resorts, condos and timeshares', $web],
     '/ai-integration-services' => ['AI integration', 'spark', 'AI chat, search and content tools', $web],
     '/seo-search-engine-optimization' => ['SEO', 'search', 'Help people find you on Google', $web],
     '/website-hosting' => ['Website hosting', 'server', 'Setup included', $web],
@@ -141,6 +142,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/custom-website-coding' => t('Custom Modules & Integrations'),
         '/website-design-development-services' => t('Website Design & Development'),
         '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
+        '/resort-timeshare-website-design' => t('Resort & Timeshare Websites'),
         '/ai-integration-services' => t('AI Integration'),
         '/seo-search-engine-optimization' => t('SEO Services'),
         '/website-hosting' => t('Website Hosting'),
@@ -415,6 +417,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     200 => 'Drupal support and maintenance',
     201 => 'AI integration',
     269 => 'Drupal site takeover and repair',
+    270 => 'Resort and timeshare website design',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
