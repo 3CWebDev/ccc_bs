@@ -45,6 +45,7 @@ function _ccc_bs_mobile_menu() {
     '/drupal-website-specialist' => ['Drupal development', 'drop', 'New builds, repairs and custom work', $drupal],
     '/drupal-6-7-8-upgrade-migration-services' => ['Drupal upgrades', 'up', 'Move an older site to current Drupal', $drupal],
     '/drupal-support-maintenance' => ['Drupal support', 'shield', 'Updates, backups and help on call', $drupal],
+    '/drupal-site-takeover' => ['Drupal rescue', 'wrench', 'Help with a site someone else built', $drupal],
     '/custom-website-coding' => ['Custom modules', 'code', 'Features and connections made for you', $drupal],
     '/website-design-development-services' => ['Website design', 'screen', 'Built around your business', $web],
     '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
@@ -136,6 +137,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/drupal-website-specialist' => t('Drupal Development'),
         '/drupal-6-7-8-upgrade-migration-services' => t('Drupal Upgrades & Migration'),
         '/drupal-support-maintenance' => t('Drupal Support & Maintenance'),
+        '/drupal-site-takeover' => t('Drupal Rescue & Takeover'),
         '/custom-website-coding' => t('Custom Modules & Integrations'),
         '/website-design-development-services' => t('Website Design & Development'),
         '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
@@ -412,6 +414,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     171 => 'Drupal upgrades and migration',
     200 => 'Drupal support and maintenance',
     201 => 'AI integration',
+    269 => 'Drupal site takeover and repair',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
