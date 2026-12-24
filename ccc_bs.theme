@@ -30,16 +30,12 @@ function _ccc_bs_refresh_preview() {
 }
 
 /**
- * Links for the phone menu, from the Main navigation menu.
- *
- * Known pages get a shorter name, an icon, a few words about them and, for
- * services, a section. Any other link added to the menu shows up with its own
- * title.
+ * Main menu pages: short name, icon, a few words and, for services, a section.
  */
-function _ccc_bs_mobile_menu() {
+function _ccc_bs_known_links() {
   $drupal = 'Drupal';
   $web = 'Websites and marketing';
-  $known = [
+  return [
     '/' => ['Home', 'home', ''],
     '/web-services' => ['Services', 'grid', 'Drupal, web design, online stores, AI'],
     '/drupal-website-specialist' => ['Drupal development', 'drop', 'New builds, repairs and custom work', $drupal],
@@ -59,6 +55,19 @@ function _ccc_bs_mobile_menu() {
     '/about' => ['About us', 'person', ''],
     '/contact' => ['Contact us', 'mail', ''],
   ];
+}
+
+/**
+ * Links for the phone menu, from the Main navigation menu.
+ *
+ * Known pages get a shorter name, an icon, a few words about them and, for
+ * services, a section. Any other link added to the menu shows up with its own
+ * title.
+ */
+function _ccc_bs_mobile_menu() {
+  $drupal = 'Drupal';
+  $web = 'Websites and marketing';
+  $known = _ccc_bs_known_links();
   $service = \Drupal::menuTree();
   $parameters = $service->getCurrentRouteMenuTreeParameters('main');
   $parameters->expandedParents = [];
@@ -114,27 +123,23 @@ function _ccc_bs_mobile_menu() {
 /**
  * Prepares variables for the desktop menu: groups the services in two columns.
  *
- * The Drupal services come first, then the rest, like in the phone menu. The
- * columns are in css/refresh.css.
+ * The Drupal services come first, then the rest, with the same icons as the
+ * phone menu. The columns are in css/refresh.css.
  */
 function ccc_bs_preprocess_responsive_menu_horizontal(&$variables) {
   if (!_ccc_bs_refresh()) {
     return;
   }
-  $drupal = [
-    '/drupal-website-specialist',
-    '/drupal-6-7-8-upgrade-migration-services',
-    '/drupal-site-takeover',
-    '/drupal-support-maintenance',
-    '/custom-website-coding',
-  ];
+  $known = _ccc_bs_known_links();
   foreach ($variables['items'] as &$item) {
     if (empty($item['below']) || $item['url']->toString() !== '/web-services') {
       continue;
     }
     $groups = ['Drupal' => [], 'Websites and Marketing' => []];
     foreach ($item['below'] as $key => $link) {
-      $groups[in_array($link['url']->toString(), $drupal, TRUE) ? 'Drupal' : 'Websites and Marketing'][$key] = $link;
+      $about = $known[$link['url']->toString()] ?? [];
+      $link['icon'] = $about[1] ?? 'page';
+      $groups[($about[3] ?? '') === 'Drupal' ? 'Drupal' : 'Websites and Marketing'][$key] = $link;
     }
     if (!array_filter($groups, fn($links) => !$links)) {
       foreach ($groups as $name => &$links) {
@@ -156,6 +161,15 @@ function ccc_bs_preprocess_responsive_menu_horizontal(&$variables) {
 function _ccc_bs_drupal_page($node = NULL) {
   $node = $node ?? \Drupal::routeMatch()->getParameter('node');
   return $node instanceof \Drupal\node\NodeInterface && $node->id() == 65 && theme_get_setting('refresh_drupal');
+}
+
+/**
+ * Whether this is the front page, or an unpublished version of it on review.
+ */
+function _ccc_bs_front() {
+  $route = \Drupal::routeMatch();
+  return \Drupal::service('path.matcher')->isFrontPage()
+    || ($route->getRouteName() === 'entity.node.revision' && $route->getRawParameter('node') === '1');
 }
 
 function ccc_bs_preprocess_page(&$variables) {
@@ -229,6 +243,9 @@ function ccc_bs_preprocess_html(&$variables) {
   $node = \Drupal::routeMatch()->getParameter('node');
   if($node) {
     $variables['attributes']['class'][] = 'node-' . $node->id();
+    if ($node->id() == 1 && _ccc_bs_front()) {
+      $variables['attributes']['class'][] = 'path-frontpage';
+    }
   }
 }
 
@@ -613,7 +630,7 @@ function ccc_bs_preprocess_block(&$variables) {
   }
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $variables['#cache']['contexts'][] = 'url.path.is_front';
-  if (_ccc_bs_feature('home') && \Drupal::service('path.matcher')->isFrontPage()) {
+  if (_ccc_bs_feature('home') && _ccc_bs_front()) {
     $variables['label'] = t('Ready to Talk About Your Website?');
   }
   $variables['#cache']['contexts'][] = 'route';
@@ -718,7 +735,7 @@ function ccc_bs_preprocess_field(&$variables) {
       return;
     }
   }
-  if (!_ccc_bs_feature('home') || !\Drupal::service('path.matcher')->isFrontPage() || !isset($variables['items'][0]['content']['#text'])) {
+  if (!_ccc_bs_feature('home') || !_ccc_bs_front() || !isset($variables['items'][0]['content']['#text'])) {
     return;
   }
   $text = &$variables['items'][0]['content']['#text'];
