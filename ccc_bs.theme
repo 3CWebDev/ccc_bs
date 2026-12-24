@@ -48,6 +48,7 @@ function _ccc_bs_mobile_menu() {
     '/drupal-site-takeover' => ['Drupal rescue', 'wrench', 'Help with a site someone else built', $drupal],
     '/custom-website-coding' => ['Custom modules', 'code', 'Features and connections made for you', $drupal],
     '/website-design-development-services' => ['Website design', 'screen', 'Built around your business', $web],
+    '/customer-portals-member-websites' => ['Customer portals', 'lock', 'Logins, records, documents and bill pay', $web],
     '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
     '/resort-timeshare-website-design' => ['Resort websites', 'sun', 'For resorts, condos and timeshares', $web],
     '/ai-integration-services' => ['AI integration', 'spark', 'AI chat, search and content tools', $web],
@@ -111,6 +112,43 @@ function _ccc_bs_mobile_menu() {
 }
 
 /**
+ * Prepares variables for the desktop menu: groups the services in two columns.
+ *
+ * The Drupal services come first, then the rest, like in the phone menu. The
+ * columns are in css/refresh.css.
+ */
+function ccc_bs_preprocess_responsive_menu_horizontal(&$variables) {
+  if (!_ccc_bs_refresh()) {
+    return;
+  }
+  $drupal = [
+    '/drupal-website-specialist',
+    '/drupal-6-7-8-upgrade-migration-services',
+    '/drupal-site-takeover',
+    '/drupal-support-maintenance',
+    '/custom-website-coding',
+  ];
+  foreach ($variables['items'] as &$item) {
+    if (empty($item['below']) || $item['url']->toString() !== '/web-services') {
+      continue;
+    }
+    $groups = ['Drupal' => [], 'Websites and Marketing' => []];
+    foreach ($item['below'] as $key => $link) {
+      $groups[in_array($link['url']->toString(), $drupal, TRUE) ? 'Drupal' : 'Websites and Marketing'][$key] = $link;
+    }
+    if (!array_filter($groups, fn($links) => !$links)) {
+      foreach ($groups as $name => &$links) {
+        $first = array_key_first($links);
+        $links[$first]['attributes']->addClass('menu-group')->setAttribute('data-group', $name);
+      }
+      unset($links);
+      $item['attributes']->addClass('menu-item--columns');
+      $item['below'] = $groups['Drupal'] + $groups['Websites and Marketing'];
+    }
+  }
+}
+
+/**
  * Whether a node (or the current page) is the Drupal page in its new layout.
  *
  * The page is node 65, and the "refresh_drupal" setting turns the layout on.
@@ -141,6 +179,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/drupal-site-takeover' => t('Drupal Rescue & Takeover'),
         '/custom-website-coding' => t('Custom Modules & Integrations'),
         '/website-design-development-services' => t('Website Design & Development'),
+        '/customer-portals-member-websites' => t('Customer & Member Portals'),
         '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
         '/resort-timeshare-website-design' => t('Resort & Timeshare Websites'),
         '/ai-integration-services' => t('AI Integration'),
@@ -418,6 +457,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     201 => 'AI integration',
     269 => 'Drupal site takeover and repair',
     270 => 'Resort and timeshare website design',
+    271 => 'Customer portal and member website development',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
