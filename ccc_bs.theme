@@ -1,6 +1,11 @@
 <?php
 
 /**
+ * The closing call to action at the end of a page's text.
+ */
+const CCC_BS_CLOSING = '#<div class="lp-cta">\s*<h2>(.*?)</h2>((?:(?!</?div).)*)</div>\s*$#s';
+
+/**
  * Whether to use the refreshed design: on for everyone, or just this preview.
  */
 function _ccc_bs_refresh() {
@@ -21,7 +26,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -161,6 +166,43 @@ function ccc_bs_preprocess_responsive_menu_horizontal(&$variables) {
 function _ccc_bs_drupal_page($node = NULL) {
   $node = $node ?? \Drupal::routeMatch()->getParameter('node');
   return $node instanceof \Drupal\node\NodeInterface && $node->id() == 65 && theme_get_setting('refresh_drupal');
+}
+
+/**
+ * Prepares variables for the portfolio: labels each project for the filters.
+ *
+ * The labels come from the project itself: its services, and the industry and
+ * platform on the first line of its text. The buttons are made by js/portfolio.js,
+ * so every project shows when scripts are off.
+ */
+function ccc_bs_preprocess_views_view_list(&$variables) {
+  $view = $variables['view'];
+  if ($view->id() !== 'portfolio_' || $view->current_display !== 'page_1') {
+    return;
+  }
+  $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+  if (!_ccc_bs_feature('filters')) {
+    return;
+  }
+  foreach ($variables['rows'] as $delta => &$row) {
+    $node = $view->result[$delta]->_entity ?? NULL;
+    if (!$node instanceof \Drupal\node\NodeInterface) {
+      continue;
+    }
+    $line = substr(html_entity_decode(strip_tags((string) $node->get('body')->value)), 0, 400);
+    $industry = preg_match('/Industry:\s*([^|\n]+)/', $line, $match) ? $match[1] : '';
+    $services = array_column($node->get('field_services')->getValue(), 'value');
+    $tags = array_keys(array_filter([
+      'resorts' => preg_match('/resort|condo/i', $industry),
+      'stores' => in_array('E-Commerce', $services),
+      'health-education' => preg_match('/health|medical|education|certification/i', $industry),
+      'custom' => in_array('Custom Module Development', $services),
+      'drupal-11' => preg_match('/Platform:\s*Drupal 11/', $line),
+    ]));
+    $row['attributes']->setAttribute('data-tags', implode(' ', $tags));
+  }
+  unset($row);
+  $variables['#attached']['library'][] = 'ccc_bs/portfolio';
 }
 
 /**
@@ -622,6 +664,25 @@ function ccc_bs_preprocess_breadcrumb(&$variables) {
 }
 
 /**
+ * The closing call to action in a page's text, for the banner with the form.
+ *
+ * @return array|null
+ *   The heading and the text without its button, or NULL if there is none.
+ */
+function _ccc_bs_closing() {
+  $route = \Drupal::routeMatch();
+  $node = $route->getParameter('node');
+  if (!_ccc_bs_feature('closing') || $route->getRouteName() !== 'entity.node.canonical' || !$node instanceof \Drupal\node\NodeInterface || $node->bundle() !== 'page' || !$node->hasField('body')) {
+    return NULL;
+  }
+  if (!preg_match(CCC_BS_CLOSING, (string) $node->get('body')->value, $match)) {
+    return NULL;
+  }
+  $text = preg_replace('#<p>\s*<a class="btn.*?</p>#s', '', $match[2]);
+  return ['title' => html_entity_decode(strip_tags($match[1]), ENT_QUOTES | ENT_HTML5), 'text' => trim($text), 'node' => $node];
+}
+
+/**
  * Implements hook_preprocess_HOOK() for block.html.twig.
  */
 function ccc_bs_preprocess_block(&$variables) {
@@ -636,6 +697,10 @@ function ccc_bs_preprocess_block(&$variables) {
   $variables['#cache']['contexts'][] = 'route';
   if (_ccc_bs_drupal_page()) {
     $variables['label'] = t('Need a Drupal Developer in Tampa?');
+  }
+  if ($closing = _ccc_bs_closing()) {
+    $variables['label'] = $closing['title'];
+    $variables['#cache']['tags'][] = 'node:' . $closing['node']->id();
   }
 }
 
@@ -671,6 +736,16 @@ function ccc_bs_preprocess_field(&$variables) {
       $cta = strrpos($body, '<div class="lp-cta">');
       $body = $cta === FALSE ? $body . $figure : substr($body, 0, $cta) . $figure . substr($body, $cta);
       unset($body);
+    }
+  }
+  // One closing message per page: the banner with the form shows this one.
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'page') {
+    $variables['#cache']['contexts'][] = 'route';
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (isset($variables['items'][0]['content']['#text']) && ($closing = _ccc_bs_closing()) && $closing['node']->id() === $entity->id()) {
+      $text = (string) $variables['items'][0]['content']['#text'];
+      $variables['items'][0]['content']['#text'] = preg_replace(CCC_BS_CLOSING, '', $text) ?? $text;
+      unset($text);
     }
   }
   // The modules we created, on the front page, Drupal page and About page.
@@ -732,6 +807,12 @@ function ccc_bs_preprocess_field(&$variables) {
     $variables['#cache']['contexts'][] = 'route';
     if (_ccc_bs_drupal_page() && isset($variables['items'][0]['content']['#text'])) {
       $variables['items'][0]['content']['#text'] = '<p>Tell us about your project or your existing Drupal site. We\'ll give you straightforward advice and a clear estimate.</p><p>We usually reply in less than 24 hours.</p><p>Send a message here or call <a href="tel:+1-727-386-6424">(727) 386-6424</a>.</p>';
+      return;
+    }
+    if (($closing = _ccc_bs_closing()) && isset($variables['items'][0]['content']['#text'])) {
+      $variables['#cache']['tags'][] = 'node:' . $closing['node']->id();
+      $check = $closing['node']->id() == 171 && _ccc_bs_feature('upgrade') ? '<p>In a hurry? <a href="/drupal-upgrade-check">Get a free upgrade check</a>.</p>' : '';
+      $variables['items'][0]['content']['#text'] = $closing['text'] . $check . '<p>Send a message here or call <a href="tel:+1-727-386-6424">(727) 386-6424</a>.</p>';
       return;
     }
   }

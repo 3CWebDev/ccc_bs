@@ -137,3 +137,11 @@ mobile-menu:
       css/mobile-menu.css: { weight: 240 }
   js:
     js/mobile-menu.js: { preprocess: false }
+
+portfolio:
+  version: 1.0
+  css:
+    theme:
+      css/portfolio.css: { weight: 260 }
+  js:
+    js/portfolio.js: { preprocess: false }

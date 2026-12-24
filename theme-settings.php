@@ -144,6 +144,20 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_access'),
       '#weight' => -83,
   ];
+  $form['refresh_closing'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show one closing message on service pages'),
+      '#description' => t("Moves the page's closing message beside the contact form, instead of showing two boxes in a row. Needs the refreshed design. Preview it with ?theme_preview=1."),
+      '#default_value' => theme_get_setting('refresh_closing'),
+      '#weight' => -82,
+  ];
+  $form['refresh_filters'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Show filters on the portfolio'),
+      '#description' => t('Buttons to show only resorts, online stores and so on. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_filters'),
+      '#weight' => -81,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',
