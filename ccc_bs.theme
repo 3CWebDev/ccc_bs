@@ -52,6 +52,7 @@ function _ccc_bs_known_links() {
     '/customer-portals-member-websites' => ['Customer portals', 'lock', 'Logins, records, documents and bill pay', $web],
     '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
     '/resort-timeshare-website-design' => ['Resort websites', 'sun', 'For resorts, condos and timeshares', $web],
+    '/website-accessibility-ada-compliance' => ['Accessibility', 'access', 'A site everyone can use, and ADA help', $web],
     '/ai-integration-services' => ['AI integration', 'spark', 'AI chat, search and content tools', $web],
     '/seo-search-engine-optimization' => ['SEO', 'search', 'Help people find you on Google', $web],
     '/website-hosting' => ['Website hosting', 'server', 'Setup included', $web],
@@ -238,6 +239,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/customer-portals-member-websites' => t('Customer & Member Portals'),
         '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
         '/resort-timeshare-website-design' => t('Resort & Timeshare Websites'),
+        '/website-accessibility-ada-compliance' => t('Website Accessibility & ADA'),
         '/ai-integration-services' => t('AI Integration'),
         '/seo-search-engine-optimization' => t('SEO Services'),
         '/website-hosting' => t('Website Hosting'),
@@ -517,6 +519,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     269 => 'Drupal site takeover and repair',
     270 => 'Resort and timeshare website design',
     271 => 'Customer portal and member website development',
+    272 => 'Website accessibility review and repair',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
