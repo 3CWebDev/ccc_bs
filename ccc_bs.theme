@@ -1109,13 +1109,19 @@ function _ccc_bs_article_card(\Drupal\node\NodeInterface $node) {
   $versions = array_map('intval', array_column($node->get('field_drupal_version')->getValue(), 'value'));
   sort($versions);
   $older = $versions && max($versions) < 10;
+  // Old articles that were rewritten show that date. The date a node was last
+  // saved won't do: it also changes with every small correction.
+  $rewritten = [
+    121 => 'December 2026',
+    133 => 'December 2026',
+  ];
   $body = $node->get('body');
   $card = [
     'title' => trim($node->label()),
     'url' => $node->toUrl()->toString(),
     'versions' => implode(' & ', $versions),
     'older' => $older,
-    'date' => \Drupal::service('date.formatter')->format($node->getCreatedTime(), 'custom', 'F j, Y'),
+    'date' => isset($rewritten[$node->id()]) ? t('Updated @date', ['@date' => $rewritten[$node->id()]]) : \Drupal::service('date.formatter')->format($node->getCreatedTime(), 'custom', 'F j, Y'),
     'text' => _ccc_bs_short_text($body->summary ?: $body->value, $older ? 160 : 240),
     'video' => !$node->get('field_youtube_video_id')->isEmpty(),
     'image' => NULL,
