@@ -52,6 +52,7 @@ function _ccc_bs_known_links() {
     '/customer-portals-member-websites' => ['Customer portals', 'lock', 'Logins, records, documents and bill pay', $web],
     '/custom-ecommerce-solutions' => ['Online stores', 'cart', 'Ecommerce with Drupal Commerce', $web],
     '/resort-timeshare-website-design' => ['Resort websites', 'sun', 'For resorts, condos and timeshares', $web],
+    '/condo-hoa-association-websites' => ['Condo and HOA websites', 'building', 'Owner logins, records and notices', $web],
     '/website-accessibility-ada-compliance' => ['Accessibility', 'access', 'A site everyone can use, and ADA help', $web],
     '/ai-integration-services' => ['AI integration', 'spark', 'AI chat, search and content tools', $web],
     '/seo-search-engine-optimization' => ['SEO', 'search', 'Help people find you on Google', $web],
@@ -239,6 +240,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/customer-portals-member-websites' => t('Customer & Member Portals'),
         '/custom-ecommerce-solutions' => t('Ecommerce Websites'),
         '/resort-timeshare-website-design' => t('Resort & Timeshare Websites'),
+        '/condo-hoa-association-websites' => t('Condo & HOA Websites'),
         '/website-accessibility-ada-compliance' => t('Website Accessibility & ADA'),
         '/ai-integration-services' => t('AI Integration'),
         '/seo-search-engine-optimization' => t('SEO Services'),
@@ -520,6 +522,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     270 => 'Resort and timeshare website design',
     271 => 'Customer portal and member website development',
     272 => 'Website accessibility review and repair',
+    273 => 'Condo and homeowners association website design',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
@@ -886,11 +889,11 @@ function _ccc_bs_service_quote($nid) {
     // Website hosting (testimonial 29).
     47 => ["No matter how busy you are, you always seem to make time for me and you're never unpleasant.", 'K. Fishback'],
     // Ecommerce (testimonial 30).
-    89 => ['The website is the jewel of my business – it does so much good for so little effort. It is the envy of the industry.', 'R. Orr, I Love Turf'],
+    89 => ['The website is the jewel of my business – it does so much good for so little effort. It is the envy of the industry.', 'R. Orr, Pinellas County lawn care company'],
     // Custom modules (testimonial 35).
     90 => ['Shawn never ceases to amaze me with his ability to deliver.', 'J. McCrossan'],
     // SEO (testimonial 46).
-    95 => ['You even went beyond your responsibilities by coming up with creative marketing ideas that I did not think of.', 'K. Hessler, Largo Fitness'],
+    95 => ['You even went beyond your responsibilities by coming up with creative marketing ideas that I did not think of.', 'K. Hessler, Largo fitness center'],
     // Upgrades and migration (testimonial 38).
     171 => ['The new websites are terrific and you have been extremely helpful and easy to work with.', 'T. Adams'],
   ];
