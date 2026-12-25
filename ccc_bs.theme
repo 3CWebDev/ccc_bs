@@ -993,7 +993,7 @@ function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
   $topics = [
     'upgrades' => [
       [205, 213, 214, 221, 225, 227, 230],
-      ['/drupal-6-7-8-upgrade-migration-services', t('Drupal upgrades and migration'), t('We move older Drupal sites to Drupal 11 and keep your content, URLs and search rankings.')],
+      ['/drupal-6-7-8-upgrade-migration-services', t('Drupal upgrades and migration'), t('We move older Drupal sites to Drupal 11 or 12 and keep your content, URLs and search rankings.')],
     ],
     'code' => [
       [88, 91, 96, 98, 100, 104, 106, 107, 167, 214, 226],
