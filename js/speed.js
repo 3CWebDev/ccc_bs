@@ -1,4 +1,4 @@
-// Load the skyline photo when it is close to view, and reCAPTCHA when a visitor starts a form.
+// Load the contact section background when it is close to view, and reCAPTCHA when a visitor starts a form.
 (function () {
   var banner = document.getElementById('cta-two');
   if (banner && 'IntersectionObserver' in window) {

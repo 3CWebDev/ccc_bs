@@ -1,12 +1,6 @@
-/* Contact section: St. Petersburg marina at sunset, by Gregory Urbano, CC BY 2.0, cropped.
-   Faster loading: the photo waits until it is near the screen, and phones get a smaller file. */
-#cta-two { position: relative; background-color: #12304d; background-image: linear-gradient(rgba(0, 25, 45, .12), rgba(0, 25, 45, .12)), url(images/st-petersburg-sunset-wide.webp); background-position: center; background-repeat: no-repeat; background-size: cover; }
+/* Contact section: drawn background. It waits until it is near the screen (js/speed.js). */
+#cta-two { background-color: #00305a; background-image: url(images/contact-lines.svg); background-position: center; background-repeat: no-repeat; background-size: cover; }
 .lazy-bg #cta-two:not(.is-near) { background-image: none; }
-@media screen and (max-width: 767px) {
-  #cta-two { padding-bottom: 28px; background-image: linear-gradient(rgba(0, 25, 45, .12), rgba(0, 25, 45, .12)), url(images/st-petersburg-sunset-small.webp); }
-}
-.cta-credit { position: absolute; bottom: 4px; left: 12px; margin: 0; padding: 1px 6px; border-radius: 3px; background: rgba(0, 25, 45, .75); color: #fff; font-size: 11px; line-height: 1.5; }
-#cta-two .cta-credit a { color: #fff; font-weight: 400; text-decoration: underline; }
 /* Keep the space for the security check so the form doesn't jump when it loads. */
 .g-recaptcha { min-height: 78px; }
 .g-recaptcha:empty::before { display: block; padding-top: 1em; font-size: 14px; content: "A quick security check appears here when you start the form."; }
