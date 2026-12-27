@@ -524,6 +524,9 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     271 => 'Customer portal and member website development',
     272 => 'Website accessibility review and repair',
     273 => 'Condo and homeowners association website design',
+    277 => 'Hacked Drupal website repair',
+    278 => 'WordPress to Drupal migration',
+    280 => 'Website design in St. Petersburg, Florida',
   ];
   $parents = [
     'article' => ['Drupal Articles', '/articles'],
