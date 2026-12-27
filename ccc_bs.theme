@@ -831,7 +831,7 @@ function ccc_bs_preprocess_field(&$variables) {
     return;
   }
   if (_ccc_bs_feature('mockup')) {
-    $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026';
+    $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026-12';
     $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="' . $picture . '.webp" srcset="' . $picture . '-800.webp 800w, ' . $picture . '-1200.webp 1200w, ' . $picture . '.webp 2400w" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1199px) 940px, 1140px" width="1200" height="350"', $text);
   }
   $start = stripos($text, '<h2>What We Do</h2>');
@@ -1203,8 +1203,8 @@ function ccc_bs_preprocess_webform_confirmation(&$variables) {
   }
   $variables['#attached']['library'][] = 'ccc_bs/refresh-thanks';
   $variables['projects'] = [];
-  // Bay and Beach Club, Pyramid Automotive and Koin King.
-  foreach (\Drupal\node\Entity\Node::loadMultiple([14, 191, 49]) as $node) {
+  // Bay & Beach Club Resort, Pyramid Automotive and Koin King.
+  foreach (\Drupal\node\Entity\Node::loadMultiple([275, 191, 49]) as $node) {
     $variables['#cache']['tags'][] = 'node:' . $node->id();
     $file = $node->get('field_screenshot')->entity;
     if (!$node->isPublished() || !$file) {

@@ -8664,6 +8664,23 @@ ul.icons {
   .pf-project { display: grid; grid-template-columns: 7fr 5fr; grid-gap: 40px; align-items: start; }
 }
 
+/* Case study: full width, with before and after pictures. */
+.pf-project--case { display: block; }
+.pf-case p, .pf-case > ul { max-width: 860px; }
+.pf-case h2 { margin-top: 1.6em; }
+.pf-case figure { margin: 0; }
+.pf-case figure a { display: block; }
+.pf-case figure img { display: block; width: 100%; height: auto; border: 1px solid #d5e3ee; border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 60, 110, .15); }
+.pf-case figcaption { margin-top: .6em; font-size: 15px; line-height: 1.5; }
+.pf-pair, .pf-shots { display: grid; grid-template-columns: 1fr; grid-gap: 24px; margin: 1.25em 0 2.25em; }
+.pf-label { display: inline-block; margin-bottom: 8px; padding: 3px 14px; border-radius: 14px; background: #55606a; color: #fff; font-size: 14px; font-weight: 700; }
+.pf-label--after { background: #00589f; }
+.pf-pair--phone { grid-template-columns: 1fr 1fr; max-width: 640px; }
+@media screen and (min-width: 768px) {
+  .pf-pair { grid-template-columns: 1fr 1fr; }
+  .pf-shots { grid-template-columns: repeat(3, 1fr); }
+}
+
 .view-drupal-articles .views-row:not(:last-child) {
   margin-bottom: 1em;
   padding-bottom: 1em;

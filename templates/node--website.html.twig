@@ -96,7 +96,9 @@
     {% endif %}
 
     {% set full = view_mode == 'full' %}
-    <div{{ content_attributes.addClass('content', full ? 'pf-project', full and not node.field_screenshot.entity ? 'pf-project--noshot') }}>
+    {# A case study shows its own pictures; its screenshot is for the cards. #}
+    {% set case = full and 'class="pf-case"' in node.body.value %}
+    <div{{ content_attributes.addClass('content', full ? 'pf-project', full and not node.field_screenshot.entity ? 'pf-project--noshot', case ? 'pf-project--case') }}>
 
         <div class="pf-details">
             {% if full and node.body.summary %}
@@ -114,7 +116,7 @@
             </p>
         </div>
 
-        {% if node.field_screenshot.entity %}
+        {% if node.field_screenshot.entity and not case %}
             <div class="pf-screenshot">
                 {{ content.field_screenshot }}
             </div>
