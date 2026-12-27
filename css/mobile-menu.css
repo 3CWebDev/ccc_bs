@@ -15,12 +15,12 @@
 .mnav-logo { flex: 0 1 180px; margin-right: auto; line-height: 0; }
 .mnav-logo img { display: block; width: 100%; height: auto; }
 .mnav-call,
-.mnav-toggle { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; height: 44px; border-radius: 22px; font-size: 15px; font-weight: 700; line-height: 1; text-decoration: none; -webkit-tap-highlight-color: transparent; }
-.mnav-call { padding: 0 14px 0 11px; border: 1px solid #b7cfe2; color: var(--blue); }
-.mnav-call .mnav-icon { width: 20px; height: 20px; }
+.mnav-toggle { flex: none; display: flex; align-items: center; justify-content: center; gap: 7px; box-sizing: border-box; height: 44px; border-radius: 8px; font-size: 15px; font-weight: 700; line-height: 1; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mnav-call { gap: 8px; padding: 0 14px; background: #e3f0fa; color: var(--blue); }
+.mnav-handset { flex: none; }
 .mnav-toggle { width: 98px; padding: 0; border: 0; background: var(--blue); color: #fff; }
 .mnav-call:hover,
-.mnav-call:focus { background: var(--tint); color: var(--navy); text-decoration: none; }
+.mnav-call:focus { background: #cfe4f4; color: var(--navy); text-decoration: none; }
 .mnav-toggle:hover { background: var(--navy); }
 
 /* Three lines that become an X */

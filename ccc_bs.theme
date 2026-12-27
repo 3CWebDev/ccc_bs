@@ -251,6 +251,7 @@ function ccc_bs_preprocess_page(&$variables) {
         '/articles' => t('Drupal Articles'),
         '/drupal/why-choose-drupal' => t('Why Choose Drupal?'),
         '/contact' => t('Contact Us'),
+        '/privacy-policy' => t('Privacy Policy'),
       ],
     ];
     if (_ccc_bs_feature('about')) {
