@@ -6,6 +6,16 @@
 const CCC_BS_CLOSING = '#<div class="lp-cta">\s*<h2>(.*?)</h2>((?:(?!</?div).)*)</div>\s*$#s';
 
 /**
+ * The closing button at the end of a project page's text.
+ */
+const CCC_BS_PROJECT_CLOSING = '#<p>\s*<a class="btn btn-primary" href="/contact">(.*?)</a>\s*</p>#s';
+
+/**
+ * The line of facts at the top of a project page's text.
+ */
+const CCC_BS_PROJECT_FACTS = '#<p class="lead">\s*(<strong>Client:</strong>.*?)</p>#s';
+
+/**
  * Whether to use the refreshed design: on for everyone, or just this preview.
  */
 function _ccc_bs_refresh() {
@@ -26,7 +36,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -682,6 +692,14 @@ function ccc_bs_preprocess_breadcrumb(&$variables) {
 function _ccc_bs_closing() {
   $route = \Drupal::routeMatch();
   $node = $route->getParameter('node');
+  if ($route->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'website') {
+    // "A question? An offer." on a project page: heading and text.
+    if (!_ccc_bs_feature('project') || !preg_match(CCC_BS_PROJECT_CLOSING, (string) $node->get('body')->value, $match)) {
+      return NULL;
+    }
+    $parts = preg_split('#(?<=\?)\s+#', trim(strip_tags($match[1])), 2);
+    return ['title' => html_entity_decode($parts[0], ENT_QUOTES | ENT_HTML5), 'text' => isset($parts[1]) ? '<p>' . $parts[1] . '</p>' : '', 'node' => $node];
+  }
   if (!_ccc_bs_feature('closing') || $route->getRouteName() !== 'entity.node.canonical' || !$node instanceof \Drupal\node\NodeInterface || $node->bundle() !== 'page' || !$node->hasField('body')) {
     return NULL;
   }
@@ -737,6 +755,13 @@ function ccc_bs_preprocess_field(&$variables) {
     unset($text);
   }
   $entity = $variables['element']['#object'];
+  if ($entity->getEntityTypeId() === 'node' && $entity->bundle() === 'website') {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (($variables['element']['#view_mode'] ?? '') === 'full' && _ccc_bs_feature('project') && isset($variables['items'][0]['content']['#text'])) {
+      $variables['items'][0]['content']['#text'] = _ccc_bs_project_text((string) $variables['items'][0]['content']['#text']);
+    }
+    return;
+  }
   if ($entity->getEntityTypeId() === 'node' && ($quote = _ccc_bs_service_quote($entity->id()))) {
     $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
     if (_ccc_bs_feature('about') && isset($variables['items'][0]['content']['#text'])) {
@@ -835,7 +860,7 @@ function ccc_bs_preprocess_field(&$variables) {
     return;
   }
   if (_ccc_bs_feature('mockup')) {
-    $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026-12-28';
+    $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026-12-28b';
     $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="' . $picture . '.webp" srcset="' . $picture . '-800.webp 800w, ' . $picture . '-1200.webp 1200w, ' . $picture . '.webp 2400w" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1199px) 940px, 1140px" width="1200" height="350"', $text);
   }
   $start = stripos($text, '<h2>What We Do</h2>');
@@ -927,6 +952,17 @@ function _ccc_bs_home_leads($text) {
  */
 function ccc_bs_preprocess_node(&$variables) {
   $node = $variables['node'];
+  if ($node->bundle() === 'website') {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if ($variables['view_mode'] === 'full' && _ccc_bs_feature('project')) {
+      $variables['project'] = _ccc_bs_project($node);
+      $variables['#cache']['tags'][] = 'node_list:website';
+      $variables['#cache']['tags'][] = 'config:views.view.portfolio_';
+      $variables['#attached']['library'][] = 'ccc_bs/refresh-project';
+      $variables['#attached']['library'][] = 'ccc_bs/refresh-lightbox';
+    }
+    return;
+  }
   if ($node->bundle() !== 'article') {
     return;
   }
@@ -965,6 +1001,99 @@ function ccc_bs_preprocess_node(&$variables) {
       $variables['who_uses'] = views_embed_view('who_uses_drupal_', 'block_1');
     }
   }
+}
+
+/**
+ * What the top and the bottom of a project page show.
+ */
+function _ccc_bs_project(\Drupal\node\NodeInterface $node) {
+  $title = $node->label();
+  $plain = fn($html) => trim(str_replace("\xC2\xA0", ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5)));
+  $project = ['facts' => [], 'services' => [], 'pictures' => [], 'next' => NULL];
+
+  // "Client: … | Location: … | Industry: …" in the text.
+  if (preg_match(CCC_BS_PROJECT_FACTS, (string) $node->get('body')->value, $match)) {
+    preg_match_all('#<strong>(.*?):</strong>(.*?)(?=<strong>|$)#s', $match[1], $facts, PREG_SET_ORDER);
+    foreach ($facts as $fact) {
+      $name = $plain($fact[1]);
+      $value = trim($plain($fact[2]), " |\n");
+      // The page title already gives the client's name.
+      if ($value !== '' && !($name === 'Client' && (stripos($title, $value) !== FALSE || stripos($value, $title) !== FALSE))) {
+        $project['facts'][$name] = $value;
+      }
+    }
+  }
+
+  $options = $node->getFieldDefinition('field_services')->getFieldStorageDefinition()->getSetting('allowed_values') ?: [];
+  foreach ($node->get('field_services') as $item) {
+    $project['services'][] = $options[$item->value] ?? $item->value;
+  }
+
+  $files = \Drupal::service('file_url_generator');
+  foreach ($node->get('field_screenshot') as $delta => $item) {
+    if ($item->entity) {
+      $uri = $item->entity->getFileUri();
+      $project['pictures'][] = [
+        'src' => $files->generateString($uri),
+        'width' => $item->width,
+        'height' => $item->height,
+        'srcset' => _ccc_bs_smaller_copies($uri, (int) $item->width, FALSE)['srcset'] ?? '',
+        'alt' => $delta ? t('Another page of the @name website', ['@name' => $title]) : t('Home page of the @name website', ['@name' => $title]),
+      ];
+    }
+  }
+
+  // The next project, in the order set at /admin/content/sort-websites.
+  $query = \Drupal::database()->select('node_field_data', 'n');
+  $query->leftJoin('draggableviews_structure', 'd', "d.entity_id = n.nid AND d.view_name = 'portfolio_' AND d.view_display = 'page_2'");
+  $query->addField('n', 'nid');
+  $query->addExpression('CASE WHEN d.weight IS NULL THEN 1 ELSE 0 END', 'unsorted');
+  $order = $query->condition('n.type', 'website')->condition('n.status', 1)
+    ->orderBy('unsorted')->orderBy('d.weight')->orderBy('n.nid')->execute()->fetchCol();
+  $here = array_search($node->id(), $order);
+  if ($here !== FALSE && count($order) > 1 && ($next = \Drupal\node\Entity\Node::load($order[($here + 1) % count($order)]))) {
+    $project['next'] = ['title' => $next->label(), 'url' => $next->toUrl()->toString(), 'picture' => ''];
+    if (($file = $next->get('field_screenshot')->entity) && ($style = \Drupal\image\Entity\ImageStyle::load('portfolio_card'))) {
+      $project['next']['picture'] = $files->transformRelative($style->buildUrl($file->getFileUri()));
+    }
+  }
+  return $project;
+}
+
+/**
+ * "A page for each service" as a heading: "A Page for Each Service".
+ */
+function _ccc_bs_title_case($text) {
+  $small = ['a', 'an', 'and', 'as', 'at', 'but', 'by', 'for', 'from', 'in', 'into', 'of', 'on', 'or', 'the', 'to', 'with'];
+  $words = explode(' ', $text);
+  foreach ($words as $i => $word) {
+    if ($i === 0 || $i === count($words) - 1 || !in_array($word, $small)) {
+      $words[$i] = \Drupal\Component\Utility\Unicode::ucfirst($word);
+    }
+  }
+  return implode(' ', $words);
+}
+
+/**
+ * Lays out a project page's text, without changing what the editor sees.
+ */
+function _ccc_bs_project_text($text) {
+  // The top of the page shows the facts, and the contact form the closing line.
+  $text = preg_replace([CCC_BS_PROJECT_FACTS, CCC_BS_PROJECT_CLOSING], '', $text) ?? $text;
+  // Pictures open larger on the page itself, so they need no link to the file.
+  $text = preg_replace('#<a href="[^"]+\.(?:webp|png|jpe?g)">\s*(<img[^>]*>)\s*</a>(?:\s*<br ?/?>)?#i', '<span class="pf-frame">$1</span>', $text) ?? $text;
+  // Lists of "Name: explanation" become cards with a small heading.
+  return preg_replace_callback('#<ul>(.*?)</ul>#s', function ($list) {
+    $count = 0;
+    $items = preg_replace_callback('#<li>\s*<strong>([^<]+?):</strong>\s*(.*?)</li>#s', function ($item) {
+      return '<li><strong>' . _ccc_bs_title_case($item[1]) . '</strong> <span class="pf-text">' . \Drupal\Component\Utility\Unicode::ucfirst($item[2]) . '</span></li>';
+    }, $list[1], -1, $count);
+    if ($count < 2) {
+      return $list[0];
+    }
+    $summary = str_contains($list[1], '<strong>The challenge:') ? ' pf-features--summary' : '';
+    return '<ul class="pf-features' . $summary . '">' . $items . '</ul>';
+  }, $text) ?? $text;
 }
 
 /**

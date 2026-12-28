@@ -158,6 +158,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_filters'),
       '#weight' => -81,
   ];
+  $form['refresh_project'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Use the new project page layout'),
+      '#description' => t('Portfolio projects: a picture and the facts at the top, cards for the lists, and a link to the next project. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_project'),
+      '#weight' => -80,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

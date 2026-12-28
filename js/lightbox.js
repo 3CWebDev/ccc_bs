@@ -6,7 +6,7 @@
  * phone, where fitting wouldn't help, it opens at full size and can be dragged.
  */
 (function () {
-  var images = document.querySelectorAll('.article-main .content img');
+  var images = document.querySelectorAll('.article-main .content img, .pj-hero img, .pj-body img');
   if (!images.length || !window.HTMLDialogElement) {
     return;
   }
@@ -93,7 +93,7 @@
   var hinted = false;
   function hint(img) {
     // Not under the banner at the top, where it would push the text down.
-    if (hinted || img.closest('.field--name-field-image')) {
+    if (hinted || img.closest('.field--name-field-image, .pj')) {
       return;
     }
     hinted = true;

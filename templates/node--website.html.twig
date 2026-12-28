@@ -75,6 +75,61 @@
     'clearfix',
 ]
 %}
+{% if project %}
+{# The new layout, on when the "refresh_project" theme setting is on. #}
+{% set visit = node.field_url.0.url %}
+<article{{ attributes.addClass(classes, 'pj') }}>
+  <div class="pj-hero{{ project.pictures ? '' : ' pj-hero--plain' }}">
+    <div class="pj-intro">
+      {% if node.body.summary %}
+        <p class="pj-lead">{{ node.body.summary }}</p>
+      {% endif %}
+      {% if project.services %}
+        <ul class="pj-services" aria-label="{{ 'Services'|t }}">
+          {% for service in project.services %}<li>{{ service }}</li>{% endfor %}
+        </ul>
+      {% endif %}
+      <p class="pj-actions">
+        {% if visit %}
+          <a class="btn btn-primary btn-lg" target="_blank" rel="noopener" href="{{ visit }}">{{ 'Visit the Website'|t }} <i class="fas fa-external-link-alt" aria-hidden="true"></i><span class="sr-only"> {{ '(opens in a new tab)'|t }}</span></a>
+        {% endif %}
+        <a class="btn btn-default btn-lg" href="/web-design/tampa-bay/drupal-website-portfolio">{{ 'All Projects'|t }}</a>
+      </p>
+    </div>
+    {% if project.pictures %}
+      {% set picture = project.pictures|first %}
+      <div class="pj-shot"><span class="pf-frame"><img src="{{ picture.src }}"{% if picture.srcset %} srcset="{{ picture.srcset }}" sizes="(max-width: 991px) 100vw, 600px"{% endif %} width="{{ picture.width }}" height="{{ picture.height }}" alt="{{ picture.alt }}" fetchpriority="high"></span></div>
+    {% endif %}
+  </div>
+  {% if project.facts %}
+    <dl class="pj-facts">
+      {% for name, value in project.facts %}
+        <div><dt>{{ name }}</dt><dd>{{ value }}</dd></div>
+      {% endfor %}
+    </dl>
+  {% endif %}
+  <div class="pj-body">
+    {{ content.body }}
+    {% if project.pictures|length > 1 %}
+      <h2>{{ 'More From This Website'|t }}</h2>
+      {% for picture in project.pictures|slice(1) %}
+        <span class="pf-frame pj-more"><img src="{{ picture.src }}"{% if picture.srcset %} srcset="{{ picture.srcset }}" sizes="(max-width: 991px) 100vw, 850px"{% endif %} width="{{ picture.width }}" height="{{ picture.height }}" alt="{{ picture.alt }}" loading="lazy"></span>
+      {% endfor %}
+    {% endif %}
+    {% if not node.field_technical.isEmpty %}
+      <h2>{{ 'Technical Notes'|t }}</h2>
+      {{ content.field_technical|merge({'#label_display': 'hidden'}) }}
+    {% endif %}
+  </div>
+  {% if project.next %}
+    <a class="pj-next" href="{{ project.next.url }}">
+      {% if project.next.picture %}<img src="{{ project.next.picture }}" width="600" height="400" alt="" loading="lazy">{% endif %}
+      <span class="pj-next-text"><span class="pj-next-label">{{ 'Next Project'|t }}</span> <span class="pj-next-title">{{ project.next.title }}</span></span>
+      <span class="pj-next-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  {% endif %}
+</article>
+{% else %}
 <article{{ attributes.addClass(classes) }}>
 
     {{ title_prefix }}
@@ -124,3 +179,4 @@
     </div>
 
 </article>
+{% endif %}
