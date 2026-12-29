@@ -172,6 +172,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_project'),
       '#weight' => -80,
   ];
+  $form['refresh_portal'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Link to the customer portal'),
+      '#description' => t('Customer Login at the top of every page and in the phone menu, bill pay links, and prices and order buttons on the hosting page. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_portal'),
+      '#weight' => -79,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

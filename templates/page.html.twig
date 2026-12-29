@@ -62,7 +62,11 @@
 
       <div class="col-sm-12{{ mobile_menu ? ' mnav-replaces' }}" role="{{ refresh_access ? 'banner' : 'heading' }}">
           <div class="{{ container }}">
-              <div id="social">
+              <div id="social"{% if portal %} class="has-portal"{% endif %}>
+                {% if portal %}
+                  {% import '@ccc_bs/menu-icons.html.twig' as ui %}
+                  <a class="portal-login" href="{{ portal }}/clientarea.php">{{ ui.icon('person') }}{{ 'Customer Login'|t }}</a>
+                {% endif %}
                 {% if refresh %}
                   {% include '@ccc_bs/social-links.html.twig' with {links: {facebook: facebook, twitter: twitter, youtube: youtube, linkedin: linkedin, instagram: instagram}} only %}
                 {% else %}

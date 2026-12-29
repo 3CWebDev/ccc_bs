@@ -159,3 +159,9 @@ refresh-motion:
       css/refresh-motion.css: { weight: 280 }
   js:
     js/mockup.js: { preprocess: false }
+
+refresh-portal:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-portal.css: { weight: 290 }

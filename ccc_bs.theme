@@ -36,12 +36,58 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project', 'refresh_motion'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project', 'refresh_motion', 'refresh_portal'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
   }
   return FALSE;
+}
+
+/**
+ * The customer portal (WHMCS), where customers pay and manage their hosting.
+ */
+const CCC_BS_PORTAL = 'https://portal.3cwebservices.com';
+
+/**
+ * Hosting page: a price and an order button on each plan.
+ *
+ * Prices come from the portal: /usr/local/sbin/portal-prices saves them in the
+ * file below and clears the "portal_prices" cache tag when one changes. Plans
+ * are matched by name. Without the file the page stays as it was written.
+ */
+function _ccc_bs_hosting_plans($text) {
+  $file = '/var/lib/portal-prices/plans.json';
+  $plans = is_readable($file) ? json_decode((string) file_get_contents($file), TRUE) : NULL;
+  if (!is_array($plans) || !$plans) {
+    return $text;
+  }
+  $periods = ['monthly' => 'a month', 'quarterly' => 'every 3 months', 'semiannually' => 'every 6 months', 'annually' => 'a year', 'biennially' => 'every 2 years', 'triennially' => 'every 3 years'];
+  $money = fn($amount) => '$' . preg_replace('/\.00$/', '', number_format((float) $amount, 2));
+  $done = 0;
+  $new = preg_replace_callback('#<div class="lp-card"><h3>([^<]+)</h3>(.*?)</div>#s', function ($match) use ($plans, $periods, $money, &$done) {
+    $name = trim(html_entity_decode($match[1]));
+    if (!$plan = $plans[$name] ?? NULL) {
+      return $match[0];
+    }
+    $done++;
+    // The yearly price first, then any other.
+    $prices = array_filter(['annually' => $plan['prices']['annually'] ?? NULL]) + $plan['prices'];
+    $lines = [];
+    foreach (array_intersect_key($prices, $periods) as $period => $amount) {
+      $lines[] = $lines ? '<span>or ' . $money($amount) . ' ' . $periods[$period] . '</span>' : '<strong>' . $money($amount) . '</strong> ' . $periods[$period];
+    }
+    if ((float) $plan['setup'] > 0) {
+      $lines[] = '<span>plus up to ' . $money($plan['setup']) . ' for setup</span>';
+    }
+    return '<div class="lp-card plan-card"><h3>' . $match[1] . '</h3><p class="plan-price">' . implode(' ', $lines) . '</p>' . $match[2]
+      . '<p class="plan-order"><a class="btn btn-primary" href="' . CCC_BS_PORTAL . '/cart.php?a=add&amp;pid=' . (int) $plan['pid'] . '">Order ' . $match[1] . '</a></p></div>';
+  }, $text);
+  if (!$new || !$done) {
+    return $text;
+  }
+  // Each plan has its own button now.
+  return preg_replace('#<p><a href="https://portal\.3cwebservices\.com/cart\.php" class="btn btn-primary">.*?</a></p>\s*<p>Not sure\?#s', '<p>Prices are in US dollars. Not sure?', $new) ?? $new;
 }
 
 /**
@@ -109,6 +155,7 @@ function _ccc_bs_mobile_menu() {
     'logo' => theme_get_setting('logo.url'),
     'rows' => [],
     'contact' => NULL,
+    'portal' => _ccc_bs_feature('portal') ? CCC_BS_PORTAL : NULL,
     'upgrade_check' => _ccc_bs_feature('upgrade') && $here !== '/drupal-upgrade-check' ? '/drupal-upgrade-check' : NULL,
   ];
   foreach ($tree as $element) {
@@ -231,6 +278,7 @@ function ccc_bs_preprocess_page(&$variables) {
   $variables['refresh'] = _ccc_bs_refresh();
   $variables['refresh_home'] = _ccc_bs_feature('home');
   $variables['refresh_access'] = _ccc_bs_feature('access');
+  $variables['portal'] = _ccc_bs_feature('portal') ? CCC_BS_PORTAL : NULL;
   if (_ccc_bs_feature('nav')) {
     $variables['mobile_menu'] = _ccc_bs_mobile_menu();
     $variables['#cache']['contexts'][] = 'route.menu_active_trails:main';
@@ -266,6 +314,12 @@ function ccc_bs_preprocess_page(&$variables) {
     ];
     if (_ccc_bs_feature('about')) {
       $variables['footer_links']['company'] = ['/about' => t('About Us')] + $variables['footer_links']['company'];
+    }
+    if ($variables['portal']) {
+      $variables['footer_links']['company'] += [
+        CCC_BS_PORTAL . '/clientarea.php' => t('Customer Login'),
+        CCC_BS_PORTAL . '/clientarea.php?action=invoices' => t('Pay an Invoice'),
+      ];
     }
   }
   $variables['facebook'] = theme_get_setting('facebook');
@@ -480,6 +534,9 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   }
   if (_ccc_bs_drupal_page()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-drupal';
+  }
+  if (_ccc_bs_feature('portal')) {
+    $attachments['#attached']['library'][] = 'ccc_bs/refresh-portal';
   }
   if (_ccc_bs_refresh_preview()) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-preview';
@@ -714,6 +771,17 @@ function _ccc_bs_closing() {
  * Implements hook_preprocess_HOOK() for block.html.twig.
  */
 function ccc_bs_preprocess_block(&$variables) {
+  // Contact page: customers who want to pay or log in go to the portal.
+  if (($variables['elements']['#id'] ?? '') === 'contactinfo') {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    if (_ccc_bs_feature('portal')) {
+      $variables['content']['portal'] = [
+        '#weight' => 100,
+        '#markup' => \Drupal\Core\Render\Markup::create('<div class="portal-box"><h2>Already a Customer?</h2><p>Pay a bill or manage your hosting in your account.</p><p><a class="btn btn-primary" href="' . CCC_BS_PORTAL . '/clientarea.php?action=invoices">Pay an invoice</a> <a class="btn btn-default" href="' . CCC_BS_PORTAL . '/clientarea.php">Customer login</a></p></div>'),
+      ];
+    }
+    return;
+  }
   if (($variables['elements']['#id'] ?? '') !== 'ccc_bs_ccc_block_1') {
     return;
   }
@@ -780,6 +848,14 @@ function ccc_bs_preprocess_field(&$variables) {
       $cta = strrpos($body, '<div class="lp-cta">');
       $body = $cta === FALSE ? $body . $figure : substr($body, 0, $cta) . $figure . substr($body, $cta);
       unset($body);
+    }
+  }
+  // Hosting page: prices and order buttons from the customer portal.
+  if ($entity->getEntityTypeId() === 'node' && $entity->id() == 47) {
+    $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
+    $variables['#cache']['tags'][] = 'portal_prices';
+    if (_ccc_bs_feature('portal') && isset($variables['items'][0]['content']['#text'])) {
+      $variables['items'][0]['content']['#text'] = _ccc_bs_hosting_plans((string) $variables['items'][0]['content']['#text']);
     }
   }
   // One closing message per page: the banner with the form shows this one.

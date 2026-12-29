@@ -55,6 +55,9 @@
         {% endif %}
       {% endfor %}
     </ul>
+    {% if menu.portal %}
+      <a class="mnav-card" href="{{ menu.portal }}/clientarea.php">{{ ui.icon('person') }}<span class="mnav-label">Customer login<small>Pay a bill or manage your hosting</small></span>{{ ui.icon('arrow') }}</a>
+    {% endif %}
     {% if menu.upgrade_check %}
       <a class="mnav-card" href="{{ menu.upgrade_check }}">{{ ui.icon('up') }}<span class="mnav-label">Free Drupal upgrade check<small>On Drupal 10 or older? See what your site needs.</small></span>{{ ui.icon('arrow') }}</a>
     {% endif %}
