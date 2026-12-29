@@ -8,12 +8,8 @@
 .portal-login:focus-visible { outline: 3px solid #57cced; outline-offset: 2px; }
 #social.has-portal a.portal-login:hover { top: 0; text-decoration: underline; }
 @media screen and (min-width: 992px) {
-  /* Above the tagline, which otherwise covers these links and blocks clicks */
+  /* Above the rest of the header, so nothing covers these links and blocks clicks */
   #social.has-portal { z-index: 2; display: flex; align-items: center; gap: 10px; }
-}
-/* Small laptops: the tagline and the social links would touch, so the tagline makes room */
-@media screen and (min-width: 992px) and (max-width: 1199px) {
-  .region-header:has(#block-headercontactinfo) .navbar-text { visibility: hidden; }
 }
 /* Small tablets: no room for the social links, but keep the login */
 @media screen and (min-width: 851px) and (max-width: 991px) {

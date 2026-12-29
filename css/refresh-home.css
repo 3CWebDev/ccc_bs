@@ -15,6 +15,17 @@
   .home-cards { grid-template-columns: 1fr 1fr; }
 }
 
+/* Slogan: directly under the logo, lined up with "Web Services Inc". Hidden on phones, below */
+@media screen and (min-width: 851px) {
+  .region-header p.navbar-text { color: #004a85; font-size: 16px; font-weight: 600; line-height: 20px; }
+}
+@media screen and (min-width: 851px) and (max-width: 991px) {
+  .region-header p.navbar-text { left: 48px; margin-bottom: 14px; }
+}
+@media screen and (min-width: 992px) {
+  .region-header p.navbar-text { position: absolute; top: 93px; left: auto; width: auto; margin: 0 0 0 81px; padding: 0; text-align: left; }
+}
+
 /* Phone and tablet header: logo, then a menu bar with a call button that stays in view */
 .mobile-call { display: none; }
 @media screen and (max-width: 850px) {
