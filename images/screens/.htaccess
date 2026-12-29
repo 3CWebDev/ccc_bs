@@ -1,0 +1,4 @@
+# Pictures of client websites stay out of image search.
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex"
+</IfModule>

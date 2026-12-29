@@ -151,3 +151,11 @@ refresh-project:
   css:
     theme:
       css/refresh-project.css: { weight: 270 }
+
+refresh-motion:
+  version: 1.0
+  css:
+    theme:
+      css/refresh-motion.css: { weight: 280 }
+  js:
+    js/mockup.js: { preprocess: false }

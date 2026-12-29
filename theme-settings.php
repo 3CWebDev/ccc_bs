@@ -158,6 +158,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_filters'),
       '#weight' => -81,
   ];
+  $form['refresh_motion'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Animate the client websites image on the front page'),
+      '#description' => t('The websites in the picture scroll by themselves. Needs the 2026 client websites image. Preview it with ?theme_preview=1 on the front page.'),
+      '#default_value' => theme_get_setting('refresh_motion'),
+      '#weight' => -96,
+  ];
   $form['refresh_project'] = [
       '#type' => 'checkbox',
       '#title' => t('Use the new project page layout'),

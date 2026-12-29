@@ -36,7 +36,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project', 'refresh_motion'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -871,6 +871,9 @@ function ccc_bs_preprocess_field(&$variables) {
   if (_ccc_bs_feature('mockup')) {
     $picture = '/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/images/web-design-tampa-bay-2026-12-28c';
     $text = str_replace('src="/sites/default/files/images/web-design-tampa-bay.png"', 'src="' . $picture . '.webp" srcset="' . $picture . '-800.webp 800w, ' . $picture . '-1200.webp 1200w, ' . $picture . '.webp 2400w" sizes="(max-width: 767px) calc(100vw - 30px), (max-width: 1199px) 940px, 1140px" width="1200" height="350"', $text);
+    if (_ccc_bs_feature('motion')) {
+      $variables['#attached']['library'][] = 'ccc_bs/refresh-motion';
+    }
   }
   $start = stripos($text, '<h2>What We Do</h2>');
   $end = stripos($text, '<h2>Features We Build');

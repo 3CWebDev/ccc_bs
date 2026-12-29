@@ -1,0 +1,21 @@
+/* Front page: moving screens over the picture of client websites (js/mockup.js). */
+.mock { position: relative; }
+.mock-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.mock.is-on .mock-layer { opacity: 1; }
+.mock-screen { position: absolute; overflow: hidden; background: #fff; }
+.mock-screen img { display: block; width: 100%; height: auto; max-width: none; }
+.mock-front { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; }
+.mock-shadow { position: absolute; box-shadow: 0 6px 18px rgba(10, 30, 50, .4); }
+.mock-toggle { position: absolute; right: 0; bottom: 0; width: 34px; height: 34px; padding: 0; border: 1px solid #b9d2e4; border-radius: 50%; background: #fff; color: #00589f; transition: transform .2s; }
+.mock-toggle::before { content: ""; position: absolute; top: 50%; left: 50%; width: 11px; height: 12px; margin: -6px 0 0 -5.5px; border: solid currentColor; border-width: 0 4px; box-sizing: border-box; }
+.mock-toggle.is-paused::before { width: 0; height: 0; margin: -7px 0 0 -4px; border-color: transparent transparent transparent currentColor; border-width: 7px 0 7px 11px; }
+.mock-toggle:hover { transform: scale(1.12); }
+.mock-toggle:focus-visible { outline: 3px solid #00589f; outline-offset: 2px; }
+@media (max-width: 767px) {
+  .mock-toggle { right: -6px; bottom: -8px; width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mock-toggle, .mock-layer { transition: none; }
+  .mock-toggle:hover { transform: none; }
+}
+@media print { .mock-toggle { display: none; } }
