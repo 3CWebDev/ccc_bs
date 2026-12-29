@@ -1254,7 +1254,16 @@ function _ccc_bs_article_card(\Drupal\node\NodeInterface $node) {
   // Old articles that were rewritten show that date. The date a node was last
   // saved won't do: it also changes with every small correction.
   $rewritten = [
+    87 => 'December 2026',
+    88 => 'December 2026',
+    91 => 'December 2026',
+    94 => 'December 2026',
+    96 => 'December 2026',
+    98 => 'December 2026',
+    107 => 'December 2026',
+    109 => 'December 2026',
     121 => 'December 2026',
+    130 => 'December 2026',
     133 => 'December 2026',
   ];
   $body = $node->get('body');
