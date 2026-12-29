@@ -4,7 +4,6 @@
 /* Header and footer contact lines */
 .region-header .navbar-text,
 #block-headercontactinfo p { color: #555; }
-#block-headercontactinfo a,
 #block-headercontactinfo-2 a[href^="tel:"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 #block-ccc-bs-ccc-block-5 a { display: inline-block; padding: 4px 0; }
 

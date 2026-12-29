@@ -43,3 +43,15 @@
 #cta-two #block-webform .form-control,
 #cta-two #block-webform .select-wrapper,
 #cta-two #block-webform .form-textarea-wrapper { width: 100%; max-width: none; }
+
+/* Same visible labels and full-width fields on every page. Forms on nodes have
+   the node number in their id, so the contact page's rules don't reach them. */
+#cta-two .webform-submission-contact-add-form { float: none; width: 100%; }
+#cta-two .webform-submission-contact-add-form .form-group > label { position: static; width: auto; height: auto; margin: 0 0 5px; overflow: visible; clip: auto; font-size: 16px; }
+#cta-two .webform-submission-contact-add-form .form-group { max-width: none; }
+#cta-two .webform-submission-contact-add-form .panel-body { margin-right: 0; }
+#cta-two .webform-submission-contact-add-form .form-control { height: 44px; border-color: #767676; color: #333; font-size: 16px; }
+#cta-two .webform-submission-contact-add-form textarea.form-control { height: auto; min-height: 150px; }
+#cta-two .webform-submission-contact-add-form .form-submit { padding: 10px 24px; border-color: #0059a0; background-color: #0059a0; font-size: 18px; }
+#cta-two .webform-submission-contact-add-form .form-required::after { content: "*"; display: inline; width: auto; height: auto; margin-left: 3px; background: none; color: #ffb3b3; }
+#cta-two .webform-submission-contact-add-form select.form-control { padding-top: 0; padding-bottom: 0; line-height: 1.5; }
