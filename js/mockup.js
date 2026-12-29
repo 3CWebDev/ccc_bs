@@ -1,6 +1,6 @@
 /**
  * Front page: the client websites in the picture of screens scroll by
- * themselves.
+ * themselves, one at a time.
  *
  * The picture itself stays as it is and is shown right away. The moving
  * screens are laid over it once the page has finished loading. Nothing moves
@@ -16,16 +16,16 @@
     return;
   }
   // Places are measured in the picture's own size: left, top, width, height.
-  var WIDTH = 2400, HEIGHT = 700, LENGTH = 30000;
+  var WIDTH = 2400, HEIGHT = 700, TURN = 10000;
   var folder = base.getAttribute('src').replace(/[^/]*$/, 'screens/2026-12-screen-');
   var tablet = [636, 264, 288, 376, 31], phone = [1543, 284, 186, 356, 31];
-  // Then: size of the long picture, its two widths, start time, what covers it.
+  // Then: size of the long picture, its two widths, its turn, what covers it.
   var screens = [
-    { at: [46, 94, 698, 406], long: 3200 / 1440, widths: [400, 800], start: 4500, under: [tablet] },
-    { at: [762, 34, 860, 498], long: 3200 / 1440, widths: [400, 860], start: 1500, under: [tablet, phone] },
-    { at: [1654, 94, 700, 406], long: 3200 / 1440, widths: [400, 800], start: 7500, under: [phone] },
-    { at: [650, 278, 260, 348], long: 3000 / 768, widths: [200, 400], start: 10500, round: 14 },
-    { at: [1554, 295, 164, 335], long: 2600 / 390, widths: [160, 320], start: 13000, round: 21 }
+    { at: [46, 94, 698, 406], long: 3200 / 1440, widths: [400, 800], turn: 1, under: [tablet] },
+    { at: [762, 34, 860, 498], long: 3200 / 1440, widths: [400, 860], turn: 0, under: [tablet, phone] },
+    { at: [1654, 94, 700, 406], long: 3200 / 1440, widths: [400, 800], turn: 2, under: [phone] },
+    { at: [650, 278, 260, 348], long: 3000 / 768, widths: [200, 400], turn: 3, round: 14 },
+    { at: [1554, 295, 164, 335], long: 2600 / 390, widths: [160, 320], turn: 4, round: 21 }
   ];
   var moves = [], paused = false, visible = false, button;
 
@@ -95,9 +95,12 @@
         var to = function (part, offset) {
           return { transform: 'translateY(' + -far * part * 100 + '%)', offset: offset, easing: 'cubic-bezier(.45,0,.25,1)' };
         };
+        // Down in three steps and back up, then wait for the other screens.
+        var turn = function (part) { return (screen.turn + part) / screens.length; };
         moves.push(screen.img.animate([
-          to(0, 0), to(.34, .1), to(.34, .22), to(.67, .32), to(.67, .44), to(1, .54), to(1, .66), to(0, .8), to(0, 1)
-        ], { duration: LENGTH, delay: screen.start, iterations: Infinity }));
+          to(0, 0), to(0, turn(0)), to(.34, turn(.15)), to(.34, turn(.28)), to(.67, turn(.43)), to(.67, turn(.56)),
+          to(1, turn(.71)), to(1, turn(.84)), to(0, turn(.98)), to(0, 1)
+        ], { duration: TURN * screens.length, delay: 1500, iterations: Infinity }));
       });
       button = make('button', 'mock-toggle');
       button.type = 'button';
