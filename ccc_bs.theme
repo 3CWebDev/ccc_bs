@@ -1263,11 +1263,21 @@ function _ccc_bs_article_card(\Drupal\node\NodeInterface $node) {
     94 => 'December 2026',
     96 => 'December 2026',
     98 => 'December 2026',
+    100 => 'December 2026',
+    104 => 'December 2026',
+    105 => 'December 2026',
+    106 => 'December 2026',
     107 => 'December 2026',
+    108 => 'December 2026',
     109 => 'December 2026',
     121 => 'December 2026',
+    123 => 'December 2026',
+    125 => 'December 2026',
+    129 => 'December 2026',
     130 => 'December 2026',
     133 => 'December 2026',
+    140 => 'December 2026',
+    167 => 'December 2026',
   ];
   $body = $node->get('body');
   $card = [
