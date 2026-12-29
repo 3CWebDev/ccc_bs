@@ -730,6 +730,15 @@ function ccc_bs_preprocess_block(&$variables) {
     $variables['label'] = $closing['title'];
     $variables['#cache']['tags'][] = 'node:' . $closing['node']->id();
   }
+  // Service pages: who answers the message, with a link to the About page.
+  // Not on the front page, the About page itself, Thanks (97) or Privacy (276).
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if (_ccc_bs_feature('leads') && !_ccc_bs_front() && $node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'page' && !in_array($node->id(), [97, 234, 276])) {
+    $variables['content']['about_person'] = [
+      '#weight' => 100,
+      '#markup' => \Drupal\Core\Render\Markup::create('<div class="cta-person"><img src="/' . \Drupal::service('extension.list.theme')->getPath('ccc_bs') . '/css/images/shawn-ostermann-168.webp" width="84" height="84" alt="" loading="lazy"><p>You\'ll talk to <strong>Shawn Ostermann</strong>, who has been building websites for more than 25 years.<br><a href="/about">More about Shawn</a></p></div>'),
+    ];
+  }
 }
 
 /**

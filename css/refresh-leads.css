@@ -55,3 +55,9 @@
 #cta-two .webform-submission-contact-add-form .form-submit { padding: 10px 24px; border-color: #0059a0; background-color: #0059a0; font-size: 18px; }
 #cta-two .webform-submission-contact-add-form .form-required::after { content: "*"; display: inline; width: auto; height: auto; margin-left: 3px; background: none; color: #ffb3b3; }
 #cta-two .webform-submission-contact-add-form select.form-control { padding-top: 0; padding-bottom: 0; line-height: 1.5; }
+
+/* Service pages: photo and About link under the closing words */
+#cta-two .cta-person { display: flex; align-items: center; gap: 18px; margin: 1.2em 0 .6em; padding-top: 1.2em; border-top: 1px solid rgba(255, 255, 255, .25); }
+#cta-two .cta-person img { flex: none; width: 84px; height: 84px; border: 2px solid #57cced; border-radius: 50%; }
+#cta-two .cta-person p { margin: 0; color: #fff; font-size: 16px; line-height: 1.5; }
+#cta-two .cta-person a { display: inline-block; padding: 3px 0; color: #fff; font-weight: 700; text-decoration: underline; }
