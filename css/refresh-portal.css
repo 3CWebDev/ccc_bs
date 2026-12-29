@@ -1,14 +1,15 @@
 /* Links to the customer portal. Loaded when the "refresh_portal" theme setting is on, or in a preview. */
 
-/* Header: Customer Login beside the social links */
-.portal-login { display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 40px; padding: 0 12px; border: 1px solid #0059a0; border-radius: 6px; background: #fff; color: #0059a0; font-size: 15px; font-weight: 700; line-height: 1; white-space: nowrap; transition: background-color .15s, color .15s; }
-.portal-login .mnav-icon { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Header: Customer Login beside the social links. A quiet text link, so the phone number and main buttons stand out more */
+.portal-login { display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; min-height: 28px; padding: 0 4px; border-radius: 4px; color: #0059a0; font-size: 14px; font-weight: 400; line-height: 1; white-space: nowrap; }
+.portal-login .mnav-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .portal-login:hover,
-.portal-login:focus { background: #0059a0; color: #fff; text-decoration: none; }
+.portal-login:focus { color: #003f73; text-decoration: underline; }
 .portal-login:focus-visible { outline: 3px solid #57cced; outline-offset: 2px; }
-#social.has-portal a.portal-login:hover { top: 0; transition: background-color .15s, color .15s; }
+#social.has-portal a.portal-login:hover { top: 0; text-decoration: underline; }
 @media screen and (min-width: 992px) {
-  #social.has-portal { display: flex; align-items: center; gap: 10px; }
+  /* Above the tagline, which otherwise covers these links and blocks clicks */
+  #social.has-portal { z-index: 2; display: flex; align-items: center; gap: 10px; }
 }
 /* Small laptops: the tagline and the social links would touch, so the tagline makes room */
 @media screen and (min-width: 992px) and (max-width: 1199px) {
