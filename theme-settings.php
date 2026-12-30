@@ -179,6 +179,13 @@ function ccc_bs_form_system_theme_settings_alter(array &$form, FormStateInterfac
       '#default_value' => theme_get_setting('refresh_portal'),
       '#weight' => -79,
   ];
+  $form['refresh_analytics'] = [
+      '#type' => 'checkbox',
+      '#title' => t('Load Google Analytics after the page'),
+      '#description' => t('Loads the Google Analytics file when a visitor starts using the page, or three seconds after it is ready. Very short visits may not be counted. Needs the refreshed design. Preview it with ?theme_preview=1.'),
+      '#default_value' => theme_get_setting('refresh_analytics'),
+      '#weight' => -78,
+  ];
   $form['options_settings']['social_options_settings'] = [
       '#group' => 'bootstrap',
       '#type' => 'details',

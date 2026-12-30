@@ -36,7 +36,7 @@ function _ccc_bs_refresh_preview() {
   if (\Drupal::request()->query->get('theme_preview') !== '1') {
     return FALSE;
   }
-  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project', 'refresh_motion', 'refresh_portal'] as $setting) {
+  foreach (['refresh', 'refresh_home', 'refresh_speed', 'refresh_article', 'refresh_mockup', 'refresh_thanks', 'refresh_leads', 'refresh_upgrade', 'refresh_about', 'refresh_modules', 'refresh_related', 'refresh_menu', 'refresh_lightbox', 'refresh_toc', 'refresh_list', 'refresh_nav', 'refresh_access', 'refresh_closing', 'refresh_filters', 'refresh_project', 'refresh_motion', 'refresh_portal', 'refresh_analytics'] as $setting) {
     if (!theme_get_setting($setting)) {
       return TRUE;
     }
@@ -515,6 +515,17 @@ function ccc_bs_page_attachments_alter(array &$attachments) {
   }
   if (_ccc_bs_feature('leads')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-leads';
+  }
+  if (_ccc_bs_feature('analytics')) {
+    // Take the Google Analytics file out of the page head; js/analytics.js
+    // loads it later. The module's inline script stays and queues everything.
+    foreach ($attachments['#attached']['html_head'] ?? [] as $key => $item) {
+      if (($item[1] ?? '') === 'google_analytics_tracking_file' && !empty($item[0]['#attributes']['src'])) {
+        $attachments['#attached']['drupalSettings']['cccBsAnalytics'] = (string) $item[0]['#attributes']['src'];
+        $attachments['#attached']['library'][] = 'ccc_bs/refresh-analytics';
+        unset($attachments['#attached']['html_head'][$key]);
+      }
+    }
   }
   if (_ccc_bs_feature('about')) {
     $attachments['#attached']['library'][] = 'ccc_bs/refresh-about';

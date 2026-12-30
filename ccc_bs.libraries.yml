@@ -32,6 +32,12 @@ refresh-home:
     theme:
       css/refresh-home.css: { weight: 110 }
 
+refresh-analytics:
+  version: 1.0
+  js:
+    js/analytics.js: { preprocess: false }
+  dependencies:
+    - core/drupalSettings
 refresh-speed:
   version: 1.3
   css:
