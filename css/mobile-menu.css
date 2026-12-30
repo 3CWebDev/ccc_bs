@@ -91,7 +91,7 @@ html.mnav-open body { overflow: hidden; }
 .mnav-all .mnav-icon { width: 20px; height: 20px; }
 .mnav-all:hover,
 .mnav-all:focus,
-.mnav-all[aria-current] { color: var(--navy); text-decoration: underline; }
+.mnav-all[aria-current] { color: var(--navy); text-decoration: none; }
 
 /* Free upgrade check */
 .mnav-card { display: flex; align-items: center; gap: 13px; margin: 18px 15px 6px; padding: 13px 14px; border: 1px solid #b7d5ea; border-radius: 14px; background: var(--tint); color: var(--navy); font-size: 16px; font-weight: 700; line-height: 1.35; text-decoration: none; }

@@ -21,7 +21,7 @@
 .footer-links li { margin: 0; }
 .footer-links a { display: inline-block; padding: 6px 0; color: #dbe9f4; font-size: 16px; }
 .footer-links a:hover,
-.footer-links a:focus { color: #fff; text-decoration: underline; }
+.footer-links a:focus { color: #fff; }
 @media screen and (max-width: 767px) {
   .home-quote { padding: 1em 1.1em; }
   .home-quote blockquote p { font-size: 18px; }
@@ -60,4 +60,4 @@
 #cta-two .cta-person { display: flex; align-items: center; gap: 18px; margin: 1.2em 0 .6em; padding-top: 1.2em; border-top: 1px solid rgba(255, 255, 255, .25); }
 #cta-two .cta-person img { flex: none; width: 84px; height: 84px; border: 2px solid #57cced; border-radius: 50%; }
 #cta-two .cta-person p { margin: 0; color: #fff; font-size: 16px; line-height: 1.5; }
-#cta-two .cta-person a { display: inline-block; padding: 3px 0; color: #fff; font-weight: 700; text-decoration: underline; }
+#cta-two .cta-person a { display: inline-block; padding: 3px 0; color: #fff; font-weight: 700; }

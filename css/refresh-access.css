@@ -4,21 +4,18 @@
 /* Header and footer contact lines */
 .region-header .navbar-text,
 #block-headercontactinfo p { color: #555; }
-#block-headercontactinfo-2 a[href^="tel:"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 #block-ccc-bs-ccc-block-5 a { display: inline-block; padding: 4px 0; }
 
-/* Links in the page text: dark enough on any light background, and underlined
-   so they don't rely on color alone. ":where" keeps these rules weak, so
+/* Links in the page text: dark enough on any light background, and bold
+   so they don't rely on color alone. Links are never underlined on this site. ":where" keeps these rules weak, so
    buttons, cards and menus keep their own styles. */
 :where(.main-container) a { color: #0059a0; }
 :where(.main-container) a:hover { color: #003f73; }
 :where(.field--type-text-with-summary, .field--type-text-long) a:where(:not(.btn, .arrow, .colorbox, h1 *, h2 *, h3 *, h4 *)),
-:where(.article-note, .article-help, .article-service, .article-list aside, .pf-details, .uc-info, #block-contactinfo) :where(p, li, strong, .cta-phone) > a:where(:not(.btn)) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-:where(.field--type-text-with-summary, .field--type-text-long) a:where(:not(.btn, .arrow, .colorbox, h1 *, h2 *, h3 *, h4 *)):hover,
-:where(.article-note, .article-help, .article-service, .article-list aside, .pf-details, .uc-info, #block-contactinfo) :where(p, li, strong, .cta-phone) > a:where(:not(.btn)):hover { text-decoration: underline; text-decoration-thickness: 2px; }
+:where(.article-note, .article-help, .article-service, .article-list aside, .pf-details, .uc-info, #block-contactinfo) :where(p, li, strong, .cta-phone) > a:where(:not(.btn)) { font-weight: 700; }
 
 /* Project names that share a heading with other words */
-.lp-cards:not(.dp-services) h3 > a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.lp-cards:not(.dp-services) h3 > a { color: #0059a0; font-weight: 700; }
 
 /* Comments in code samples: the highlighter's orange is too pale */
 .codeblock span[style*="FF8000"] { color: #a04f00 !important; }

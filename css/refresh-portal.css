@@ -4,9 +4,9 @@
 .portal-login { display: inline-flex; align-items: center; gap: 5px; box-sizing: border-box; min-height: 28px; padding: 0 4px; border-radius: 4px; color: #0059a0; font-size: 14px; font-weight: 400; line-height: 1; white-space: nowrap; }
 .portal-login .mnav-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .portal-login:hover,
-.portal-login:focus { color: #003f73; text-decoration: underline; }
+.portal-login:focus { color: #003f73; text-decoration: none; }
 .portal-login:focus-visible { outline: 3px solid #57cced; outline-offset: 2px; }
-#social.has-portal a.portal-login:hover { top: 0; text-decoration: underline; }
+#social.has-portal a.portal-login:hover { top: 0; text-decoration: none; }
 @media screen and (min-width: 992px) {
   /* Above the rest of the header, so nothing covers these links and blocks clicks */
   #social.has-portal { z-index: 2; display: flex; align-items: center; gap: 10px; }

@@ -83,7 +83,7 @@ a[href^="tel:"] { white-space: nowrap; }
 
 /* Preview notice */
 .theme-preview-bar { position: fixed; right: 16px; bottom: 16px; left: 16px; z-index: 1000; max-width: 430px; padding: 10px 16px; border-radius: 6px; background: #222; color: #fff; font-size: 15px; box-shadow: 0 4px 16px rgba(0, 0, 0, .35); }
-.theme-preview-bar a { color: #7fd8f2; text-decoration: underline; }
+.theme-preview-bar a { color: #7fd8f2; font-weight: 700; }
 
 /* Phone number in the header: small label, upright handset, bold number */
 #block-headercontactinfo { font-size: 16px; }

@@ -34,3 +34,6 @@ $color-tertiary-dark:  #204b5d;
 $color-white: #fff;
 $color-grey-light-2: #777;
 $color-black: #000;
+
+// Links are never underlined, also not under the mouse.
+$link-hover-decoration: none;

@@ -80,3 +80,11 @@ code {
   padding: initial;
   font-size: 1em;
 }
+
+// Links are never underlined, also not on paper.
+@media print {
+  a,
+  a:visited {
+    text-decoration: none;
+  }
+}
