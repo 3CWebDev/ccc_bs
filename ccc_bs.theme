@@ -114,7 +114,7 @@ function _ccc_bs_known_links() {
     '/seo-search-engine-optimization' => ['SEO', 'search', 'Help people find you on Google', $web],
     '/website-hosting' => ['Website hosting', 'server', 'Setup included', $web],
     '/web-design/tampa-bay/drupal-website-portfolio' => ['Portfolio', 'work', ''],
-    '/articles' => ['Drupal articles', 'page', ''],
+    '/articles' => ['Articles', 'page', ''],
     '/about' => ['About us', 'person', ''],
     '/contact' => ['Contact us', 'mail', ''],
   ];
@@ -306,7 +306,7 @@ function ccc_bs_preprocess_page(&$variables) {
       ],
       'company' => [
         '/web-design/tampa-bay/drupal-website-portfolio' => t('Portfolio'),
-        '/articles' => t('Drupal Articles'),
+        '/articles' => t('Articles'),
         '/drupal/why-choose-drupal' => t('Why Choose Drupal?'),
         '/contact' => t('Contact Us'),
         '/privacy-policy' => t('Privacy Policy'),
@@ -599,7 +599,7 @@ function _ccc_bs_node_head(array &$attachments, \Drupal\node\NodeInterface $node
     285 => 'Web design and development with AI',
   ];
   $parents = [
-    'article' => ['Drupal Articles', '/articles'],
+    'article' => ['Articles', '/articles'],
     'website' => ['Portfolio', '/web-design/tampa-bay/drupal-website-portfolio'],
   ];
   $parent = $parents[$node->bundle()] ?? NULL;
@@ -733,7 +733,7 @@ function ccc_bs_preprocess_breadcrumb(&$variables) {
     // Drupal adds this link itself when the address starts with /articles.
     $variables['breadcrumb'] = array_filter($variables['breadcrumb'], fn($item) => (string) ($item['url'] ?? '') !== '/articles');
     $variables['breadcrumb'][] = [
-      'text' => t('Drupal Articles'),
+      'text' => t('Articles'),
       'url' => '/articles',
     ];
   }
