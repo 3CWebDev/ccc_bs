@@ -1083,7 +1083,7 @@ function ccc_bs_preprocess_node(&$variables) {
     $variables['old_versions_many'] = count($versions) > 1;
   }
   // Offer the free upgrade check there, and on the Drupal 10 end of life article.
-  $variables['upgrade_check'] = (!empty($variables['old_versions']) || $node->id() == 205) && _ccc_bs_feature('upgrade');
+  $variables['upgrade_check'] = (!empty($variables['old_versions']) || in_array($node->id(), [205, 290])) && _ccc_bs_feature('upgrade');
   if (_ccc_bs_feature('related')) {
     $variables['#cache']['tags'][] = 'node_list:article';
     [$variables['related'], $variables['related_service']] = _ccc_bs_related_articles($node);
@@ -1215,13 +1215,13 @@ function _ccc_bs_article_toc(\Drupal\node\NodeInterface $node) {
 /**
  * Finds up to three published articles on the same topic, and a service page.
  *
- * New articles that are not listed here get the latest articles. Articles that
+ * New articles that are not listed here get the latest Drupal articles. Articles that
  * are not about Drupal only get others on their own topic, if there are any.
  */
 function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
   $topics = [
     'upgrades' => [
-      [205, 213, 214, 221, 225, 227, 230],
+      [205, 290, 213, 214, 221, 225, 227, 230],
       ['/drupal-6-7-8-upgrade-migration-services', t('Drupal upgrades and migration'), t('We move older Drupal sites to Drupal 11 or 12 and keep your content, URLs and search rankings.')],
     ],
     'code' => [
@@ -1273,7 +1273,7 @@ function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
     ->condition('nid', $node->id(), '<>')->sort('created', 'DESC');
   $ids = $same ? array_values($query()->condition('nid', $same, 'IN')->range(0, 3)->execute()) : [];
   if (count($ids) < 3 && !$node->get('field_drupal_version')->isEmpty()) {
-    $ids = array_slice(array_values(array_unique(array_merge($ids, array_values($query()->range(0, 6)->execute())))), 0, 3);
+    $ids = array_slice(array_values(array_unique(array_merge($ids, array_values($query()->exists('field_drupal_version')->range(0, 6)->execute())))), 0, 3);
   }
   $related = [];
   foreach (\Drupal\node\Entity\Node::loadMultiple($ids) as $article) {
