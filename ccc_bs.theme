@@ -730,6 +730,8 @@ function ccc_bs_preprocess_breadcrumb(&$variables) {
   $variables['#cache']['contexts'][] = 'url.query_args:theme_preview';
   $node = \Drupal::routeMatch()->getParameter('node');
   if ($node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'article' && !empty($variables['breadcrumb']) && _ccc_bs_feature('article')) {
+    // Drupal adds this link itself when the address starts with /articles.
+    $variables['breadcrumb'] = array_filter($variables['breadcrumb'], fn($item) => (string) ($item['url'] ?? '') !== '/articles');
     $variables['breadcrumb'][] = [
       'text' => t('Drupal Articles'),
       'url' => '/articles',
@@ -1074,6 +1076,8 @@ function ccc_bs_preprocess_node(&$variables) {
   // Drupal 10 and older no longer get security updates.
   $versions = array_map('intval', array_column($node->get('field_drupal_version')->getValue(), 'value'));
   sort($versions);
+  // An article without a Drupal version is about something else.
+  $variables['about_drupal'] = (bool) $versions;
   if ($versions && max($versions) <= 10) {
     $variables['old_versions'] = implode(' and ', $versions);
     $variables['old_versions_many'] = count($versions) > 1;
@@ -1211,7 +1215,8 @@ function _ccc_bs_article_toc(\Drupal\node\NodeInterface $node) {
 /**
  * Finds up to three published articles on the same topic, and a service page.
  *
- * New articles that are not listed here get the latest articles.
+ * New articles that are not listed here get the latest articles. Articles that
+ * are not about Drupal only get others on their own topic, if there are any.
  */
 function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
   $topics = [
@@ -1247,6 +1252,10 @@ function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
       [87, 94, 121, 133, 211, 217, 218, 225, 229, 230, 231, 232],
       ['/drupal-support-maintenance', t('Drupal support and maintenance'), t('Security updates, backups, monitoring and a developer on call.')],
     ],
+    'associations' => [
+      [288],
+      ['/condo-hoa-association-websites', t('Condo and HOA websites'), t('Association websites with a private owner login and a clear place for every record.')],
+    ],
   ];
   $same = [];
   $service = $topics['modules'][1];
@@ -1263,7 +1272,7 @@ function _ccc_bs_related_articles(\Drupal\node\NodeInterface $node) {
     ->condition('type', 'article')->condition('status', 1)
     ->condition('nid', $node->id(), '<>')->sort('created', 'DESC');
   $ids = $same ? array_values($query()->condition('nid', $same, 'IN')->range(0, 3)->execute()) : [];
-  if (count($ids) < 3) {
+  if (count($ids) < 3 && !$node->get('field_drupal_version')->isEmpty()) {
     $ids = array_slice(array_values(array_unique(array_merge($ids, array_values($query()->range(0, 6)->execute())))), 0, 3);
   }
   $related = [];

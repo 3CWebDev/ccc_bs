@@ -8,7 +8,7 @@
 {% macro row(article, latest) %}
   <article class="article-row{{ article.older ? ' is-older' }}">
     <div class="article-row__pic{{ article.image ? '' : ' is-empty' }}" aria-hidden="true">
-      {% if article.image %}<img src="{{ article.image }}" alt=""{% if not latest %} loading="lazy"{% endif %}>{% else %}<span>{{ 'Drupal'|t }}<b>{{ article.versions }}</b></span>{% endif %}
+      {% if article.image %}<img src="{{ article.image }}" alt=""{% if not latest %} loading="lazy"{% endif %}>{% elseif article.versions %}<span>{{ 'Drupal'|t }}<b>{{ article.versions }}</b></span>{% endif %}
     </div>
     <div class="article-row__body">
       <h3><a href="{{ article.url }}">{{ article.title }}</a></h3>

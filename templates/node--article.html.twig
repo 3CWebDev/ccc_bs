@@ -55,6 +55,11 @@
  *   current user is a logged-in member.
  * - is_admin: Flag for admin user status. Will be true when the current user
  *   is an administrator.
+ * Added by ccc_bs_preprocess_node():
+ * - article_layout: TRUE for the full page with the help box beside it.
+ * - about_drupal: FALSE when the article has no Drupal version, so the help box
+ *   and the suggestions don't talk about Drupal.
+ * - related, related_service: other articles, and the service page to show.
  *
  * @ingroup templates
  *
@@ -135,14 +140,17 @@
     </footer>
     {% endif %}
     {% if article_layout %}
-    {% if related %}
+    {# Articles that are not about Drupal may only have a service page here. #}
+    {% if related or related_service %}
         <section class="article-related" aria-labelledby="related-heading">
-            <h2 id="related-heading">Keep Reading</h2>
+            <h2 id="related-heading">{{ related ? 'Keep Reading' : 'How We Can Help' }}</h2>
+            {% if related %}
             <ul>
             {% for item in related %}
                 <li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.version %} <span>Drupal {{ item.version }}</span>{% endif %}</li>
             {% endfor %}
             </ul>
+            {% endif %}
             <p class="article-service"><strong><a href="{{ related_service.url }}">{{ related_service.title }}</a></strong> {{ related_service.text }}</p>
         </section>
     {% endif %}
@@ -165,7 +173,11 @@
         <p><a class="btn btn-primary" href="/drupal-upgrade-check">Get a free upgrade check</a></p>
         {% else %}
         <h2>Need Help With This?</h2>
+        {% if about_drupal %}
         <p>We're Drupal specialists in Tampa Bay. We can fix a problem, build what you need or upgrade your site.</p>
+        {% else %}
+        <p>We build and look after websites in Tampa Bay and across Florida. Tell us what you need, and we'll suggest the simplest way to get there.</p>
+        {% endif %}
         <p><a class="btn btn-primary" href="/contact">Ask a question</a></p>
         {% endif %}
         <p>or call <a href="tel:+1-727-386-6424"><strong>(727) 386-6424</strong></a></p>
