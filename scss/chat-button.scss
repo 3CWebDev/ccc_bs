@@ -1,0 +1,37 @@
+// Chat button (Answer Desk module): keeps it off forms, side boxes and the
+// "Back to top" button.
+// Compiled to css/chat-button.css. js/chat-button.js adds "is-in-the-way" to
+// the button while a form or side box is behind it.
+
+$phone: 600px; // Same width at which the module opens the chat full screen.
+$button-size: 48px;
+
+.answerdesk-launcher.is-in-the-way {
+  // Phones: a form fills the whole width, so the button makes room for it.
+  @media (max-width: $phone) {
+    visibility: hidden;
+  }
+
+  // Larger screens: only the round icon stays, in the margin beside the page.
+  @media (min-width: $phone + 1px) {
+    justify-content: center;
+    width: $button-size;
+    padding: 0;
+
+    // The words are still there for screen readers.
+    > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+// "Back to top" button (Back To Top module): sits above the chat button, which
+// would otherwise cover it.
+body:has(.answerdesk--right) #backtotop {
+  bottom: 20px + $button-size + 12px;
+}

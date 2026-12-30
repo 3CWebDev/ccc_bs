@@ -153,7 +153,7 @@ refresh-project:
       css/refresh-project.css: { weight: 270 }
 
 refresh-motion:
-  version: 1.1
+  version: 1.2
   css:
     theme:
       css/refresh-motion.css: { weight: 280 }
@@ -165,3 +165,11 @@ refresh-portal:
   css:
     theme:
       css/refresh-portal.css: { weight: 290 }
+
+chat-button:
+  version: 1.1
+  css:
+    theme:
+      css/chat-button.css: { weight: 300 }
+  js:
+    js/chat-button.js: { preprocess: false }

@@ -19,13 +19,13 @@
   var WIDTH = 2400, HEIGHT = 700, TURN = 10000;
   var folder = base.getAttribute('src').replace(/[^/]*$/, 'screens/2026-12-screen-');
   var tablet = [636, 264, 288, 376, 31], phone = [1543, 284, 186, 356, 31];
-  // Then: size of the long picture, its two widths, its turn, what covers it.
+  // Then: size of the long picture, its three widths, its turn, what covers it.
   var screens = [
-    { at: [46, 94, 698, 406], long: 3200 / 1440, widths: [400, 800], turn: 1, under: [tablet] },
-    { at: [762, 34, 860, 498], long: 3200 / 1440, widths: [400, 860], turn: 0, under: [tablet, phone] },
-    { at: [1654, 94, 700, 406], long: 3200 / 1440, widths: [400, 800], turn: 2, under: [phone] },
-    { at: [650, 278, 260, 348], long: 3000 / 768, widths: [200, 400], turn: 3, round: 14 },
-    { at: [1554, 295, 164, 335], long: 2600 / 390, widths: [160, 320], turn: 4, round: 21 }
+    { at: [46, 94, 698, 406], long: 3200 / 1440, widths: [240, 400, 800], turn: 1, under: [tablet] },
+    { at: [762, 34, 860, 498], long: 3200 / 1440, widths: [240, 400, 860], turn: 0, under: [tablet, phone] },
+    { at: [1654, 94, 700, 406], long: 3200 / 1440, widths: [240, 400, 800], turn: 2, under: [phone] },
+    { at: [650, 278, 260, 348], long: 3000 / 768, widths: [120, 200, 400], turn: 3, round: 14 },
+    { at: [1554, 295, 164, 335], long: 2600 / 390, widths: [96, 160, 320], turn: 4, round: 21 }
   ];
   var moves = [], paused = false, visible = false, button;
 
@@ -59,7 +59,9 @@
       var img = new Image();
       img.alt = '';
       img.sizes = Math.ceil(base.offsetWidth * screen.at[2] / WIDTH) + 'px';
-      img.srcset = folder + (i + 1) + '-small.webp ' + screen.widths[0] + 'w, ' + folder + (i + 1) + '-large.webp ' + screen.widths[1] + 'w';
+      img.srcset = ['tiny', 'small', 'large'].map(function (size, n) {
+        return folder + (i + 1) + '-' + size + '.webp ' + screen.widths[n] + 'w';
+      }).join(', ');
       frame.appendChild(img);
       (screen.under || []).forEach(function (device) {
         var shadow = place(make('span', 'mock-shadow'), device, screen.at);
